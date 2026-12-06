@@ -10,8 +10,9 @@ if (window.self !== window.top) {
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // 1. Highlight Active Nav Item
+  // 1. Highlight Active Nav Item & Liquid Sliding Highlighter
   highlightActiveNav();
+  initNavLiquidPill();
 
   // 2. Sidebar Toggle (Mobile)
   initSidebarToggle();
@@ -33,9 +34,251 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Force Uninstall PWA (Crucial for users with cached PWA)
   uninstallPWA();
 
-  // 8. Dynamic Vintage Doodles
-  initVintageDoodles();
+  // 8. Index Design Language: Google AI-Era Flowing Ambient Gradient Planes
+  initAmbientBackdrop();
+
+  // 9. Index Design Language: Anchored In-Glass Liquid Flow & Kinetic Variable Headings
+  initLiquidInteractions();
+  initKineticHeadings();
 });
+
+function initAmbientBackdrop() {
+  if (document.querySelector('.md-ambient-glow')) return;
+  const glow = document.createElement('div');
+  glow.className = 'md-ambient-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  ['blue', 'green', 'yellow', 'red'].forEach((tone) => {
+    const plane = document.createElement('div');
+    plane.className = `md-ai-plane md-ai-plane--${tone}`;
+    glow.appendChild(plane);
+  });
+  document.body.insertBefore(glow, document.body.firstChild);
+}
+
+function initLiquidInteractions() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.google-btn, .google-nav-link, .google-menu-btn, .google-fab').forEach((el) => {
+    let rafId = null;
+    let latestEvent = null;
+    let rect = null;
+
+    const updateLiquid = () => {
+      rafId = null;
+      if (!latestEvent || !rect) return;
+      const relX = latestEvent.clientX - rect.left;
+      const relY = latestEvent.clientY - rect.top;
+      el.style.setProperty('--liq-x', `${relX.toFixed(1)}px`);
+      el.style.setProperty('--liq-y', `${relY.toFixed(1)}px`);
+    };
+
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      rect = el.getBoundingClientRect();
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      latestEvent = e;
+      if (!rect) rect = el.getBoundingClientRect();
+      if (!rafId) rafId = requestAnimationFrame(updateLiquid);
+    });
+
+    el.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      latestEvent = null;
+      rect = null;
+    });
+  });
+}
+
+function initKineticHeadings() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const html = document.documentElement;
+  const kineticConfigs = {
+    bloom: {
+      radius: 95,
+      apply: (ch, e) => {
+        const wght = Math.round(600 + e * 200);
+        const wdth = Math.round(92 + e * 8);
+        const opsz = Math.round(24 + e * 56);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.0 * e).toFixed(2)}px, 0)` : '';
+      }
+    },
+    bounce: {
+      radius: 90,
+      apply: (ch, e) => {
+        const wght = Math.round(580 + e * 220);
+        const wdth = Math.round(96 - e * 14);
+        const opsz = Math.round(24 + e * 72);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-3.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.07).toFixed(3)})` : '';
+        ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
+      }
+    },
+    stretch: {
+      radius: 95,
+      apply: (ch, e) => {
+        const wght = Math.round(560 + e * 220);
+        const wdth = Math.round(82 + e * 18);
+        const opsz = Math.round(24 + e * 44);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `scaleX(${(1 + e * 0.06).toFixed(3)})` : '';
+      }
+    },
+    editorial: {
+      radius: 90,
+      apply: (ch, e) => {
+        const wght = Math.round(640 - e * 340);
+        const wdth = Math.round(96 - e * 16);
+        const opsz = Math.round(20 + e * 76);
+        const skew = (-6 * e).toFixed(2);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(${(1.4 * e).toFixed(2)}px, 0, 0) skewX(${skew}deg)` : '';
+        ch.style.color = e > 0.5 ? 'var(--google-blue)' : '';
+      }
+    },
+    pulse: {
+      radius: 82,
+      apply: (ch, e) => {
+        const wght = Math.round(560 + e * 220);
+        const wdth = Math.round(90 + e * 10);
+        const opsz = Math.round(18 + e * 42);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-1.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.08).toFixed(3)})` : '';
+      }
+    },
+    precision: {
+      radius: 82,
+      apply: (ch, e) => {
+        const wght = Math.round(560 + e * 240);
+        const wdth = Math.round(96 - e * 21);
+        const opsz = Math.round(18 + e * 34);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `scaleY(${(1 + e * 0.07).toFixed(3)})` : '';
+        ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
+      }
+    }
+  };
+
+  const modes = ['bloom', 'bounce', 'stretch', 'editorial', 'pulse', 'precision'];
+  const headings = document.querySelectorAll('.google-page-header h1, .google-card-header h2, .google-card-header h1, [data-kinetic]');
+  const mainScroller = document.querySelector('.google-main-content');
+
+  headings.forEach((heading, idx) => {
+    if (heading.children.length > 0) return;
+    const mode = heading.getAttribute('data-kinetic') || modes[idx % modes.length];
+    const cfg = kineticConfigs[mode];
+    if (!cfg) return;
+
+    const rawText = heading.textContent.trim();
+    if (!rawText) return;
+    heading.setAttribute('aria-label', rawText);
+    heading.textContent = '';
+
+    const chars = [];
+    const words = rawText.split(/\s+/);
+    words.forEach((word, wIdx) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'md-kinetic-word';
+      wordSpan.setAttribute('aria-hidden', 'true');
+      for (const letter of word) {
+        const chSpan = document.createElement('span');
+        chSpan.className = 'md-kinetic-char';
+        chSpan.textContent = letter;
+        wordSpan.appendChild(chSpan);
+        chars.push(chSpan);
+      }
+      heading.appendChild(wordSpan);
+      if (wIdx < words.length - 1) {
+        heading.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    let kRaf = null;
+    let ptrX = null;
+    let ptrY = null;
+    let cachedPts = null;
+    const baseG = () => (html.getAttribute('data-theme') === 'dark' ? 0 : 12);
+
+    const measurePts = () => {
+      cachedPts = chars.map((ch) => {
+        const r = ch.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+    };
+
+    const invalidatePts = () => { cachedPts = null; };
+    window.addEventListener('resize', invalidatePts, { passive: true });
+    if (mainScroller) mainScroller.addEventListener('scroll', invalidatePts, { passive: true });
+
+    const renderWave = () => {
+      kRaf = null;
+      if (ptrX === null || ptrY === null) return;
+      if (!cachedPts) measurePts();
+      const g = baseG();
+      for (let i = 0; i < chars.length; i++) {
+        const pt = cachedPts[i];
+        const dist = Math.hypot(ptrX - pt.x, ptrY - pt.y);
+        const t = Math.max(0, 1 - dist / cfg.radius);
+        const eased = t * t * (3 - 2 * t);
+        cfg.apply(chars[i], eased, g);
+      }
+    };
+
+    const resetWave = () => {
+      ptrX = null;
+      ptrY = null;
+      if (kRaf) {
+        cancelAnimationFrame(kRaf);
+        kRaf = null;
+      }
+      heading.classList.remove('is-tracking');
+      chars.forEach((ch) => {
+        ch.style.fontVariationSettings = '';
+        ch.style.transform = '';
+        ch.style.color = '';
+      });
+    };
+
+    heading.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      heading.classList.add('is-tracking');
+      measurePts();
+    });
+
+    heading.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (!kRaf) kRaf = requestAnimationFrame(renderWave);
+    });
+
+    heading.addEventListener('pointerleave', resetWave);
+
+    // Touch tap variable wave ripple for mobile parity
+    let touchTimers = [];
+    heading.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      touchTimers.forEach(clearTimeout);
+      touchTimers = [];
+      const g = baseG();
+      chars.forEach((ch, idx) => {
+        touchTimers.push(setTimeout(() => {
+          cfg.apply(ch, 1, g);
+          touchTimers.push(setTimeout(() => {
+            ch.style.fontVariationSettings = '';
+            ch.style.transform = '';
+            ch.style.color = '';
+          }, 220));
+        }, idx * 22));
+      });
+    });
+  });
+}
 
 function initVintageDoodles() {
   const container = document.querySelector('.google-main-content');
@@ -123,8 +366,9 @@ function initVintageDoodles() {
 function normalizePageName(url) {
   if (!url) return 'index';
   let path = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() || 'index';
-  path = path.replace(/\.html$/i, '');
-  return (path === '' || path === 'index') ? 'index' : path.toLowerCase();
+  path = path.replace(/\.html$/i, '').toLowerCase();
+  if (path.startsWith('blog-post-')) return 'blog';
+  return (path === '' || path === 'index') ? 'index' : path;
 }
 
 function highlightActiveNav() {
@@ -140,6 +384,114 @@ function highlightActiveNav() {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
+    }
+  });
+}
+
+function initNavLiquidPill() {
+  const navList = document.querySelector('.google-nav-list');
+  if (!navList) return;
+
+  const links = Array.from(navList.querySelectorAll('.google-nav-link'));
+  if (!links.length) return;
+
+  const pill = document.createElement('span');
+  pill.className = 'google-nav-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  navList.insertBefore(pill, navList.firstChild);
+  navList.classList.add('has-liquid-pill');
+
+  let activeLink = links.find((l) => l.classList.contains('active')) || null;
+  let currentTarget = activeLink;
+
+  const movePillTo = (target, instant) => {
+    links.forEach((l) => l.classList.toggle('is-pill-target', l === target));
+
+    if (!target) {
+      pill.style.opacity = '0';
+      currentTarget = null;
+      return;
+    }
+
+    if (instant) {
+      pill.style.transition = 'none';
+    }
+
+    const x = target.offsetLeft;
+    const y = target.offsetTop;
+    const w = target.offsetWidth;
+    const h = target.offsetHeight;
+
+    pill.style.width = `${w}px`;
+    pill.style.height = `${h}px`;
+    pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    pill.style.opacity = '1';
+    currentTarget = target;
+
+    if (instant) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+  };
+
+  movePillTo(activeLink, true);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (currentTarget) movePillTo(currentTarget, true);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    movePillTo(currentTarget || activeLink, true);
+  }, { passive: true });
+
+  const sidebarToggle = document.getElementById('sidebar-toggle');
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+      requestAnimationFrame(() => movePillTo(activeLink, true));
+    });
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('focus', () => {
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('click', () => {
+      activeLink = link;
+      navList.classList.remove('is-hovering');
+      movePillTo(link, false);
+    });
+  });
+
+  const restoreActive = () => {
+    navList.classList.remove('is-hovering');
+    movePillTo(activeLink, false);
+  };
+
+  const themeGroup = navList.querySelector('.google-theme-control-container');
+  if (themeGroup) {
+    themeGroup.addEventListener('pointerenter', restoreActive);
+  }
+
+  navList.addEventListener('pointerleave', restoreActive);
+  navList.addEventListener('focusout', (e) => {
+    if (!navList.contains(e.relatedTarget)) {
+      restoreActive();
     }
   });
 }

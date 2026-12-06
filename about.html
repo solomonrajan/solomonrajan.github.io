@@ -8,14 +8,713 @@
   <meta name="description" content="Learn about Solomon Rajan - Professional journey, background, and expertise.">
   <title>About Me | Solomon Rajan</title>
 
-  <!-- Google Fonts (Strict Google Sans, Delicious Handrawn & Material Symbols) -->
+  <!-- Early Theme Initialization -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- Variable Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400..700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
 
   <!-- Core Google Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* 12-Column Asymmetrical Bento Grid matching index.html */
+    .about-bento-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .about-bento .google-card {
+      margin-bottom: 0;
+    }
+
+    /* Band 1: Hero Bio (8 cols) + Career Snapshot Spotlight (4 cols) */
+    .about-card-hero {
+      grid-column: span 8;
+      border-radius: 32px !important;
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .about-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px 5px 10px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+      color: var(--google-text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      font-variation-settings: 'wght' 500;
+    }
+    [data-theme="dark"] .about-status-pill {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    }
+
+    .about-status-dot {
+      --dot-glow: rgba(30, 142, 62, 0.22);
+      --dot-glow-fade: rgba(30, 142, 62, 0);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #1e8e3e;
+      box-shadow: 0 0 0 3px var(--dot-glow);
+      flex-shrink: 0;
+      animation: aboutStatusBlink 1.8s ease-in-out infinite;
+    }
+    [data-theme="dark"] .about-status-dot {
+      --dot-glow: rgba(129, 201, 149, 0.24);
+      --dot-glow-fade: rgba(129, 201, 149, 0);
+      background-color: #81c995;
+    }
+    @keyframes aboutStatusBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 3px var(--dot-glow);
+      }
+      50% {
+        opacity: 0.28;
+        transform: scale(0.86);
+        box-shadow: 0 0 0 6px var(--dot-glow-fade);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-status-dot {
+        animation: none;
+      }
+    }
+
+    .about-hero-title {
+      font-family: var(--google-display-font);
+      font-size: clamp(1.95rem, 3.3vw, 2.6rem);
+      font-weight: 700;
+      font-variation-settings: 'opsz' 72, 'wdth' 94, 'wght' 740;
+      letter-spacing: -0.025em;
+      color: var(--google-text-primary);
+      line-height: 1.08;
+      margin: 4px 0 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .about-hero-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .about-hero-word--intro .about-hero-char {
+      font-variation-settings: 'opsz' 96, 'wdth' 84, 'wght' 340;
+      color: var(--google-text-secondary);
+    }
+    .about-hero-word--first .about-hero-char,
+    .about-hero-word--last .about-hero-char {
+      font-variation-settings: 'GRAD' 0, 'opsz' 36, 'wdth' 92, 'wght' 540;
+    }
+    .about-hero-char {
+      display: inline-block;
+      transition: font-variation-settings 240ms var(--md-sys-motion-easing-liquid),
+                  transform 260ms var(--md-sys-motion-easing-liquid),
+                  -webkit-text-stroke 200ms var(--md-sys-motion-easing-liquid);
+      will-change: transform;
+    }
+    .about-hero-title.is-tracking .about-hero-char {
+      transition: none;
+    }
+
+    .about-signature-name {
+      font-family: var(--google-display-font);
+      font-weight: 600;
+      color: var(--google-blue);
+      cursor: pointer;
+      user-select: none;
+    }
+    .about-sig-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .about-sig-char {
+      display: inline-block;
+      font-variation-settings: 'GRAD' 0, 'opsz' 24, 'wdth' 92, 'wght' 560;
+      transition: font-variation-settings 220ms var(--md-sys-motion-easing-liquid),
+                  transform 240ms var(--md-sys-motion-easing-liquid),
+                  -webkit-text-stroke 200ms var(--md-sys-motion-easing-liquid);
+      will-change: transform;
+    }
+    .about-signature-name.is-tracking .about-sig-char {
+      transition: none;
+    }
+
+    .about-bio-prose p {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--google-text-secondary);
+      margin-bottom: 12px;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+    .about-bio-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    /* Creative Career Evolution Arc inside Hero Card */
+    .about-journey-box {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    [data-theme="dark"] .about-journey-box {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .about-journey-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .about-journey-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--google-text-primary);
+    }
+    .about-journey-label .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--google-blue);
+    }
+    .about-journey-span {
+      font-family: var(--google-mono-family);
+      font-size: 11px;
+      color: var(--google-text-secondary);
+    }
+
+    .about-journey-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .about-journey-grid::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        rgba(52, 168, 83, 0.45) 0%,
+        rgba(251, 188, 4, 0.45) 33%,
+        rgba(234, 67, 53, 0.45) 66%,
+        rgba(26, 115, 232, 0.72) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .about-journey-node {
+      position: relative;
+      z-index: 1;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.50);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%);
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+      isolation: isolate;
+      transition: border-color 240ms var(--md-sys-motion-easing-liquid),
+                  background 240ms var(--md-sys-motion-easing-liquid),
+                  opacity 220ms var(--md-sys-motion-easing-liquid),
+                  transform 240ms var(--md-sys-motion-easing-liquid),
+                  box-shadow 240ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(
+        110px circle at var(--liq-x, 50%) var(--liq-y, 50%),
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(26, 115, 232, 0.14) 48%,
+        transparent 76%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node:hover::before {
+      opacity: 1;
+    }
+    .about-journey-node:hover {
+      border-color: rgba(255, 255, 255, 0.88);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.40) 100%);
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 8px 20px rgba(32, 33, 36, 0.06);
+    }
+    [data-theme="dark"] .about-journey-node {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="dark"] .about-journey-node::before {
+      background: radial-gradient(
+        110px circle at var(--liq-x, 50%) var(--liq-y, 50%),
+        rgba(138, 180, 248, 0.24) 0%,
+        transparent 74%
+      );
+    }
+    [data-theme="dark"] .about-journey-node:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-color: rgba(168, 199, 250, 0.36);
+    }
+    .about-journey-node--active {
+      border-color: rgba(26, 115, 232, 0.36);
+      background: linear-gradient(135deg, rgba(232, 240, 254, 0.68) 0%, rgba(210, 227, 252, 0.32) 100%);
+    }
+    [data-theme="dark"] .about-journey-node--active {
+      border-color: rgba(138, 180, 248, 0.36);
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.24) 0%, rgba(23, 78, 166, 0.10) 100%);
+    }
+    .about-journey-grid.has-pillar-focus .about-journey-node:not(.is-linked) {
+      opacity: 0.48;
+    }
+    .about-journey-node.is-linked {
+      border-color: rgba(26, 115, 232, 0.56);
+      box-shadow: 0 6px 18px rgba(26, 115, 232, 0.14);
+      transform: translate3d(0, -2px, 0);
+    }
+    .about-journey-node.is-linked .about-journey-role {
+      font-variation-settings: 'opsz' 48, 'wdth' 100, 'wght' 760;
+      color: var(--google-blue);
+    }
+
+    .about-journey-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .about-journey-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 240ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node:hover .about-journey-dot {
+      transform: scale(1.22);
+    }
+    .about-journey-year {
+      font-family: var(--google-mono-family);
+      font-size: 11px;
+      font-weight: 700;
+      font-variation-settings: 'wght' 650;
+      color: var(--google-text-primary);
+      transition: font-variation-settings 240ms var(--md-sys-motion-easing-liquid),
+                  color 240ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node:hover .about-journey-year {
+      font-variation-settings: 'wght' 760;
+      color: var(--google-blue);
+    }
+    .about-journey-role {
+      font-family: var(--google-display-font);
+      font-size: 13px;
+      font-weight: 600;
+      font-variation-settings: 'opsz' 24, 'wdth' 94, 'wght' 600;
+      color: var(--google-text-primary);
+      line-height: 1.22;
+      transition: font-variation-settings 260ms var(--md-sys-motion-easing-liquid),
+                  color 220ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node:hover .about-journey-role {
+      font-variation-settings: 'opsz' 48, 'wdth' 100, 'wght' 760;
+      color: var(--google-blue);
+    }
+    .about-journey-org {
+      font-size: 11px;
+      color: var(--google-text-secondary);
+      line-height: 1.25;
+    }
+
+    .about-pillars-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .about-pillar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--google-font-family);
+      font-size: 11.5px;
+      font-weight: 500;
+      font-variation-settings: 'wght' 500;
+      color: var(--google-text-secondary);
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: font-variation-settings 260ms var(--md-sys-motion-easing-liquid),
+                  background 240ms var(--md-sys-motion-easing-liquid),
+                  border-color 240ms var(--md-sys-motion-easing-liquid),
+                  color 220ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-pillar-chip:hover,
+    .about-pillar-chip.is-active {
+      font-variation-settings: 'wght' 700;
+      color: var(--google-text-primary);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.32) 100%);
+      border-color: rgba(26, 115, 232, 0.42);
+    }
+    [data-theme="dark"] .about-pillar-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    [data-theme="dark"] .about-pillar-chip:hover,
+    [data-theme="dark"] .about-pillar-chip.is-active {
+      background: rgba(138, 180, 248, 0.16);
+      border-color: rgba(138, 180, 248, 0.40);
+    }
+    .about-pillar-chip .material-symbols-outlined {
+      font-size: 14px;
+      color: var(--google-blue);
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 18;
+      transition: font-variation-settings 260ms var(--md-sys-motion-easing-liquid),
+                  transform 260ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-pillar-chip:hover .material-symbols-outlined,
+    .about-pillar-chip.is-active .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 650, 'GRAD' 80, 'opsz' 18;
+      transform: scale(1.14);
+    }
+
+    @media (max-width: 720px) {
+      .about-journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-journey-grid::before {
+        display: none;
+      }
+    }
+
+    /* Spotlight Card (Band 1 Right, 4 cols) */
+    .about-card-spotlight {
+      grid-column: span 4;
+      border-radius: 32px !important;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .about-spotlight__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .about-spotlight__stat {
+      font-family: var(--google-display-font);
+      font-size: 34px;
+      font-weight: 700;
+      font-variation-settings: 'opsz' 48, 'wdth' 96, 'wght' 740;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--google-text-primary);
+    }
+
+    .about-spotlight__sub {
+      font-size: 12.5px;
+      color: var(--google-text-secondary);
+      margin-top: 5px;
+    }
+
+    .about-circle-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--google-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 240ms var(--md-sys-motion-easing-liquid), background 240ms;
+    }
+    [data-theme="dark"] .about-circle-arrow {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .about-card-spotlight:hover .about-circle-arrow {
+      transform: translate3d(2px, -2px, 0);
+    }
+
+    .about-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .about-metric-pill {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+    }
+    [data-theme="dark"] .about-metric-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .about-metric-pill__num {
+      font-family: var(--google-mono-family);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--google-blue);
+    }
+    .about-metric-pill__lbl {
+      font-size: 11.5px;
+      color: var(--google-text-secondary);
+      margin-top: 2px;
+    }
+
+    .about-snapshot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-snapshot-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--google-text-secondary);
+    }
+    [data-theme="dark"] .about-snapshot-item {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .about-snapshot-item .material-symbols-outlined {
+      font-size: 17px;
+      color: var(--google-blue);
+      flex-shrink: 0;
+    }
+    .about-snapshot-item strong {
+      color: var(--google-text-primary);
+      font-weight: 600;
+    }
+
+    .about-snapshot-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--google-blue);
+    }
+
+    .about-card-title {
+      font-family: var(--google-display-font);
+      font-size: 20px;
+      font-weight: 600;
+      font-variation-settings: 'opsz' 24, 'wdth' 96, 'wght' 620;
+      color: var(--google-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .about-card-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--google-text-secondary);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Band 2: Experience & Education Bento Cards (6 cols each) */
+    .about-card-exp,
+    .about-card-edu {
+      grid-column: span 6;
+      border-radius: 28px !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-card-head {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--google-divider-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .about-card-head__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .about-icon-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--google-blue-bg);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      color: var(--google-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .about-icon-chip {
+      border-color: rgba(168, 199, 250, 0.24);
+    }
+
+    .about-card-hint {
+      font-family: var(--google-mono-family);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: var(--google-text-secondary);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .about-card-hint {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .about-bento .google-list-item-title {
+      width: 38%;
+      min-width: 130px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    /* Band 3: 4 Technical Skill Bento Cards (3 cols each desktop) */
+    .about-skill-card {
+      grid-column: span 3;
+      border-radius: 26px !important;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .about-skill-card__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-skill-card .about-card-title {
+      font-size: 16.5px;
+      margin-bottom: 0;
+    }
+
+    .about-skill-card .skill-item {
+      margin-bottom: 14px;
+    }
+    .about-skill-card .skill-item:last-child {
+      margin-bottom: 0;
+    }
+    .about-skill-card .skill-label {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 1024px) {
+      .about-card-hero,
+      .about-card-spotlight {
+        grid-column: span 12;
+      }
+      .about-card-exp,
+      .about-card-edu,
+      .about-skill-card {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about-bento {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .about-card-hero,
+      .about-card-spotlight,
+      .about-card-exp,
+      .about-card-edu,
+      .about-skill-card {
+        grid-column: span 1;
+        border-radius: 24px !important;
+      }
+      .about-card-hero,
+      .about-card-spotlight {
+        padding: 22px 20px;
+      }
+      .about-card-hint {
+        display: none;
+      }
+    }
+  </style>
   <!-- Analytics -->
   <script data-goatcounter="https://solomonrajan.goatcounter.com/count" async src="assets/js/count.js"></script>
   <!-- Favicon -->
@@ -40,8 +739,7 @@
         <span class="material-symbols-outlined">menu</span>
       </button>
       <a href="/" class="google-logo">
-        <span style="color: #F9A825; font-weight: 500;">Solomon Rajan</span>
-        <span style="color: var(--google-text-secondary); font-size: 20px; margin-left: 4px;">Workspace</span>
+        <span class="google-logo__name">Solomon Rajan</span>
       </a>
     </div>
     
@@ -56,7 +754,7 @@
         <li class="google-nav-item">
           <a href="/about" class="google-nav-link active">
             <span class="material-symbols-outlined">badge</span>
-            Personal info
+            About
           </a>
         </li>
         <li class="google-nav-item">
@@ -78,7 +776,7 @@
           </a>
         </li>
         <li class="google-nav-item">
-          <a href="/updates" class="google-nav-link">
+          <a href="/changelog" class="google-nav-link">
             <span class="material-symbols-outlined">update</span>
             Changelog
           </a>
@@ -148,7 +846,6 @@
           </div>
         </div>
       </div>
-      <div class="google-avatar-ring"><img src="assets/images/profile.png" alt="Profile" class="google-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Solomon+Rajan&background=1a73e8&color=fff'"></div>
     </div>
   </header>
 
@@ -157,221 +854,385 @@
     
     <!-- Content Area -->
     <main class="google-main-content">
-      <div class="google-content-container">
-        
-        <div class="google-page-header">
-          <h1>Personal info</h1>
-          <p>Info about you and your professional background across Google services</p>
-        </div>
+      <div class="about-bento-container">
+        <div class="about-bento">
 
-        <!-- Bio Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Background &amp; Philosophy</h2>
-            <p>Your professional journey and core expertise</p>
-          </div>
-          <div class="google-card-body" style="padding: 24px;">
-            <div class="google-markdown">
-              <p>Hello! I am <strong style="font-family: 'Delicious Handrawn', cursive; font-size: 1.8em; font-weight: 400; color: var(--google-blue); letter-spacing: 1px;">Solomon Rajan</strong>, a seasoned Human Resources Professional whose journey began as a Medical Social Worker. Over the years, my career has evolved dynamically, progressing through roles such as Child Welfare Officer, Labour Welfare Officer, Personnel Executive-HR, and currently, Officer Labour Relations.</p>
-              <p>My philosophy centers on fostering a positive workplace culture and ensuring operational excellence. I specialize in comprehensive HR activities, including end-to-end Payroll administration, strict adherence to Statutory compliances, and holistic Employee and Office management.</p>
-              <p>I am highly proficient in leveraging modern technology to streamline HR operations, with extensive experience in implementing and managing advanced HRMS platforms and the latest HR-related software solutions to optimize organizational efficiency.</p>
+          <!-- Band 1 Left (8 cols): Frosted Intro & Philosophy Bento Card -->
+          <section class="google-card about-card-hero" aria-labelledby="about-hero-heading">
+            <div>
+              <div class="about-status-pill">
+                <span class="about-status-dot" aria-hidden="true"></span>
+                <span>Personal Info &middot; HR &amp; Social Work Journey</span>
+              </div>
+
+              <h1 class="about-hero-title" id="about-hero-heading" aria-label="About Solomon Rajan.">
+                <span class="about-hero-word about-hero-word--intro" aria-hidden="true"><span class="about-hero-char" data-word="intro">A</span><span class="about-hero-char" data-word="intro">b</span><span class="about-hero-char" data-word="intro">o</span><span class="about-hero-char" data-word="intro">u</span><span class="about-hero-char" data-word="intro">t</span></span>
+                <span class="about-hero-word about-hero-word--first" aria-hidden="true"><span class="about-hero-char" data-word="first">S</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">l</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">m</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">n</span></span>
+                <span class="about-hero-word about-hero-word--last" aria-hidden="true"><span class="about-hero-char" data-word="last">R</span><span class="about-hero-char" data-word="last">a</span><span class="about-hero-char" data-word="last">j</span><span class="about-hero-char" data-word="last">a</span><span class="about-hero-char" data-word="last">n</span><span class="about-hero-char" data-word="last">.</span></span>
+              </h1>
+
+              <div class="about-bio-prose">
+                <p>Hello! I am <strong class="about-signature-name" id="about-signature-wordmark" aria-label="Solomon Rajan"><span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">S</span><span class="about-sig-char">o</span><span class="about-sig-char">l</span><span class="about-sig-char">o</span><span class="about-sig-char">m</span><span class="about-sig-char">o</span><span class="about-sig-char">n</span></span> <span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">R</span><span class="about-sig-char">a</span><span class="about-sig-char">j</span><span class="about-sig-char">a</span><span class="about-sig-char">n</span></span></strong>, a seasoned Human Resources Professional whose journey began as a Medical Social Worker. Over the years, my career has evolved dynamically, progressing through roles such as Child Welfare Officer, Labour Welfare Officer, Personnel Executive-HR, and currently, Officer Labour Relations.</p>
+                <p>My philosophy centers on fostering a positive workplace culture and ensuring operational excellence. I specialize in comprehensive HR activities, including end-to-end Payroll administration, strict adherence to Statutory compliances, and holistic Employee and Office management.</p>
+                <p>I am highly proficient in leveraging modern technology to streamline HR operations, with extensive experience in implementing and managing advanced HRMS platforms and the latest HR-related software solutions to optimize organizational efficiency.</p>
+              </div>
             </div>
-          </div>
-          <div class="google-card-footer">
-            <a href="assets/resume.pdf" class="google-btn">Download Full Resume</a>
-            <div style="position: relative; display: inline-flex; align-items: center;">
+
+            <!-- Interactive Career Arc filling hero vertical rhythm -->
+            <div class="about-journey-box">
+              <div class="about-journey-head">
+                <span class="about-journey-label">
+                  <span class="material-symbols-outlined" aria-hidden="true">route</span>
+                  Career Evolution Arc
+                </span>
+                <span class="about-journey-span">2020 &mdash; Present</span>
+              </div>
+
+              <div class="about-journey-grid" id="about-journey-grid">
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="social"
+                        data-title="Medical Social Worker"
+                        data-subtitle="September 2020 — December 2021"
+                        data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
+                  <div class="about-journey-top">
+                    <span class="about-journey-dot" style="background: #34a853; box-shadow: 0 0 0 3px rgba(52,168,83,0.16);"></span>
+                    <span class="about-journey-year">2020</span>
+                  </div>
+                  <div class="about-journey-role">Medical Social Work</div>
+                  <div class="about-journey-org">Covai Care &middot; TN</div>
+                </button>
+
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="child"
+                        data-title="Child Welfare Officer"
+                        data-subtitle="December 2021 — March 2023"
+                        data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
+                  <div class="about-journey-top">
+                    <span class="about-journey-dot" style="background: #fbbc04; box-shadow: 0 0 0 3px rgba(251,188,4,0.20);"></span>
+                    <span class="about-journey-year">2021</span>
+                  </div>
+                  <div class="about-journey-role">Child Welfare</div>
+                  <div class="about-journey-org">RTU &middot; Tamil Nadu</div>
+                </button>
+
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="personnel"
+                        data-title="Personnel Executive & Welfare Officer"
+                        data-subtitle="June 2023 — July 2026"
+                        data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
+                  <div class="about-journey-top">
+                    <span class="about-journey-dot" style="background: #ea4335; box-shadow: 0 0 0 3px rgba(234,67,53,0.16);"></span>
+                    <span class="about-journey-year">2023</span>
+                  </div>
+                  <div class="about-journey-role">Personnel &amp; Welfare</div>
+                  <div class="about-journey-org">Poabs &middot; Kerala</div>
+                </button>
+
+                <button type="button" class="about-journey-node about-journey-node--active js-info-modal-trigger" data-stage="labour"
+                        data-title="Officer, Labour Relations"
+                        data-subtitle="August 2026 — Present"
+                        data-desc="<strong>Madura Cotas, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
+                  <div class="about-journey-top">
+                    <span class="about-journey-dot" style="background: var(--google-blue); box-shadow: 0 0 0 3px rgba(26,115,232,0.20);"></span>
+                    <span class="about-journey-year">2026</span>
+                  </div>
+                  <div class="about-journey-role">Labour Relations</div>
+                  <div class="about-journey-org">Madura Coats &middot; TN</div>
+                </button>
+              </div>
+
+              <div class="about-pillars-row">
+                <button type="button" class="about-pillar-chip" data-stages="social,child,labour"><span class="material-symbols-outlined" style="color: var(--google-red);">favorite</span> People-First Culture</button>
+                <button type="button" class="about-pillar-chip" data-stages="personnel,labour"><span class="material-symbols-outlined" style="color: var(--google-green);">verified</span> Statutory Precision</button>
+                <button type="button" class="about-pillar-chip" data-stages="personnel,labour"><span class="material-symbols-outlined" style="color: var(--google-blue);">terminal</span> Modern HRMS &amp; Code</button>
+              </div>
+            </div>
+
+            <div class="about-hero-actions">
+              <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="google-btn">
+                <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                Download Full Resume
+              </a>
               <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer" class="google-btn google-btn--yellow">
                 <img src="assets/logos/liberapay.svg" alt="Liberapay Icon">
                 Donate via Liberapay
               </a>
-              <svg class="donate-arrow-svg" width="45" height="45" viewBox="0 0 100 100" style="position: absolute; left: 100%; top: 50%; transform: translate(4px, -50%); overflow: visible; z-index: 1;" aria-hidden="true">
-                 <path d="M90,50 Q55,35 15,50 M35,35 Q25,42 15,50 Q25,58 35,65" fill="none" stroke="#ea4335" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <!-- Experience Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Professional Experience</h2>
-            <p>Track record of delivering enterprise-grade operations</p>
-          </div>
-          <div class="google-card-body">
-            
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Officer, Labour Relations"
-               data-subtitle="August 2026 — Present"
-               data-desc="<strong>Madura Cotas, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">August 2026 — Present</div>
-                <div class="google-list-item-value">
-                  <div style="font-weight: 500;">Officer, Labour Relations</div>
-                  <div style="font-size: 14px; color: var(--google-text-secondary); margin-top: 4px;">Madura Cotas, Tamil Nadu</div>
+          <!-- Band 1 Right (4 cols): Blue-Tinted Frosted Spotlight Card -->
+          <a href="resume.html" class="google-card google-card--featured about-card-spotlight">
+            <div class="about-spotlight__top">
+              <div>
+                <div class="about-spotlight__stat">5+ yrs</div>
+                <div class="about-spotlight__sub">Social Work &rarr; Labour Relations</div>
+              </div>
+              <span class="about-circle-arrow" aria-hidden="true">
+                <span class="material-symbols-outlined" style="font-size: 18px;">arrow_outward</span>
+              </span>
+            </div>
+
+            <div class="about-metric-grid">
+              <div class="about-metric-pill">
+                <div class="about-metric-pill__num">4</div>
+                <div class="about-metric-pill__lbl">Accredited Degrees</div>
+              </div>
+              <div class="about-metric-pill">
+                <div class="about-metric-pill__num">500+</div>
+                <div class="about-metric-pill__lbl">Workforce Payroll</div>
+              </div>
+              <div class="about-metric-pill">
+                <div class="about-metric-pill__num">2 States</div>
+                <div class="about-metric-pill__lbl">Tamil Nadu &amp; Kerala</div>
+              </div>
+              <div class="about-metric-pill">
+                <div class="about-metric-pill__num">3 Langs</div>
+                <div class="about-metric-pill__lbl">EN &middot; ML &middot; TA</div>
+              </div>
+            </div>
+
+            <div class="about-snapshot-list">
+              <div class="about-snapshot-item">
+                <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+                <span><strong>Statutory Compliance:</strong> Factories Act, ID Act, ESI &amp; EPF governance</span>
+              </div>
+              <div class="about-snapshot-item">
+                <span class="material-symbols-outlined" aria-hidden="true">diversity_3</span>
+                <span><strong>Welfare &amp; Grievances:</strong> Industrial relations &amp; employee counselling</span>
+              </div>
+              <div class="about-snapshot-item">
+                <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+                <span><strong>Modern HR Tech:</strong> HRMS administration &amp; end-to-end payroll</span>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="about-card-title" data-kinetic="stretch">Career Snapshot</h2>
+              <p class="about-card-desc">Certified Labour Welfare Officer bridging Madura Coats, Poabs Enterprises, and people-first HR systems.</p>
+              <div class="about-snapshot-cta">
+                <span>View ATS Resume</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Band 2 Left (6 cols): Professional Experience Bento Card -->
+          <section class="google-card about-card-exp" aria-labelledby="about-exp-heading">
+            <div class="about-card-head">
+              <div class="about-card-head__left">
+                <span class="about-icon-chip"><span class="material-symbols-outlined">work_history</span></span>
+                <div>
+                  <h2 class="about-card-title" id="about-exp-heading" data-kinetic="bounce">Professional Experience</h2>
                 </div>
               </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
+              <span class="about-card-hint">Click role for details</span>
+            </div>
 
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Personnel Executive & Welfare Officer"
-               data-subtitle="June 2023 — July 2026"
-               data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">June 2023 — July 2026</div>
-                <div class="google-list-item-value">
-                  <div style="font-weight: 500;">Personnel Executive & Welfare Officer</div>
-                  <div style="font-size: 14px; color: var(--google-text-secondary); margin-top: 4px;">Poabs Enterprises Private Limited, Kerala</div>
+            <div class="google-card-body">
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Officer, Labour Relations"
+                 data-subtitle="August 2026 — Present"
+                 data-desc="<strong>Madura Cotas, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">August 2026 — Present</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Officer, Labour Relations</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madura Cotas, Tamil Nadu</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
+
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Personnel Executive & Welfare Officer"
+                 data-subtitle="June 2023 — July 2026"
+                 data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">June 2023 — July 2026</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Personnel Executive &amp; Welfare Officer</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Poabs Enterprises Private Limited, Kerala</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
+
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Child Welfare Officer"
+                 data-subtitle="December 2021 — March 2023"
+                 data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">December 2021 — March 2023</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Child Welfare Officer</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Reaching the Unreached, Tamil Nadu</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
+
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Medical Social Worker"
+                 data-subtitle="September 2020 — December 2021"
+                 data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">September 2020 — December 2021</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Medical Social Worker</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Covai Care Centre, Tamil Nadu</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Band 2 Right (6 cols): Education & Certifications Bento Card -->
+          <section class="google-card about-card-edu" aria-labelledby="about-edu-heading">
+            <div class="about-card-head">
+              <div class="about-card-head__left">
+                <span class="about-icon-chip"><span class="material-symbols-outlined">school</span></span>
+                <div>
+                  <h2 class="about-card-title" id="about-edu-heading" data-kinetic="editorial">Education &amp; Certifications</h2>
                 </div>
               </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
+              <span class="about-card-hint">4 Degrees</span>
+            </div>
 
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Child Welfare Officer"
-               data-subtitle="December 2021 — March 2023"
-               data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">December 2021 — March 2023</div>
-                <div class="google-list-item-value">
-                  <div style="font-weight: 500;">Child Welfare Officer</div>
-                  <div style="font-size: 14px; color: var(--google-text-secondary); margin-top: 4px;">Reaching the Unreached, Tamil Nadu</div>
+            <div class="google-card-body">
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="PG Diploma in Human Resource Management"
+                 data-subtitle="June 2025"
+                 data-desc="<strong>IGNOU (Indira Gandhi National Open University)</strong><br><br>Advanced diploma focusing on modern HR practices, labour laws, talent acquisition, and organizational behavior.">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">June 2025</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">PG Diploma in HRM</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">IGNOU</div>
+                  </div>
                 </div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
 
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Medical Social Worker"
-               data-subtitle="September 2020 — December 2021"
-               data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">September 2020 — December 2021</div>
-                <div class="google-list-item-value">
-                  <div style="font-weight: 500;">Medical Social Worker</div>
-                  <div style="font-size: 14px; color: var(--google-text-secondary); margin-top: 4px;">Covai Care Centre, Tamil Nadu</div>
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Master Of Social Work"
+                 data-subtitle="September 2020"
+                 data-desc="<strong>Madurai Kamaraj University</strong><br><br>Postgraduate degree specialized in medical and psychiatric social work, community organization, and welfare administration.">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">September 2020</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Master Of Social Work</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madurai Kamaraj University</div>
+                  </div>
                 </div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
 
-          </div>
-        </div>
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="PG Diploma in Counselling"
+                 data-subtitle="September 2019"
+                 data-desc="<strong>Madurai Kamaraj University</strong><br><br>Certification covering professional counselling techniques, psychological assessment, and interpersonal therapy.">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">September 2019</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">PG Diploma in Counselling</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madurai Kamaraj University</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
 
-        <!-- Education Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Education &amp; Certifications</h2>
-            <p>Academic background and recognized certifications</p>
-          </div>
-          <div class="google-card-body">
-            
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="PG Diploma in Human Resource Management"
-               data-subtitle="June 2025"
-               data-desc="<strong>IGNOU (Indira Gandhi National Open University)</strong><br><br>Advanced diploma focusing on modern HR practices, labour laws, talent acquisition, and organizational behavior.">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">June 2025</div>
-                <div class="google-list-item-value">PG Diploma in Human Resource Management (IGNOU)</div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+                 data-title="Bachelor Of Social Work"
+                 data-subtitle="March 2016"
+                 data-desc="<strong>Mahatma Gandhi University</strong><br><br>Undergraduate degree establishing foundations in social research, welfare programs, and human behavior.">
+                <div class="google-list-item-content">
+                  <div class="google-list-item-title">March 2016</div>
+                  <div class="google-list-item-value">
+                    <div style="font-weight: 500;">Bachelor Of Social Work</div>
+                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Mahatma Gandhi University</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
+              </a>
+            </div>
+          </section>
 
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Master Of Social Work"
-               data-subtitle="September 2020"
-               data-desc="<strong>Madurai Kamaraj University</strong><br><br>Postgraduate degree specialized in medical and psychiatric social work, community organization, and welfare administration.">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">September 2020</div>
-                <div class="google-list-item-value">Master Of Social Work (Madurai Kamaraj University)</div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
-
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="PG Diploma in Counselling"
-               data-subtitle="September 2019"
-               data-desc="<strong>Madurai Kamaraj University</strong><br><br>Certification covering professional counselling techniques, psychological assessment, and interpersonal therapy.">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">September 2019</div>
-                <div class="google-list-item-value">PG Diploma in Counselling (Madurai Kamaraj University)</div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
-
-            <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
-               data-title="Bachelor Of Social Work"
-               data-subtitle="March 2016"
-               data-desc="<strong>Mahatma Gandhi University</strong><br><br>Undergraduate degree establishing foundations in social research, welfare programs, and human behavior.">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">March 2016</div>
-                <div class="google-list-item-value">Bachelor Of Social Work (Mahatma Gandhi University)</div>
-              </div>
-              <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
-            </a>
-
-          </div>
-        </div>
-
-        <!-- Skills Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Technical Skills</h2>
-            <p>Daily power tools and workflow</p>
-          </div>
-          <div class="google-card-body" style="padding: 24px;">
-            <div class="google-markdown">
-              <h3 style="margin-top: 0; margin-bottom: 16px; color: var(--google-text-primary);">Labour Relations &amp; Compliance</h3>
+          <!-- Band 3: 4 Technical Skills Bento Cards (3 cols each desktop) -->
+          <section class="google-card about-skill-card" aria-labelledby="skill-lr">
+            <div class="about-skill-card__head">
+              <span class="about-icon-chip"><span class="material-symbols-outlined">gavel</span></span>
+              <h2 class="about-card-title" id="skill-lr" data-kinetic="pulse">Labour Relations</h2>
+            </div>
+            <div>
               <div class="skill-item">
-                <div class="skill-label"><span>Employee Relations</span><span>95%</span></div>
+                <div class="skill-label"><span>Employee Relations</span><span class="md-mono">95%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 95%;"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>Welfare Administration</span><span>90%</span></div>
+                <div class="skill-label"><span>Welfare Admin</span><span class="md-mono">90%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 90%;"></div></div>
               </div>
-              <div class="skill-item" style="margin-bottom: 32px;">
-                <div class="skill-label"><span>Statutory Compliance &amp; Labour Laws</span><span>85%</span></div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Statutory Compliance</span><span class="md-mono">85%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 85%;"></div></div>
               </div>
+            </div>
+          </section>
 
-              <h3 style="margin-bottom: 16px; color: var(--google-text-primary);">HR Operations</h3>
+          <section class="google-card about-skill-card" aria-labelledby="skill-hr">
+            <div class="about-skill-card__head">
+              <span class="about-icon-chip" style="color: var(--google-red);"><span class="material-symbols-outlined">groups</span></span>
+              <h2 class="about-card-title" id="skill-hr" data-kinetic="precision">HR Operations</h2>
+            </div>
+            <div>
               <div class="skill-item">
-                <div class="skill-label"><span>Recruitment &amp; Onboarding</span><span>85%</span></div>
+                <div class="skill-label"><span>Recruitment &amp; Onboarding</span><span class="md-mono">85%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 85%;"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>Attendance &amp; Leave Management</span><span>90%</span></div>
+                <div class="skill-label"><span>Attendance &amp; Leave</span><span class="md-mono">90%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 90%;"></div></div>
               </div>
-              <div class="skill-item" style="margin-bottom: 32px;">
-                <div class="skill-label"><span>Payroll Assistance</span><span>80%</span></div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Payroll Assistance</span><span class="md-mono">80%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 80%;"></div></div>
               </div>
+            </div>
+          </section>
 
-              <h3 style="margin-bottom: 16px; color: var(--google-text-primary);">Interpersonal</h3>
+          <section class="google-card about-skill-card" aria-labelledby="skill-interpersonal">
+            <div class="about-skill-card__head">
+              <span class="about-icon-chip" style="color: #b06000;"><span class="material-symbols-outlined">psychology</span></span>
+              <h2 class="about-card-title" id="skill-interpersonal" data-kinetic="bloom">Interpersonal</h2>
+            </div>
+            <div>
               <div class="skill-item">
-                <div class="skill-label"><span>Communication &amp; Counselling</span><span>95%</span></div>
+                <div class="skill-label"><span>Counselling</span><span class="md-mono">95%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 95%;"></div></div>
               </div>
-              <div class="skill-item" style="margin-bottom: 32px;">
-                <div class="skill-label"><span>Training Coordination</span><span>85%</span></div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Training Coordination</span><span class="md-mono">85%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 85%;"></div></div>
               </div>
+            </div>
+          </section>
 
-              <h3 style="margin-bottom: 16px; color: var(--google-text-primary);">Technology</h3>
+          <section class="google-card about-skill-card" aria-labelledby="skill-tech">
+            <div class="about-skill-card__head">
+              <span class="about-icon-chip" style="color: var(--google-green);"><span class="material-symbols-outlined">devices</span></span>
+              <h2 class="about-card-title" id="skill-tech" data-kinetic="stretch">Technology</h2>
+            </div>
+            <div>
               <div class="skill-item">
-                <div class="skill-label"><span>HRIS &amp; ATS Software</span><span>80%</span></div>
+                <div class="skill-label"><span>HRIS &amp; ATS Software</span><span class="md-mono">80%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 80%;"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>MS Office (Excel, Word)</span><span>90%</span></div>
+                <div class="skill-label"><span>MS Office (Excel, Word)</span><span class="md-mono">90%</span></div>
                 <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 90%;"></div></div>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
 
+        </div>
       </div>
     </main>
   </div>
@@ -381,6 +1242,9 @@
     <div class="google-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
       <div class="google-modal-header">
         <h2 class="google-modal-title" id="info-modal-title">Details</h2>
+        <button type="button" class="google-modal-close" id="info-modal-close" aria-label="Close dialog">
+          <span class="material-symbols-outlined">close</span>
+        </button>
       </div>
       <div class="google-modal-body" id="info-modal-body">
         <div id="info-modal-subtitle" style="font-weight: 500; color: var(--google-text-primary); margin-bottom: 8px;"></div>
@@ -393,12 +1257,13 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const modalOverlay = document.getElementById('info-modal-overlay');
+      const modalClose = document.getElementById('info-modal-close');
       const modalTitle = document.getElementById('info-modal-title');
       const modalSubtitle = document.getElementById('info-modal-subtitle');
       const modalDesc = document.getElementById('info-modal-desc');
-      
+
       const triggers = document.querySelectorAll('.js-info-modal-trigger');
-      
+
       triggers.forEach(trigger => {
         trigger.addEventListener('click', (e) => {
           e.preventDefault();
@@ -409,15 +1274,222 @@
           while (doc.body.firstChild) {
             modalDesc.appendChild(doc.body.firstChild);
           }
-          
+
           modalOverlay.classList.add('active');
         });
       });
-      
+
+      const closeModal = () => modalOverlay.classList.remove('active');
+      if (modalClose) modalClose.addEventListener('click', closeModal);
       modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) {
-          modalOverlay.classList.remove('active');
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+      });
+
+      // Interactive Variable-Font Animations for "About Solomon Rajan." & inline "Solomon Rajan"
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mainScroller = document.querySelector('.google-main-content');
+
+      function bindVariableWave(root, { charSelector, radius, applyChar, applyCrest }) {
+        if (!root || reduceMotion) return;
+        const chars = Array.from(root.querySelectorAll(charSelector));
+        if (!chars.length) return;
+
+        let raf = null;
+        let ptrX = null;
+        let ptrY = null;
+        let cachedPts = null;
+        let dominoTimers = [];
+
+        const measureChars = () => {
+          cachedPts = chars.map((ch) => {
+            const r = ch.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          });
+        };
+
+        const renderWave = () => {
+          raf = null;
+          if (ptrX === null || ptrY === null) return;
+          if (!cachedPts) measureChars();
+          for (let i = 0; i < chars.length; i++) {
+            const pt = cachedPts[i];
+            const dist = Math.hypot(ptrX - pt.x, ptrY - pt.y);
+            const t = Math.max(0, 1 - dist / radius);
+            const e = t * t * (3 - 2 * t);
+            applyChar(chars[i], e);
+          }
+        };
+
+        const clearChar = (ch) => {
+          ch.style.fontVariationSettings = '';
+          ch.style.webkitTextStroke = '';
+          ch.style.transform = '';
+        };
+
+        const resetWave = () => {
+          ptrX = null;
+          ptrY = null;
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+          root.classList.remove('is-tracking');
+          chars.forEach(clearChar);
+        };
+
+        const runDominoWave = () => {
+          dominoTimers.forEach(clearTimeout);
+          dominoTimers = [];
+          chars.forEach((ch, idx) => {
+            dominoTimers.push(setTimeout(() => {
+              applyCrest(ch);
+              dominoTimers.push(setTimeout(() => {
+                if (ptrX === null) clearChar(ch);
+              }, 240));
+            }, idx * 24));
+          });
+        };
+
+        window.addEventListener('resize', () => { cachedPts = null; }, { passive: true });
+        if (mainScroller) mainScroller.addEventListener('scroll', () => { cachedPts = null; }, { passive: true });
+
+        root.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          root.classList.add('is-tracking');
+          measureChars();
+        });
+        root.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          ptrX = e.clientX;
+          ptrY = e.clientY;
+          if (!raf) raf = requestAnimationFrame(renderWave);
+        });
+        root.addEventListener('pointerleave', resetWave);
+        root.addEventListener('pointercancel', resetWave);
+        root.addEventListener('click', runDominoWave);
+      }
+
+      bindVariableWave(document.getElementById('about-hero-heading'), {
+        charSelector: '.about-hero-char',
+        radius: 140,
+        applyChar: (ch, e) => {
+          const word = ch.getAttribute('data-word');
+          if (word === 'intro') {
+            const wght = Math.round(340 + e * 440);
+            const wdth = Math.round(84 + e * 16);
+            const grad = Math.round(e * 100);
+            ch.style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' 96, 'wdth' ${wdth}, 'wght' ${wght}`;
+            ch.style.webkitTextStroke = e > 0.05 ? `${(0.45 * e).toFixed(2)}px currentColor` : '';
+            ch.style.transform = e > 0.02 ? `translate3d(0, ${(-3.2 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.05).toFixed(3)})` : '';
+          } else {
+            const wght = Math.round(540 + e * 260);
+            const wdth = Math.round(92 + e * 8);
+            const opsz = Math.round(36 + e * 60);
+            const grad = Math.round(e * 120);
+            ch.style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+            ch.style.webkitTextStroke = e > 0.05 ? `${(0.68 * e).toFixed(2)}px currentColor` : '';
+            ch.style.transform = e > 0.02 ? `translate3d(0, ${(-4.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.07).toFixed(3)})` : '';
+          }
+        },
+        applyCrest: (ch) => {
+          ch.style.fontVariationSettings = `'GRAD' 120, 'opsz' 96, 'wdth' 100, 'wght' 800`;
+          ch.style.webkitTextStroke = '0.68px currentColor';
+          ch.style.transform = 'translate3d(0, -5px, 0) scale(1.08)';
         }
+      });
+
+      bindVariableWave(document.getElementById('about-signature-wordmark'), {
+        charSelector: '.about-sig-char',
+        radius: 76,
+        applyChar: (ch, e) => {
+          const wght = Math.round(560 + e * 240);
+          const wdth = Math.round(92 + e * 8);
+          const opsz = Math.round(24 + e * 72);
+          const grad = Math.round(e * 120);
+          ch.style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+          ch.style.webkitTextStroke = e > 0.05 ? `${(0.46 * e).toFixed(2)}px currentColor` : '';
+          ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.6 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.06).toFixed(3)})` : '';
+        },
+        applyCrest: (ch) => {
+          ch.style.fontVariationSettings = `'GRAD' 120, 'opsz' 96, 'wdth' 100, 'wght' 800`;
+          ch.style.webkitTextStroke = '0.46px currentColor';
+          ch.style.transform = 'translate3d(0, -3px, 0) scale(1.07)';
+        }
+      });
+
+      // Liquid sheen + Linked Philosophy Chips <-> Career Evolution Arc Nodes
+      const journeyGrid = document.getElementById('about-journey-grid');
+      const journeyNodes = Array.from(document.querySelectorAll('.about-journey-node[data-stage]'));
+      const pillarChips = Array.from(document.querySelectorAll('.about-pillar-chip[data-stages]'));
+
+      if (!reduceMotion) {
+        journeyNodes.forEach((node) => {
+          let nRaf = null;
+          let latest = null;
+          let rect = null;
+          const paintNodeSheen = () => {
+            nRaf = null;
+            if (!latest || !rect) return;
+            node.style.setProperty('--liq-x', `${(latest.clientX - rect.left).toFixed(1)}px`);
+            node.style.setProperty('--liq-y', `${(latest.clientY - rect.top).toFixed(1)}px`);
+          };
+          node.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            rect = node.getBoundingClientRect();
+          });
+          node.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            latest = e;
+            if (!rect) rect = node.getBoundingClientRect();
+            if (!nRaf) nRaf = requestAnimationFrame(paintNodeSheen);
+          });
+          node.addEventListener('pointerleave', () => {
+            if (nRaf) { cancelAnimationFrame(nRaf); nRaf = null; }
+            latest = null;
+            rect = null;
+          });
+        });
+      }
+
+      let lockedChip = null;
+      const highlightStages = (stagesCsv) => {
+        if (!journeyGrid) return;
+        if (!stagesCsv) {
+          journeyGrid.classList.remove('has-pillar-focus');
+          journeyNodes.forEach((n) => n.classList.remove('is-linked'));
+          return;
+        }
+        const targets = stagesCsv.split(',');
+        journeyGrid.classList.add('has-pillar-focus');
+        journeyNodes.forEach((n) => {
+          n.classList.toggle('is-linked', targets.includes(n.getAttribute('data-stage')));
+        });
+      };
+
+      pillarChips.forEach((chip) => {
+        const stages = chip.getAttribute('data-stages');
+        chip.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch' || lockedChip) return;
+          highlightStages(stages);
+        });
+        chip.addEventListener('pointerleave', () => {
+          if (!lockedChip) highlightStages(null);
+        });
+        chip.addEventListener('click', () => {
+          if (lockedChip === chip) {
+            chip.classList.remove('is-active');
+            lockedChip = null;
+            highlightStages(null);
+          } else {
+            pillarChips.forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            lockedChip = chip;
+            highlightStages(stages);
+          }
+        });
       });
     });
   </script>

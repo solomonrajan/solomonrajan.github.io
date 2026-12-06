@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ui-avatars.com; connect-src 'self' https://api.open-meteo.com https://solomonrajan.goatcounter.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Official Resume &amp; Professional Profile of Solomon Rajan - Officer, Labour Relations, HR Operations Specialist, and Open Source Developer.">
+  <title>Resume &amp; Professional Profile | Solomon Rajan</title>
+
+  <!-- Variable Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+
+  <!-- Core Google Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/material-tokens.css">
+
+  <!-- Theme Script (Early execution to avoid FOUC) -->
+  <script src="assets/js/theme.js"></script>
+  <!-- Analytics -->
+  <script data-goatcounter="https://solomonrajan.goatcounter.com/count" async src="assets/js/count.js"></script>
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Anti-Clickjacking -->
+  <style id="antiClickjack">body{display:none !important;}</style>
+  <script type="text/javascript">
+    if (self === top) {
+      var antiClickjack = document.getElementById("antiClickjack");
+      if (antiClickjack && antiClickjack.parentNode) {
+        antiClickjack.parentNode.removeChild(antiClickjack);
+      }
+    } else {
+      top.location = self.location;
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ATS-Friendly Word / Google Docs Document Layout & Styling
+       ========================================================================== */
+
+    .google-main-content {
+      background: transparent;
+      scroll-behavior: smooth;
+    }
+
+    /* Document Workspace Canvas */
+    .doc-canvas {
+      padding: 24px 16px 56px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 64px);
+      box-sizing: border-box;
+    }
+
+    /* Top Document Actions Bar (Word Online / Docs Style) */
+    .doc-toolbar {
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .doc-toolbar__info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--google-text-secondary);
+    }
+    .doc-toolbar__info .material-symbols-outlined {
+      font-size: 20px;
+      color: var(--google-blue);
+    }
+    .doc-toolbar__badge {
+      background: var(--google-blue-bg);
+      color: var(--google-blue);
+      border: 1px solid rgba(26, 115, 232, 0.3);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .doc-toolbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .doc-toolbar__actions .google-btn {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      border-radius: 9999px;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Authentic Word / Docs Document Sheet */
+    .word-doc-sheet {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff !important;
+      color: #111827 !important;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border-radius: 3px;
+      padding: 52px 60px;
+      font-family: 'Calibri', 'Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    /* Document Typography (Strict ATS Legibility) */
+    .word-doc-sheet h1,
+    .word-doc-sheet h2,
+    .word-doc-sheet h3,
+    .word-doc-sheet p,
+    .word-doc-sheet ul,
+    .word-doc-sheet li,
+    .word-doc-sheet strong,
+    .word-doc-sheet span {
+      color: #111827 !important;
+      text-align: left;
+    }
+
+    /* Candidate Header */
+    .doc-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #111827;
+    }
+    .doc-name {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #111827 !important;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0 0 4px 0;
+      line-height: 1.15;
+    }
+    .doc-headline {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151 !important;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .doc-meta-row {
+      font-size: 12.5px;
+      color: #4b5563 !important;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      text-align: center;
+    }
+    .doc-meta-row a {
+      color: #1a73e8 !important;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .doc-meta-row a:hover {
+      text-decoration: underline;
+    }
+    .doc-bullet-sep {
+      color: #9ca3af !important;
+      user-select: none;
+    }
+
+    /* Document Sections */
+    .doc-section {
+      margin-bottom: 18px;
+    }
+    .doc-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #111827 !important;
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 3px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+    .doc-paragraph {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #374151 !important;
+      margin: 0 0 8px 0;
+      text-align: left;
+      text-wrap: pretty;
+    }
+
+    /* Experience, Education & Project Items */
+    .doc-item {
+      margin-bottom: 14px;
+    }
+    .doc-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .doc-item-title-group {
+      font-size: 13.5px;
+      color: #111827 !important;
+    }
+    .doc-item-title-group strong {
+      font-weight: 700;
+      color: #111827 !important;
+    }
+    .doc-item-title-group em {
+      font-style: italic;
+      color: #374151 !important;
+    }
+    .doc-item-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4b5563 !important;
+      white-space: nowrap;
+    }
+    .doc-item-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #4b5563 !important;
+      margin-bottom: 4px;
+      font-style: italic;
+    }
+
+    /* Standard ATS Bullet Points */
+    .doc-bullets {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+      list-style-type: disc;
+    }
+    .doc-bullets li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #374151 !important;
+      margin-bottom: 4.5px;
+      text-align: left;
+      text-wrap: pretty;
+    }
+    .doc-bullets li strong {
+      color: #111827 !important;
+      font-weight: 600;
+    }
+
+    /* Skills Keyword Categories (ATS Parsing Standard) */
+    .doc-skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .doc-skill-row {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #374151 !important;
+    }
+    .doc-skill-row strong {
+      color: #111827 !important;
+      font-weight: 700;
+    }
+
+    /* Project Items */
+    .doc-project-item {
+      margin-bottom: 10px;
+    }
+    .doc-project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .doc-project-title {
+      font-size: 13.5px;
+      color: #111827 !important;
+    }
+    .doc-project-title strong {
+      font-weight: 700;
+    }
+    .doc-project-link {
+      font-size: 12px;
+      color: #1a73e8 !important;
+      text-decoration: none;
+    }
+    .doc-project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Adaptation for Mobile View */
+    @media screen and (max-width: 768px) {
+      .doc-canvas {
+        padding: 12px 8px 32px 8px;
+      }
+      .word-doc-sheet {
+        padding: 24px 18px;
+        font-size: 13px;
+        border-radius: 0;
+      }
+      .doc-name {
+        font-size: 22px;
+      }
+      .doc-item-header,
+      .doc-project-header {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .doc-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .doc-toolbar__actions {
+        justify-content: stretch;
+      }
+      .doc-toolbar__actions .google-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    /* ==========================================================================
+       Print Stylesheet: Exact 1:1 Word / Docs Output on A4
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 16mm;
+        @top-left { content: none !important; }
+        @top-center { content: none !important; }
+        @top-right { content: none !important; }
+        @bottom-left { content: none !important; }
+        @bottom-center { content: none !important; }
+        @bottom-right { content: none !important; }
+      }
+
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      /* Hide interactive app bar, menus, dropdowns, and website footer */
+      .google-app-bar,
+      .google-top-nav,
+      .google-apps-container,
+      .doc-toolbar,
+      #sidebar-toggle,
+      #theme-toggle-group,
+      .no-print,
+      footer {
+        display: none !important;
+      }
+
+      .google-layout,
+      .google-main-content,
+      .doc-canvas {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        height: auto !important;
+        min-height: auto !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+
+      .word-doc-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11.5px !important;
+        line-height: 1.42 !important;
+      }
+
+      .word-doc-sheet h1,
+      .word-doc-sheet h2,
+      .word-doc-sheet h3,
+      .word-doc-sheet p,
+      .word-doc-sheet ul,
+      .word-doc-sheet li,
+      .word-doc-sheet strong,
+      .word-doc-sheet span {
+        color: #000000 !important;
+      }
+
+      .doc-header {
+        margin-bottom: 12px !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1.5px solid #000000 !important;
+      }
+      .doc-name {
+        font-size: 21px !important;
+        color: #000000 !important;
+      }
+      .doc-headline {
+        font-size: 12px !important;
+        color: #000000 !important;
+      }
+      .doc-meta-row {
+        font-size: 10.5px !important;
+        color: #000000 !important;
+      }
+      .doc-meta-row a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+
+      .doc-section {
+        margin-bottom: 12px !important;
+      }
+      .doc-section-title {
+        font-size: 11.5px !important;
+        border-bottom: 1.2px solid #000000 !important;
+        margin-top: 10px !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 2px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        color: #000000 !important;
+      }
+
+      .doc-paragraph {
+        font-size: 11px !important;
+        line-height: 1.42 !important;
+        color: #000000 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .doc-item {
+        margin-bottom: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .doc-item-title-group {
+        font-size: 11.5px !important;
+      }
+      .doc-item-title-group strong {
+        color: #000000 !important;
+      }
+      .doc-item-date {
+        font-size: 10.5px !important;
+        color: #000000 !important;
+      }
+      .doc-item-desc {
+        font-size: 10.5px !important;
+        color: #000000 !important;
+      }
+
+      .doc-bullets {
+        margin: 2px 0 4px 16px !important;
+      }
+      .doc-bullets li {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        color: #000000 !important;
+        margin-bottom: 2.5px !important;
+      }
+
+      .doc-skill-row {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        color: #000000 !important;
+      }
+
+      .doc-project-item {
+        margin-bottom: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .doc-project-title {
+        font-size: 11px !important;
+      }
+      .doc-project-link {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Google Workspace / Developer App Bar -->
+  <header class="google-app-bar">
+    <div class="google-app-bar__left">
+      <button class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="/" class="google-logo">
+        <span class="google-logo__name">Solomon Rajan</span>
+      </a>
+    </div>
+
+    <!-- Navigation List (Standard for consistent UX) -->
+    <nav class="google-top-nav" id="google-sidebar">
+      <ul class="google-nav-list">
+        <li class="google-nav-item">
+          <a href="/" class="google-nav-link">
+            <span class="material-symbols-outlined">account_circle</span>
+            Home
+          </a>
+        </li>
+        <li class="google-nav-item">
+          <a href="/about" class="google-nav-link">
+            <span class="material-symbols-outlined">badge</span>
+            About
+          </a>
+        </li>
+        <li class="google-nav-item">
+          <a href="/portfolio" class="google-nav-link">
+            <span class="material-symbols-outlined">work</span>
+            Portfolio
+          </a>
+        </li>
+        <li class="google-nav-item">
+          <a href="/blog" class="google-nav-link">
+            <span class="material-symbols-outlined">article</span>
+            Blog
+          </a>
+        </li>
+        <li class="google-nav-item">
+          <a href="/contact" class="google-nav-link">
+            <span class="material-symbols-outlined">contact_page</span>
+            Contact
+          </a>
+        </li>
+        <li class="google-nav-item">
+          <a href="/changelog" class="google-nav-link">
+            <span class="material-symbols-outlined">update</span>
+            Changelog
+          </a>
+        </li>
+        <hr style="border: 0; border-top: 1px solid var(--google-border-color); margin: 8px 0;">
+        <li class="google-nav-item google-theme-control-container">
+          <div class="google-theme-segmented-control" id="theme-toggle-group">
+            <button class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
+              <span class="material-symbols-outlined">monitor</span>
+            </button>
+            <button class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
+              <span class="material-symbols-outlined">light_mode</span>
+            </button>
+            <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
+              <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Top App Bar Right Actions -->
+    <div class="google-app-bar__right">
+      <!-- Quick Print Button -->
+      <button onclick="window.print()" class="google-btn google-btn--icon-only" title="Print or Save PDF" aria-label="Print or Save PDF" style="height: 38px; padding: 0 12px; gap: 6px;">
+        <span class="material-symbols-outlined" style="font-size: 19px;">print</span>
+        <span style="font-size: 13px; font-weight: 500;" class="hide-mobile">Print</span>
+      </button>
+
+      <!-- Apps Dropdown -->
+      <div class="google-apps-container">
+        <button class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
+          <span class="material-symbols-outlined">apps</span>
+        </button>
+        <div class="google-apps-dropdown" id="google-apps-dropdown">
+          <div class="google-apps-header">
+            <span>Your favourites</span>
+          </div>
+          <div class="google-apps-grid">
+            <a href="https://github.com/solomonrajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/github.svg" alt="GitHub">
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/solomonrajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/linkedin.svg" alt="LinkedIn">
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://liberapay.com/solomon.rajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/liberapay.svg" alt="Liberapay">
+              <span>Liberapay</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/kofi.svg" alt="Ko-fi">
+              <span>Ko-fi</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/buymeacoffee.svg" alt="Coffee">
+              <span>Coffee</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/gitlab.svg" alt="GitLab">
+              <span>GitLab</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/reddit.svg" alt="Reddit">
+              <span>Reddit</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/x.svg" alt="X">
+              <span>X</span>
+            </a>
+            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logos/telegram.svg" alt="Telegram">
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="google-layout">
+    <main class="google-main-content">
+      <div class="doc-canvas">
+
+        <!-- Top Word / Docs Document Actions Toolbar -->
+        <div class="doc-toolbar">
+          <div class="doc-toolbar__info">
+            <span class="material-symbols-outlined">description</span>
+            <span>Word Document File View</span>
+            <span class="doc-toolbar__badge">
+              <span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+              ATS-Optimized Format
+            </span>
+          </div>
+          <div class="doc-toolbar__actions">
+            <button onclick="window.print()" class="google-btn google-btn--primary" title="Print Word Resume or Save as PDF">
+              <span class="material-symbols-outlined" style="font-size: 17px;">print</span>
+              Print / Save PDF
+            </button>
+            <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="google-btn" title="Download Document PDF">
+              <span class="material-symbols-outlined" style="font-size: 17px;">download</span>
+              Download PDF
+            </a>
+            <a href="contact.html" class="google-btn" title="Contact Solomon">
+              <span class="material-symbols-outlined" style="font-size: 17px;">mail</span>
+              Contact
+            </a>
+          </div>
+        </div>
+
+        <!-- Word Document Sheet (ATS-Friendly 1:1 Clean Page) -->
+        <article class="word-doc-sheet" id="resume-document">
+
+          <!-- Candidate Header -->
+          <header class="doc-header">
+            <h1 class="doc-name">Solomon Rajan</h1>
+            <div class="doc-headline">Officer, Labour Relations &amp; HR Operations Specialist &bull; Certified Labour Welfare Officer</div>
+            <div class="doc-meta-row">
+              <span>Kottayam, Kerala, India</span>
+              <span class="doc-bullet-sep">&bull;</span>
+              <a href="https://solomonrajan.github.io" target="_blank" rel="noopener noreferrer">solomonrajan.github.io</a>
+              <span class="doc-bullet-sep">&bull;</span>
+              <a href="https://linkedin.com/in/solomonrajan" target="_blank" rel="noopener noreferrer">linkedin.com/in/solomonrajan</a>
+              <span class="doc-bullet-sep">&bull;</span>
+              <a href="https://github.com/solomonrajan" target="_blank" rel="noopener noreferrer">github.com/solomonrajan</a>
+              <span class="doc-bullet-sep">&bull;</span>
+              <a href="contact.html">Contact via Form</a>
+            </div>
+          </header>
+
+          <!-- Section 1: Professional Summary -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Professional Summary</h2>
+            <p class="doc-paragraph">
+              Seasoned Human Resources Professional and certified Labour Welfare Officer with over 5 years of progressive experience advancing from medical social work to manufacturing plant-level industrial relations and HR operations leadership. Proven expertise in strict statutory labor compliance, bipartite collective bargaining, dispute mediation, and domestic enquiry protocols under the Factories Act, Industrial Disputes Act, and state factory rules. Direct management of workforce welfare amenities, contractor labor governance, biometric attendance reconciliation, and end-to-end payroll administration. Concurrently an open-source Android and web developer leveraging software architecture principles to automate HR workflows and design privacy-first digital tools.
+            </p>
+          </section>
+
+          <!-- Section 2: Core Competencies & Technical Skills (ATS Keyword Rich) -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Core Competencies &amp; Technical Skills</h2>
+            <div class="doc-skills-list">
+              <div class="doc-skill-row">
+                <strong>Labour Laws &amp; Statutory Compliance:</strong> Factories Act 1948, Industrial Disputes Act 1947, Contract Labour (R&amp;A) Act 1970, Payment of Wages Act, Minimum Wages Act, Employees' State Insurance (ESI) Act, Employees' Provident Funds (EPF) Act, Maternity Benefit Act, Payment of Gratuity Act, Model Standing Orders, Domestic Inquiries &amp; Disciplinary SOPs, Conciliation Proceedings.
+              </div>
+              <div class="doc-skill-row">
+                <strong>Industrial Relations &amp; HR Operations:</strong> Bipartite Negotiations, Trade Union Relations, Grievance Arbitration, End-to-End Payroll Administration, Biometric Time &amp; Attendance Reconciliations, Statutory Registers &amp; Annual Returns, Talent Acquisition &amp; Onboarding, HR Policy Formulation, Regulatory Inspection Audit Readiness.
+              </div>
+              <div class="doc-skill-row">
+                <strong>Employee Welfare &amp; Counseling:</strong> Individual &amp; Group Counseling, Workplace Psychosocial Support, Safety &amp; Health Committees, Canteen Management, Creche Administration, Crisis Intervention &amp; Conflict De-escalation, Employee Engagement Programs.
+              </div>
+              <div class="doc-skill-row">
+                <strong>Technology &amp; Software Architecture:</strong> Modern HRMS &amp; ATS Platforms, Advanced Microsoft Excel (Pivot Tables, VLOOKUP, Audit Modeling, Data Analytics), Android Development (Kotlin, Java, Android SDK), SQLite Local Databases, Web Technologies (HTML5, CSS3, Vanilla JavaScript), Git &amp; GitHub Version Control.
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Professional Experience (Reverse Chronological) -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Professional Experience</h2>
+
+            <!-- Role 1 -->
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Officer, Labour Relations</strong> &mdash; <em>Madura Coats</em>
+                </div>
+                <div class="doc-item-date">August 2026 &mdash; Present | Tamil Nadu, India</div>
+              </div>
+              <div class="doc-item-desc">Overseeing manufacturing plant labour relations, statutory governance, worker welfare administration, and union alignment.</div>
+              <ul class="doc-bullets">
+                <li>Direct comprehensive manufacturing site labour relations, bipartite council meetings, and grievance mediation between plant workforce, union representatives, and executive management.</li>
+                <li>Ensure 100% rigorous statutory compliance across the Factories Act, Industrial Disputes Act, Contract Labour (R&amp;A) Act, Payment of Wages, ESI, and EPF regulations.</li>
+                <li>Administer mandatory factory welfare amenities including canteen management committees, occupational health clinics, factory safety protocols, and creche facilities.</li>
+                <li>Formulate and enforce structured grievance redressal procedures, standard operating procedures (SOPs) for workplace discipline, charge-sheet issuance, and domestic enquiry protocols.</li>
+              </ul>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Personnel Executive &amp; Welfare Officer</strong> &mdash; <em>Poabs Enterprises Private Limited</em>
+                </div>
+                <div class="doc-item-date">June 2023 &mdash; July 2026 | Kerala, India</div>
+              </div>
+              <div class="doc-item-desc">Managed manufacturing personnel operations, talent acquisition pipelines, automated payroll reconciliation, and employee counseling.</div>
+              <ul class="doc-bullets">
+                <li>Orchestrated full-lifecycle talent acquisition, technical candidate screening, structured induction programs, and seamless onboarding across operational units.</li>
+                <li>Administered automated biometric attendance tracking, leave reconciliations, and managed monthly payroll disbursement workflows for over 500+ employees.</li>
+                <li>Prepared, maintained, and audited statutory registers, inspections documentation, annual regulatory returns, and employee insurance claims.</li>
+                <li>Conducted individual employee counseling, stress management interventions, and interpersonal communication training programs.</li>
+              </ul>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Child Welfare Officer</strong> &mdash; <em>Reaching the Unreached</em>
+                </div>
+                <div class="doc-item-date">December 2021 &mdash; March 2023 | Tamil Nadu, India</div>
+              </div>
+              <div class="doc-item-desc">Directed child welfare advocacy, psychosocial rehabilitation programs, and statutory child protection governance.</div>
+              <ul class="doc-bullets">
+                <li>Spearheaded social casework, rights advocacy, and psychological rehabilitation programs for vulnerable children and community families.</li>
+                <li>Partnered with pediatric medical staff, clinical psychologists, and educators to construct personalized developmental roadmaps.</li>
+                <li>Maintained thorough case records, regulatory documentation, and compliance with statutory child protection bodies.</li>
+              </ul>
+            </div>
+
+            <!-- Role 4 -->
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Medical Social Worker</strong> &mdash; <em>Covai Care Centre</em>
+                </div>
+                <div class="doc-item-date">September 2020 &mdash; December 2021 | Tamil Nadu, India</div>
+              </div>
+              <div class="doc-item-desc">Provided psychiatric social work, patient counseling, and healthcare community guidance.</div>
+              <ul class="doc-bullets">
+                <li>Delivered clinical social work assessments, grief counseling, and crisis intervention for patients and primary caregivers.</li>
+                <li>Facilitated supportive psycho-social therapy groups and coordinated public healthcare awareness campaigns.</li>
+              </ul>
+            </div>
+
+          </section>
+
+          <!-- Section 4: Education & Academic Credentials -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Education &amp; Academic Credentials</h2>
+
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Post Graduate Diploma in Human Resource Management (PGDHRM)</strong> &mdash; <em>Indira Gandhi National Open University (IGNOU)</em>
+                </div>
+                <div class="doc-item-date">June 2025</div>
+              </div>
+              <div class="doc-item-desc">Specialization: Strategic HRM, Industrial Relations Framework, Indian Labour Legislations, Talent Management, and Compensation Structuring.</div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Master of Social Work (MSW)</strong> &mdash; <em>Madurai Kamaraj University</em>
+                </div>
+                <div class="doc-item-date">September 2020</div>
+              </div>
+              <div class="doc-item-desc">Specialization: Medical &amp; Psychiatric Social Work, Community Development, Social Research Methodology, and Welfare Administration.</div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Post Graduate Diploma in Counselling</strong> &mdash; <em>Madurai Kamaraj University</em>
+                </div>
+                <div class="doc-item-date">September 2019</div>
+              </div>
+              <div class="doc-item-desc">Specialization: Therapeutic Counseling Techniques, Psychometric Assessment, Interpersonal Conflict Resolution, and Mental Health Guidance.</div>
+            </div>
+
+            <div class="doc-item">
+              <div class="doc-item-header">
+                <div class="doc-item-title-group">
+                  <strong>Bachelor of Social Work (BSW)</strong> &mdash; <em>Mahatma Gandhi University</em>
+                </div>
+                <div class="doc-item-date">March 2016</div>
+              </div>
+              <div class="doc-item-desc">Specialization: Social Welfare Policies, Grassroots Community Organization, Field Work Practicum, and Institutional Governance.</div>
+            </div>
+
+          </section>
+
+          <!-- Section 5: Featured Technical Projects & Open Source -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Featured Technical Projects &amp; Open Source</h2>
+
+            <div class="doc-project-item">
+              <div class="doc-project-header">
+                <div class="doc-project-title">
+                  <strong>CashLedger</strong> &mdash; <em>Native Android Expense &amp; Budget Manager</em> (Kotlin, Android SDK, SQLite, Material Design 3)
+                </div>
+                <a href="https://github.com/solomonrajan/cashledger" target="_blank" rel="noopener noreferrer" class="doc-project-link">github.com/solomonrajan/cashledger</a>
+              </div>
+              <ul class="doc-bullets">
+                <li>Engineered an offline-first financial accounting Android application featuring local database encryption, Material Design 3 Expressive guidelines, zero third-party telemetry trackers, and 100% user data ownership.</li>
+              </ul>
+            </div>
+
+            <div class="doc-project-item">
+              <div class="doc-project-header">
+                <div class="doc-project-title">
+                  <strong>MoneyWallet (Community Fork)</strong> &mdash; <em>Open-Source Financial Tracker</em> (Java, Android SDK, WebDAV Sync)
+                </div>
+                <a href="https://github.com/solomonrajan/moneywallet" target="_blank" rel="noopener noreferrer" class="doc-project-link">github.com/solomonrajan/moneywallet</a>
+              </div>
+              <ul class="doc-bullets">
+                <li>Actively maintained community fork providing offline-first accounting, custom currency denominations, WebDAV cloud synchronization, and isolated storage permissions.</li>
+              </ul>
+            </div>
+
+            <div class="doc-project-item">
+              <div class="doc-project-header">
+                <div class="doc-project-title">
+                  <strong>Expense-Manager</strong> &mdash; <em>Lightweight Personal Finance Tool</em> (Kotlin, Android SDK, Clean Architecture)
+                </div>
+                <a href="https://github.com/solomonrajan/Expense-Manager" target="_blank" rel="noopener noreferrer" class="doc-project-link">github.com/solomonrajan/Expense-Manager</a>
+              </div>
+              <ul class="doc-bullets">
+                <li>Streamlined native Android utility focused on rapid transaction capture, category breakdown analytics, and zero battery drain.</li>
+              </ul>
+            </div>
+
+            <div class="doc-project-item">
+              <div class="doc-project-header">
+                <div class="doc-project-title">
+                  <strong>solomonrajan.github.io</strong> &mdash; <em>Minimalist Workspace &amp; Documentation Website</em> (HTML5, CSS3 Tokens, Vanilla JS)
+                </div>
+                <a href="https://github.com/solomonrajan/solomonrajan.github.io" target="_blank" rel="noopener noreferrer" class="doc-project-link">github.com/solomonrajan/solomonrajan.github.io</a>
+              </div>
+              <ul class="doc-bullets">
+                <li>Strict minimalist developer workspace architecture adhering to Google Material Design 3 Expressive tokens, native ES6+ JavaScript, dynamic theming, and zero build toolchains.</li>
+              </ul>
+            </div>
+
+          </section>
+
+          <!-- Section 6: Certifications & Licenses -->
+          <section class="doc-section">
+            <h2 class="doc-section-title">Certifications &amp; Licenses</h2>
+            <ul class="doc-bullets">
+              <li><strong>Certified Labour Welfare Officer:</strong> Recognized qualification under statutory state factory rules and industrial welfare governance.</li>
+              <li><strong>Industrial Relations &amp; Dispute Redressal:</strong> Advanced certification in domestic inquiries, charge-sheet drafting, and statutory standing orders.</li>
+              <li><strong>Occupational Safety &amp; Health Administration:</strong> Factory inspection protocols, hazard prevention, and worker safety governance standards.</li>
+            </ul>
+          </section>
+
+          <!-- Section 7: Languages -->
+          <section class="doc-section" style="margin-bottom: 0;">
+            <h2 class="doc-section-title">Languages</h2>
+            <p class="doc-paragraph" style="margin-bottom: 0;">
+              <strong>English:</strong> Professional Working Proficiency &bull; 
+              <strong>Malayalam:</strong> Native / Mother Tongue &bull; 
+              <strong>Tamil:</strong> Full Professional Working Proficiency
+            </p>
+          </section>
+
+        </article>
+
+        <!-- Footer Note -->
+        <footer style="text-align: center; padding: 28px 0 16px 0; color: var(--google-text-secondary); font-size: 13px;">
+          <p style="text-align: center; margin-bottom: 6px;">
+            ATS-Friendly Curriculum Vitae &bull; Professional Profile of Solomon Rajan
+          </p>
+          <p style="text-align: center; margin: 0;">
+            <a href="index.html" style="color: var(--google-blue);">Return to Workspace Home</a> &bull;
+            <a href="about.html" style="color: var(--google-blue);">About Page</a> &bull;
+            <a href="portfolio.html" style="color: var(--google-blue);">Portfolio</a> &bull;
+            <a href="contact.html" style="color: var(--google-blue);">Contact Page</a>
+          </p>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+</html>

@@ -4,6 +4,1727 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.7 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">commit</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.7</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Node Connection</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:26 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Full Node-to-Node Timeline Spine (<code>changelog.html</code>):</strong> Moved the vertical connector pseudo-element from <code>.changelog-node-wrapper::after</code> (whose flex box ended above <code>.changelog-item</code>'s <code>padding-bottom: 24px</code>) onto <code>.changelog-item::after</code> (<code>top: 38px; bottom: 0; left: 20px;</code>) so the spine bridges the full 24px gap cleanly into the next card icon.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.6 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">timeline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.6</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Line Fix</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:25 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Connected Changelog Timeline Spine (<code>changelog.html</code>):</strong> Fixed <code>.changelog-node-wrapper::after</code> being clipped at the bottom edge of <code>.changelog-item</code> by <code>content-visibility: auto</code> paint containment; replaced the flex <code>gap: 24px</code> with internal <code>padding-bottom: 24px</code> on <code>.changelog-item</code> (<code>bottom: 0</code> on <code>::after</code>) and sharpened the connector contrast for light and dark themes.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.5 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">drive_file_rename_outline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.5</span>
+            <span class="changelog-tag changelog-tag--maintenance" style="background: var(--google-blue); color: white;">Changelog Route Rename</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:17 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Renamed <code>updates.html</code> to <code>changelog.html</code>:</strong> Renamed the standalone changelog page from <code>updates.html</code> to <code>changelog.html</code> and updated navigation/tile links across <code>index.html</code>, main pages, <code>changelog.html</code>, and <code>assets/blog/*</code> templates from <code>/updates</code> and <code>updates.html</code> to <code>/changelog</code> and <code>changelog.html</code>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">fiber_manual_record</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.4</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Static Badge &amp; Blinking Dot</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:13 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>About Hero Eyebrow Badge (<code>about.html</code>):</strong> Removed hover color, border, weight, and dot-scale transitions from <code>.about-status-pill</code> (<em>Personal Info &middot; HR &amp; Social Work Journey</em>) and added a continuous live blinking beacon animation (<code>aboutStatusBlink</code>) to <code>.about-status-dot</code> with <code>prefers-reduced-motion</code> support.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">swap_vert</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.3</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Mobile Scroll Fix</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:11 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Mobile Vertical Scroll Restoration (<code>style.css</code>):</strong> Fixed mobile (<code>&le; 900px</code>) vertical scrolling being locked when setting <code>overflow-x: hidden</code> alone left desktop <code>body { overflow-y: hidden }</code> active; switched mobile <code>body</code> to <code>overflow-y: visible</code> with <code>overflow-x: clip</code> so document scrolling works smoothly under the floating dock pill.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">smartphone</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.2</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Mobile Dock &amp; Motion Parity</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:10 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Mobile Floating Dock Pill &amp; Scroll Blend (<code>style.css</code>):</strong> Converted the mobile navbar (<code>&le; 900px</code>) into a centered floating frosted dock pill with the static <em>Solomon Rajan</em> watermark, progressive blurred scroll blend under the bar (<code>.google-layout::before</code>), and a floating rounded glass navigation drawer.</li>
+          <li><strong>Mobile Liquid Nav Pill &amp; Touch Kinetic Parity (<code>main.js</code> &amp; <code>index.html</code>):</strong> Enabled the sliding frosted liquid highlighter pill (<code>.google-nav-pill</code>) inside the mobile drawer across touch, click, and drawer toggle events, and added staggered variable-font touch tap ripples to all <code>[data-kinetic]</code> headings on mobile.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">branding_watermark</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.1</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Static Brand Watermark</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:08 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Stable Watermark <em>Solomon Rajan</em> in Navbar:</strong> Removed <code>initNavBrandWave()</code> from <code>main.js</code> and all hover effects on <code>.google-logo</code> in <code>style.css</code>, styling the navbar brand wordmark as a calm, completely stationary subtle watermark (<code>var(--google-text-secondary)</code> at <code>0.78</code> opacity).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">waves</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.0</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Locked Dock Brand Wave</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:06 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Zero-Shift Harmonic Ribbon Wave on Navbar <em>Solomon Rajan</em>:</strong> Locked <code>.google-app-bar__left</code> pixel width on desktop (<code>&ge; 901px</code>) and replaced the global <code>wdth</code>-expanding <code>.google-logo:hover</code> rule in <code>style.css</code> with <code>initNavBrandWave()</code> in <code>main.js</code>, driving a unique counter-balanced optical ribbon wave (<code>opsz</code> 28&rarr;96, inverse condensed crest + lifted shoulder wave, Google Blue peak tint) that animates smoothly without shifting the floating dock pill or nav highlighter.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.9 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">linear_scale</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.9</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Liquid Sliding Nav Pill</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:03 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Fluid Liquid Highlighter Pill in Floating Dock Navbar:</strong> Added a shared GPU-composited sliding frosted pill (<code>.google-nav-pill</code> via <code>initNavLiquidPill()</code> in <code>main.js</code> and <code>style.css</code>) that glides and morphs width smoothly from the active page tab to any hovered or focused nav link and flows back on leave.</li>
+          <li><strong>Blog Subpage Active Tab Fix:</strong> Updated <code>normalizePageName()</code> in <code>main.js</code> so individual blog article pages keep <em>Blog</em> highlighted as the resting active tab.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.8 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">gradient</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.8</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Fluent Dock Scroll Blend</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:58 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Fluent Under-Dock Scroll Blending in <code>style.css</code>:</strong> Upgraded <code>.google-app-bar</code> on desktop (<code>&ge; 901px</code>) to float fixed over the full-height scroll canvas (<code>position: fixed</code>) paired with a progressive frosted fade scrim (<code>.google-layout::before</code> with feathered <code>mask-image</code> and <code>blur(10px)</code>) so scrolled content glides and melts smoothly beneath the centered dock pill without any hard horizontal cutoff line.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.7 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">view_carousel</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.7</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Unified Floating Dock</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:53 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Unified Centered Dock Pill Navbar:</strong> Consolidated the <strong>Solomon Rajan</strong> wordmark, navigation links, segmented theme switcher, and Apps drawer trigger into one centered frosted-glass floating dock pill in <code>style.css</code> on desktop (<code>&ge; 901px</code>).</li>
+          <li><strong>Navbar Cleanup Across All 12 Pages:</strong> Removed the <em>Workspace</em> subtitle and the navbar profile avatar ring from all subpages and blog posts.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.6 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">dock_to_bottom</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.6</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Floating Dock Navbar</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:49 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Floating Centered Frosted Dock Pill Navbar:</strong> Converted the full-width top app bar on desktop (<code>&ge; 901px</code>) in <code>style.css</code> into a transparent 3-column layout anchoring a centered frosted-glass navigation dock pill (including navigation links and aligned segmented theme controls) flanked by matching brand and utility capsules, while keeping the mobile drawer intact.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.5 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">menu</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.5</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Navigation Update</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:47 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Replaced <em>Resume</em> with <em>About</em> in Top Navbar:</strong> Updated the second navigation bar item across all 6 subpages and all 6 blog post pages from <code>/resume</code> (<em>Resume</em>) to <code>/about</code> (<em>About</em> with the <code>badge</code> Material Symbol icon), and highlighted <em>About</em> as the active nav tab on <code>about.html</code>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">animation</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.4</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Pure Axis Motion</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:48 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Pure Colorless Variable Wave on <em>About Solomon Rajan.</em>:</strong> Removed dynamic hover and click color overrides from <code>#about-hero-heading</code> in <code>about.html</code> so every character preserves its natural ink tone while animating smoothly across weight, optical size, width, grade, and vertical lift.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">gesture</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.3</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Inline Bio Kinetic Name</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:45 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Interactive Variable Wave on Inline <em>Solomon Rajan</em>:</strong> Extracted a shared <code>bindVariableWave()</code> engine in <code>about.html</code> so <em>Solomon Rajan</em> inside the opening <em>&ldquo;Hello! I am Solomon Rajan&hellip;&rdquo;</em> bio paragraph shares the same per-letter cursor proximity weight/grade surge (<code>wght</code> 560&rarr;800, <code>opsz</code> 24&rarr;96, <code>GRAD</code> 0&rarr;120, <code>0.46px</code> optical grade stroke) and click/tap domino wave while leaving surrounding paragraph text clean.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">tune</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.2</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Unified Color &amp; Grade Boost</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:42 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Unified <em>Solomon Rajan.</em> Hover Color:</strong> Removed multi-color cycling on <em>Rajan.</em> and the tap domino ripple in <code>about.html</code> so both <em>Solomon</em> and <em>Rajan.</em> highlight cleanly in the same unified <code>var(--google-blue)</code> accent.</li>
+          <li><strong>Stronger Weightage &amp; Grade Surge on Hover:</strong> Lowered the resting weight/optical baseline (<code>wght</code> 540&ndash;560, <code>opsz</code> 36) and boosted hover proximity peaks across both <code>about.html</code> and <code>index.html</code> (<code>wght</code> 800, <code>opsz</code> 96, <code>GRAD</code> 120, plus crisp <code>0.62px&ndash;0.68px</code> optical grade stroke thickening) for unmistakably bolder, richer variable hover motion.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">animation</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.1</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Interactive Variable Motion</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:38 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Expressive Interactive Animations for <em>About Solomon Rajan.</em>:</strong> Upgraded <code>#about-hero-heading</code> into a 3-word contrasted variable showcase using <strong>Bricolage Grotesque</strong> (light editorial <em>About</em> + bold sculpted <em>Solomon Rajan.</em>) with per-letter cursor proximity morphing (<code>opsz</code>, <code>wdth</code>, <code>wght</code>), Google 4-color crest highlights, and click/tap domino letter ripples.</li>
+          <li><strong>Linked Philosophy Chips &amp; Liquid Milestone Cards:</strong> Added cursor-tracking in-glass liquid caustic highlights and optical-size/weight role sculpting to the 4 <strong>Career Evolution Arc</strong> nodes, interactive weight/glow transitions on the bio signature and status pill, and interactive hover/toggle linkage between the 3 philosophy chips and their corresponding career stages.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">font_download</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.0</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Variable Typography Overhaul</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 07:20 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Switched Sitewide Typeface System:</strong> Replaced <em>Google Sans Flex</em> &amp; <em>Google Sans Code</em> across all root pages, blog articles, stylesheets (<code>material-tokens.css</code>, <code>style.css</code>, <code>m3-expressive.css</code>), and kinetic scripts with <strong>Bricolage Grotesque</strong> (variable axes <code>opsz</code> 12&ndash;96, <code>wdth</code> 75&ndash;100, <code>wght</code> 200&ndash;800) for expressive headings, <strong>Plus Jakarta Sans</strong> (<code>wght</code> 300&ndash;800) for clean UI/body prose, and <strong>JetBrains Mono</strong> for badges and live metrics.</li>
+          <li><strong>Retuned Kinetic Per-Letter Typography:</strong> Recalibrated all 6 interactive hover modes (<code>bloom</code>, <code>bounce</code>, <code>stretch</code>, <code>editorial</code>, <code>pulse</code>, <code>precision</code>) and the interactive hero wordmark in <code>index.html</code> and <code>main.js</code> to animate <strong>Bricolage Grotesque</strong>&rsquo;s optical size, width, and weight axes cleanly.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.7.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">timeline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.7.4</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Career Evolution Arc</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 06:38 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Interactive Career Evolution Arc on <code>about.html</code>:</strong> Filled the lower hero space inside the <strong>About Solomon Rajan.</strong> card with a frosted 4-node career timeline rail (<code>2020</code> Medical Social Work &rarr; <code>2021</code> Child Welfare &rarr; <code>2023</code> Personnel &amp; Welfare &rarr; <code>2026</code> Labour Relations) wired to the role detail modal, paired with Google 4-color connector accents and 3 philosophy focus chips (<em>People-First Culture</em>, <em>Statutory Precision</em>, <em>Modern HRMS &amp; Code</em>).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.7.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">badge</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.7.3</span>
+            <span class="changelog-tag changelog-tag--content" style="background: var(--google-blue); color: white;">Career Snapshot Detail</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 06:36 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Enriched Career Snapshot Spotlight Card (<code>about.html</code>):</strong> Expanded the Band 1 Right spotlight card to balance the hero bio height with a 2&times;2 metrics grid (<code>4</code> Accredited Degrees, <code>500+</code> Workforce Payroll, <code>2 States</code> Tamil Nadu &amp; Kerala, <code>3 Langs</code> EN &middot; ML &middot; TA), three core domain highlight rows (Statutory Compliance, Welfare &amp; Grievances, Modern HR Tech), and a direct ATS Resume callout.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.7.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">dashboard</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.7.2</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">About Bento Redesign</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 06:32 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>12-Column Bento Card Architecture on <code>about.html</code>:</strong> Restructured the About page from a vertical list into an asymmetrical 12-column frosted Bento grid matching <code>index.html</code>: Band 1 pairs the 8-col Intro &amp; Philosophy card with a 4-col blue-tinted Career Snapshot spotlight card; Band 2 places Professional Experience and Education &amp; Certifications side-by-side (6+6 cols); Band 3 arranges the 4 skill pillars into equal 3-col Bento tiles.</li>
+          <li><strong>Asset Fix &amp; Modal Polish (<code>about.html</code> &amp; <code>assets/js/main.js</code>):</strong> Updated the Download Full Resume link to the verified <code>assets/docs/resume.pdf</code> path, added a modal close button and Escape-key dismissal, and wired <code>[data-kinetic]</code> per-letter variable-font effects across all Bento card headings.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.7.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">speed</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.7.1</span>
+            <span class="changelog-tag changelog-tag--perf" style="background: var(--google-blue); color: white;">60fps Render Performance</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 06:26 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Zero-Blur Compositor Ambient Planes (<code>assets/css/m3-expressive.css</code> &amp; <code>assets/css/style.css</code>):</strong> Replaced fullscreen animated CSS <code>--ai-angle</code> gradient rasterization, <code>filter: blur(76px)</code>, and <code>mix-blend-mode</code> on <code>.md-ai-plane</code> with pre-feathered multi-stop radial gradients moving strictly via GPU <code>translate3d()</code>.</li>
+          <li><strong>Eliminated Nested Backdrop-Filter Overdraw:</strong> Tuned card frosted glass to <code>blur(12px) saturate(130%)</code> with CSS containment, stripped redundant nested <code>backdrop-filter</code> passes from buttons, chips, nav pills, and form inputs, and added <code>content-visibility: auto</code> to <code>.changelog-item</code> cards on <code>updates.html</code>.</li>
+          <li><strong>Zero-Reflow Kinetic Headings &amp; Smooth Hover Tracking (<code>index.html</code> &amp; <code>assets/js/main.js</code>):</strong> Pre-cached character coordinates on <code>pointerenter</code>, toggled <code>.is-tracking</code> to stop CSS transitions fighting <code>requestAnimationFrame</code> updates, and replaced layout-reflowing <code>marginInline</code> animations with pure GPU transforms.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.7.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">design_services</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.7.0</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Sitewide Design System</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 05:38 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Unified <code>index.html</code> Design Language Across All Site Pages (<code>assets/css/style.css</code>, <code>assets/js/main.js</code>, <code>about.html</code>, <code>resume.html</code>, <code>portfolio.html</code>, <code>blog.html</code>, <code>contact.html</code>, <code>updates.html</code>, <code>assets/blog/*</code>):</strong> Extended the Google AI-era flowing gradient backdrop (<code>.md-ambient-glow</code> with 4 orbiting chromatic planes), LB* Frosted Glass cards (diagonal <code>135deg</code> frosted gradients, <code>backdrop-filter</code> blur, specular rim catchlights), frosted sticky header/dropdowns/modals, and anchored in-glass liquid hover buttons to every page across the portfolio.</li>
+          <li><strong>Variable Fonts &amp; Kinetic Card Headings Everywhere:</strong> Switched all subpages and blog posts to <code>Google Sans Flex</code> + <code>Google Sans Code</code> with early <code>theme.js</code> loading, unified the workspace wordmark styling, and added cursor-reactive per-letter variable-font waves to page and card headings via <code>initKineticHeadings()</code>.</li>
+          <li><strong>Justified Card Paragraph Alignment (<code>assets/css/m3-expressive.css</code> &amp; <code>assets/css/style.css</code>):</strong> Applied <code>text-align: justify</code>, <code>text-justify: inter-word</code>, and <code>hyphens: auto</code> across Hero and Bento card descriptions (<code>.md-hero__subtitle</code>, <code>.bento-resume__desc</code>, <code>.bento-card__desc</code>) and subpage card header/body paragraphs.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.17 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">auto_fix_high</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.17</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Liquid Glass Polish</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:54 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Removed Hero Top-Left Extra Outline (<code>assets/css/m3-expressive.css</code>):</strong> Removed the legacy blurred outer <code>.bento-hero::before</code> and <code>::after</code> halo layers so the hero Bento card shows one clean LB* frosted glass rim.</li>
+          <li><strong>Blended Frosted Status Pill:</strong> Softened <code>.md-hero__status-btn</code> into a low-contrast, <code>28px</code>-blurred frosted capsule without heavy drop shadow so &ldquo;Officer, Labour Relations &middot; India&rdquo; blends into the hero glass.</li>
+          <li><strong>Anchored In-Glass Liquid Button Motion (<code>assets/css/m3-expressive.css</code> &amp; <code>index.html</code>):</strong> Removed button translation/scaling displacement on hover and switched <code>--md-sys-motion-easing-liquid</code> to overshoot-free <code>cubic-bezier(0.22, 1, 0.36, 1)</code>, channeling hover energy into smooth internal radial caustics and flowing <code>--liq-pct</code> shimmer waves inside each capsule.</li>
+          <li><strong>Distinct Variable Hover on Every Card Heading:</strong> Differentiated all 6 card heading proximity waves so zero behaviors repeat (<code>bloom</code> rounded lift, <code>bounce</code> squircle blue pop, <code>stretch</code> wide architectural slab, <code>editorial</code> inverse hairline italic, <code>pulse</code> airy spacing glow, and <code>precision</code> tall compressed stamp).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.16 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">smart_button</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.16</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Frosted Glass Buttons</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:48 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>LB* Frosted Glass Material on Buttons &amp; Pills (<code>assets/css/m3-expressive.css</code>):</strong> Unified <code>.md-btn</code> variants, <code>.md-lens-chip</code>, <code>.md-hero__status-btn</code>, and <code>.md-icon-circle</code> with the same diagonal <code>135deg</code> frosted transparency gradients, <code>backdrop-filter</code> blur, crisp <code>1px</code> glass borders, and top-left specular inner catchlights used on the Bento cards while preserving liquid fluid hover motion.</li>
+          <li><strong>Removed Hero &ldquo;Get in Touch&rdquo; Button (<code>index.html</code>):</strong> Streamlined hero actions to <strong>View Resume</strong> and <strong>Download CV</strong>, keeping direct contact routing focused in the Contact Bento tile.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.15 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">view_quilt</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.15</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">LB Frosted Glass Cards</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:46 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>LB* Frosted Glass Card Materiality (<code>assets/css/m3-expressive.css</code>):</strong> Styled all Bento cards (Hero, About Me, Projects &amp; Portfolio, Experience &amp; Resume, Blog &amp; Insights, Contact, and Changelog) with diagonal <code>135deg</code> frosted transparency gradients (<code>backdrop-filter: blur(22px&ndash;24px) saturate(165%&ndash;170%)</code>), crisp semi-transparent <code>1px</code> glass borders, top-left specular inner catchlights, and airy depth shadows for both light and dark modes so the flowing background gradients shine smoothly through each card.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.14 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">gradient</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.14</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Fluid Ambient Gradient</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:42 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Flowing Orbital Google AI Gradient Planes (<code>assets/css/m3-expressive.css</code>):</strong> Upgraded the background gradient canvas (<code>.md-ambient-glow</code>) with a continuous 360-degree animated chromatic wash (<code>mdAmbientGradientSpin</code>) and replaced slow micro-drifts on the 4 overlapping Google energy planes (<code>blue</code>, <code>green</code>, <code>yellow</code>, <code>red</code>) with wide, organic multi-point orbital loops (<code>mdPlaneOrbitBlue/Green/Yellow/Red</code> over 12s&ndash;16s) so luminous hues visibly glide and intersect beneath the translucent Bento cards.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.13 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">format_color_text</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.13</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Wordmark Polish</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:40 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Unified Hero Name Color &amp; Removed Underline (<code>assets/css/m3-expressive.css</code>):</strong> Removed the gradient underline pseudo-element (<code>.md-hero__surname::after</code>) beneath &ldquo;Rajan.&rdquo; and removed the separate primary color override on <code>.md-hero__surname</code> so both &ldquo;Solomon&rdquo; and &ldquo;Rajan.&rdquo; share the same <code>--md-sys-color-on-surface</code> color.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.12 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">text_fields</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.12</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Kinetic Card Headings</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:38 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Per-Character Variable Font Proximity Waves on Bento Card Headings (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Added accessible word/character wrapping (<code>.md-kinetic-word</code> / <code>.md-kinetic-char</code>) and 6 distinct <code>requestAnimationFrame</code> proximity wave behaviors via <code>[data-kinetic]</code>: <em>About Me</em> (<code>bloom</code>), <em>Projects &amp; Portfolio</em> (<code>bounce</code>), <em>Experience &amp; Resume</em> (<code>stretch</code>), <em>Blog &amp; Insights</em> (<code>editorial</code>), <em>Contact</em> (<code>pulse</code>), and <em>Changelog</em> (<code>precision</code>).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.11 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">swap_horiz</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.11</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Bento Card Swap</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:36 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Swapped Experience &amp; Resume and About Me Bento Cards (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Promoted <strong>About Me</strong> (<code>about.html</code>) into the Band 1 Right spotlight card (<code>4</code> Accredited Degrees) and placed <strong>Experience &amp; Resume</strong> (<code>resume.html</code>) in the Band 2 card slot with the <code>work_history</code> icon, updating the Role Lens spotlight selector so the &ldquo;Labour &amp; HR&rdquo; lens continues highlighting the Experience &amp; Resume card.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.10 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">palette</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.10</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 Design + Liquid Hover</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:34 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Pure Material Design 3 Surfaces (<code>assets/css/m3-expressive.css</code>):</strong> Restored clean M3 visual styling across <code>.md-btn</code> variants, <code>.md-lens-chip</code>, <code>.md-hero__status-btn</code>, and <code>.md-icon-circle</code> using standard M3 color tokens (<code>--md-sys-color-primary</code>, <code>--md-sys-color-primary-container</code>, <code>--md-sys-color-surface-container-lowest/low</code>, and <code>--md-sys-color-outline-variant</code>) with no frosted glass bevels or gradient fills.</li>
+          <li><strong>Liquid Fluid Hover Motion Retained:</strong> Preserved the cursor-tracking fluid state-layer bloom (<code>--liq-x</code>, <code>--liq-y</code>), elastic spring dilation (<code>--md-sys-motion-easing-liquid</code>), subtle magnetic pointer pull (<code>--mag-x</code>, <code>--mag-y</code>), directional icon glide, and 6-axis variable-font swell.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.9 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">water_drop</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.9</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Liquid Glass Buttons</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:32 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Apple Liquid Glass Button Surfaces (<code>assets/css/m3-expressive.css</code>):</strong> Upgraded <code>.md-btn</code> variants, <code>.md-lens-chip</code>, <code>.md-hero__status-btn</code>, and <code>.md-icon-circle</code> into translucent frosted glass capsules (<code>backdrop-filter: blur(18px&ndash;20px) saturate(180%)</code>) with top specular meniscus bevels, refractive hairline borders, and elastic spring dilation (<code>--md-sys-motion-easing-liquid</code>) paired with 6-axis variable-font morphing.</li>
+          <li><strong>Cursor-Reactive Specular Caustic &amp; Magnetic Glide (<code>index.html</code>):</strong> Added a <code>requestAnimationFrame</code>-throttled pointer tracker updating <code>--liq-x</code>, <code>--liq-y</code>, <code>--mag-x</code>, and <code>--mag-y</code> CSS custom properties so luminous caustics and micro-elastic liquid pull glide smoothly across buttons without blur or layout jitter.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.8 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">animation</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.8</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Fluid Button Typography</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:30 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Synchronized 6-Axis Variable Font Button Interpolation (<code>assets/css/m3-expressive.css</code>):</strong> Aligned <code>font-variation-settings</code> across resting and hover states for <code>.md-btn</code>, <code>.md-btn--filled</code>, <code>.md-btn--tonal</code>, <code>.md-btn--text</code>, <code>.md-hero__status-btn</code>, <code>.md-lens-chip</code>, <code>.md-typescale-title-medium</code>, and <code>.bento-mini__label</code> using an identical 6-axis tuple (<code>GRAD</code>, <code>ROND</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>, <code>wght</code>) plus matching 4-axis Material Symbols transitions over M3 emphasized easing (<code>320ms&ndash;340ms</code>).</li>
+          <li><strong>Zero-Jitter Hover Spacing:</strong> Eliminated conflicting base <code>.md-btn:hover</code> overrides and locked resting/hover <code>wdth</code> on inline action buttons so labels swell in grade, roundness, and weight smoothly without shifting adjacent buttons.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.7 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">blur_on</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.7</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Translucent Layered Glass</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 01:24 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Full-Canvas Overlapping Google Energy Planes (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Expanded the Google AI-era ambient backdrop across the full viewport with four overlapping hue-shifted planes (Blue, Green, Yellow, Red) using <code>multiply</code>/<code>screen</code> chromatic blending (&ldquo;1 + 1 = 3&rdquo; intersections).</li>
+          <li><strong>Frosted Translucent Bento Surfaces:</strong> Converted all Bento cards (Hero, Experience, Portfolio, About, Blog, Contact, Changelog) into translucent layered glass planes (<code>backdrop-filter: blur(26px&ndash;28px) saturate(140%)</code>) with specular top edge highlights so underlying energy hues subtly reflect through each card.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.6 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">layers</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.6</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Borderless Tonal Blend</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:56 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Removed Card Outlines (<code>assets/css/m3-expressive.css</code>):</strong> Removed the gradient border rim on <code>.bento-hero</code> and the <code>1px</code> border on <code>.bento-about</code> so all Bento cards rely purely on borderless frosted and M3 tonal surface layering to blend smoothly into the background.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.5 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">horizontal_rule</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.5</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Top Edge Line Removed</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:53 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Removed Top Spectrum Line (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Removed the <code>3px</code> top-edge beam (<code>.md-ai-leading-edge</code>), keeping only the soft atmospheric horizon wash and the Hero card&rsquo;s directional conic glow.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.4</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Authentic AI-Era Conic Energy Glow</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:48 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Continuous Hue-Shifted Spectrum (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced discrete radial orbs with a single continuous high-luminance Google spectrum (<code>#EA4335</code> &rarr; <code>#FF6D3F</code> &rarr; <code>#FBBC04</code> &rarr; <code>#A3D942</code> &rarr; <code>#34A853</code> &rarr; <code>#1CB5BD</code> &rarr; <code>#4285F4</code> &rarr; <code>#7B9CFF</code>) eliminating washed-out pastel gaps.</li>
+          <li><strong>Houdini <code>@property --ai-angle</code> Hero Halo:</strong> Added an animated conic leading-edge rim and blurred outer halo hugging the Hero card&rsquo;s top-left leading edge and diffusing cleanly at the tail, plus an interior translucent energy sheen.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">flare</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.3</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Google AI-Era Visual Identity</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:46 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Google AI-Era 4-Color Spectrum (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Aligned all gradient effects strictly to Google&rsquo;s AI-era visual identity (&ldquo;energy&rdquo; metaphor) using hue-shifted high-luminance Red (<code>#EA4335</code>/<code>#FF6B5B</code>), Yellow (<code>#FBBC04</code>/<code>#FDD663</code>), Green (<code>#34A853</code>/<code>#5BB974</code>), and Blue (<code>#4285F4</code>/<code>#669DF6</code>) transitions.</li>
+          <li><strong>Luminous Leading Edge &amp; Directional Border:</strong> Added a crisp <code>3px</code> top leading-edge spectrum beam diffusing down into translucent 4-color orbs, a directional leading-edge gradient border on the frosted Hero card, and a 4-color hue-shifted pill underline under &ldquo;Rajan.&rdquo;.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">gradient</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.2</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Atmospheric Horizon Gradient</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:42 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Top Navbar Removed &amp; Atmospheric Glow Added (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Removed the top header bar and added a <code>danielsun.space</code>-inspired luminous atmospheric radial horizon glow (warm amber, Google Blue, and soft violet orbs) fading seamlessly behind a frosted translucent Bento Hero card.</li>
+          <li><strong>Hero Wordmark Kinetic Preservation:</strong> Migrated the per-character <code>Google Sans Flex</code> cursor-proximity and touch-wave animation directly onto &ldquo;Solomon Rajan.&rdquo; inside the hero headline.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">font_download</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.1</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Bespoke Variable-Font Effects</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:40 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Distinct Per-Word &amp; Per-Button Axes (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Gave &ldquo;Hi, I&rsquo;m&rdquo; (straightening slant/roundness), &ldquo;Solomon&rdquo; (wide geometric expansion), &ldquo;Rajan.&rdquo; (rounded oblique tilt), and each hero button (Filled, Tonal, Text) unique <code>Google Sans Flex</code> axis transitions on hover.</li>
+          <li><strong>Unique Card, Tag &amp; Icon Choreography:</strong> Tailored distinct variable animations across all six Bento cards, <code>Google Sans Code</code> pill tags/version badges, Material Symbols <code>FILL</code>/<code>wght</code>/<code>GRAD</code>/<code>opsz</code> shifts, and a subtle weight-breathing animation on the live IST clock.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.6.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">tune</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.6.0</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Full Variable Fonts &amp; Role Lens UX</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:36 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>100% Variable Fonts Across Landing Page (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced static <code>Google Sans</code> and <code>Roboto</code> imports on <code>index.html</code> with variable <code>Google Sans Flex</code> (<code>GRAD</code>, <code>ROND</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>, <code>wght</code>) for all UI/body/display copy and variable <code>Google Sans Code</code> (<code>wght 300..800</code>) for tabular metrics and clock readouts.</li>
+          <li><strong>Interactive Role Lens &amp; Kinetic Typography:</strong> Added interactive hero lens chips (Overview / Labour &amp; HR / Android &amp; Code) that smoothly morph hero copy, shift <code>Google Sans Flex</code> variable axes on the name, and spotlight matching Bento cards, alongside variable Material Symbols <code>FILL</code> transitions on card hover.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.18 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">waving_hand</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.18</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Personal Hero Copy</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:34 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Personal Hero Introduction (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced &ldquo;People. Purpose. Progress.&rdquo; with a two-part variable-font personal greeting (&ldquo;Hi, I&rsquo;m&rdquo; in slanted/rounded <code>Google Sans Flex</code> above bold &ldquo;Solomon Rajan.&rdquo; with a Google Blue tonal accent bar) and updated the hero subtitle to first-person copy.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.17 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">format_size</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.17</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Wordmark Scale</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:33 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Larger Navbar Wordmark (<code>assets/css/m3-expressive.css</code> &amp; <code>index.html</code>):</strong> Scaled &ldquo;Solomon Rajan&rdquo; to <code>clamp(1.375rem, 2.2vw, 1.75rem)</code> (<code>22px</code>&ndash;<code>28px</code>), tuned top bar height to <code>62px</code>, and aligned optical sizing (<code>opsz 28</code>) across CSS and interactive variable-font animation states.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.16 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">animation</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.16</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Interactive Variable Font Wordmark</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:32 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Interactive Variable-Font Navbar Animation (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Loaded full <code>Google Sans Flex</code> axes (<code>GRAD</code>, <code>ROND</code>, <code>opsz</code>, <code>slnt</code>, <code>wdth</code>, <code>wght</code>) and implemented per-character pointer-proximity and touch-wave animations on &ldquo;Solomon Rajan&rdquo; via smooth <code>font-variation-settings</code> interpolation (with <code>prefers-reduced-motion</code> fallback).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.15 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">title</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.15</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Navbar Wordmark Emphasis</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:30 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Wordmark-Only Header (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Removed the navbar logo icon so only &ldquo;Solomon Rajan&rdquo; appears, and increased the wordmark weight (<code>wght 700</code>) and grade (<code>GRAD 65</code> light / <code>40</code> dark) at <code>20px</code> for stronger typographic presence.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.14 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">text_fields</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.14</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Multi-Weight &amp; Grade Typography</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:27 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Google Fonts Weight &amp; Grade Guideline (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Updated <code>Google Sans Flex</code> to load full <code>GRAD</code> (<code>0..100</code>), <code>opsz</code> (<code>6..144</code>), and <code>wght</code> (<code>300..800</code>) axes alongside multi-weight <code>Google Sans</code> and <code>Google Sans Mono</code> (<code>400;500;700</code>).</li>
+          <li><strong>Dark-Mode Compensation &amp; Zero-Reflow Hover:</strong> Added theme-aware <code>--md-type-grad-*</code> tokens so dark surfaces prevent optical glyph thickening while interactive buttons and Bento card titles smoothly boost <code>GRAD</code> on hover without changing character widths or causing layout reflow.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.13 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">south</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.13</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Footer Actions Layout</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:24 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Moved Share &amp; Theme Icons to Footer (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Relocated the circular Share and Light/Dark mode buttons from the top header into the footer alongside social links, leaving the top bar strictly as the brand mark.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.12 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">portrait</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.12</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Portrait Hover Fix</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:23 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Removed Non-Interactive Portrait Hover Effect (<code>assets/css/m3-expressive.css</code>):</strong> Removed the <code>.bento-hero:hover .md-portrait-organic</code> border and shadow shift so the hero portrait stays visually calm and consistent when moving the cursor across the hero card.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.11 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">opacity</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.11</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 State-Layer Hover</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:22 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Color-Only M3 Hover States (<code>assets/css/m3-expressive.css</code>):</strong> Replaced card translation/lift animations on hover with Material Design 3&rsquo;s authentic tonal surface shift and <code>8%</code> state-layer overlay (<code>12%</code> pressed), keeping cards stationary on hover like <code>m3.material.io</code>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.10 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">smartphone</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.10</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Mobile Portrait Scale</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:19 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Prominent Mobile Hero Portrait (<code>assets/css/m3-expressive.css</code>):</strong> Increased the mobile hero portrait from <code>80px</code> to a centered <code>min(156px, 44vw)</code> with the crisp <code>4px</code> white mat and Google hairline ring for stronger visual presence on phones.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.9 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">account_circle</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.9</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Official Google Portrait Ring</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:18 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Executive Google Portrait Framing (<code>assets/css/m3-expressive.css</code>):</strong> Replaced the asymmetric blob border around the hero portrait with Google&rsquo;s clean official circular framing (<code>50%</code> radius, <code>4px</code> white mat, <code>1px solid #DADCE0</code> hairline outline, and subtle Material elevation).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.8 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">touch_app</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.8</span>
+            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Mobile Bento &amp; Touch Interactivity</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:16 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Asymmetrical 2-Column Mobile Bento (<code>assets/css/m3-expressive.css</code>):</strong> Upgraded mobile viewports (<code>&le; 700px</code>) from a uniform single-column stack into an alternating asymmetrical Bento layout pairing the blue Experience spotlight beside the stacked Contact/Changelog tiles, followed by a full-width Portfolio highlight and side-by-side About/Blog cards.</li>
+          <li><strong>M3 Touch Ripple, Bottom Sheet &amp; Native Share (<code>index.html</code>):</strong> Added pointer-coordinate M3 ripple waves, spring press feedback (<code>scale(0.975)</code>), an interactive hero status pill opening an M3 Modal Bottom Sheet with role/availability details and copy-link action, and a header Share button powered by Web Share API + M3 Snackbar feedback.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.7 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">dashboard</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.7</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Asymmetrical M3 Bento</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:14 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Asymmetrical 12-Column M3 Bento Grid (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced the uniform <code>3&times;2</code> block grid with a dynamic Google Bento composition combining an 8-column hero with organic morphing portrait container, a 4-column blue tonal <code>5+ yrs</code> Experience spotlight card, a 4-column Portfolio card with the <code>cashledger</code> icon, a 3-column outlined About card, a 3-column Insights card, and a 2-column stacked Contact + Changelog action pair.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.6 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">contrast</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.6</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 Theme Icon Button</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:10 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Simplified M3 Theme Toggle (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced the 3-way segmented theme switch on the landing page with a single Material Design 3 <code>40px</code> circular icon button (<code>dark_mode</code> / <code>light_mode</code>) featuring an M3 hover state layer and shared <code>localStorage</code> persistence.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.5 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">grid_view</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.5</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Card-Based Navigation Landing</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:09 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Card-First Navigation (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Replaced the top navigation bar links with a minimal Brand + Theme Switcher header and introduced a balanced <code>3&times;2</code> grid of informative Material 3 tonal cards (About Me, Experience &amp; Resume, Projects &amp; Portfolio, Blog &amp; Insights, Contact, Changelog) directly below the hero.</li>
+          <li><strong>Zero-Duplication, Zero-Scroll Composition:</strong> Eliminated navigation repetition while filling negative space with high-signal previews, keeping the entire landing page inside a single desktop viewport.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.4</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Hero-Only Landing</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:07 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Duplicate Navigation Removal (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Removed the redundant 4-card destination row below the hero so <code>index.html</code> follows a pure Top Nav &rarr; Hero &rarr; Footer landing structure, and cleaned up unused destination card CSS rules.</li>
+          <li><strong>Footer Copyright Notice:</strong> Added <code>&copy; 2026 Solomon Rajan</code> alongside live Kottayam local time, weather, social links, and changelog in the footer.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">remove_circle_outline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.3</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Header Cleanup</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:05 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Navbar Avatar Removal (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Removed the redundant profile avatar badge from the top navigation bar on <code>index.html</code> (keeping the hero portrait as the primary visual) along with its unused avatar/modal CSS rules.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">fit_screen</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.2</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Zero-Scroll Viewport Fit</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:04 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Single-Viewport Desktop Fit (<code>assets/css/m3-expressive.css</code>):</strong> Tuned hero padding, portrait squircle dimensions, destination card spacing, and footer margins so the entire landing page fits cleanly inside a standard desktop viewport (<code>100dvh</code>, <code>overflow: hidden</code> above 900px &times; 620px) with zero vertical scrolling while keeping natural scroll on mobile and compact windows.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">palette</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.1</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Neutral Google Surface Palette</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 12:02 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>White-First Google Neutral Surfaces (<code>assets/css/m3-expressive.css</code>):</strong> Migrated the landing page from cool-tinted surfaces to Google&rsquo;s authentic neutral white and light-grey tonal hierarchy (<code>#FFFFFF</code> main background, <code>#F8F9FA</code> hero surface, <code>#F5F5F5</code> / <code>#F0F0F0</code> / <code>#E6E6E6</code> container levels, and matching Google neutral dark surfaces).</li>
+          <li><strong>Google Brand Supporting Tokens:</strong> Applied Google dark (<code>#202124</code>), Google grey (<code>#5F6368</code>), divider (<code>#DADCE0</code>), outline (<code>#80868B</code>), Google Blue primary action (<code>#1A73E8</code>), and blue container (<code>#E8F0FE</code>) across buttons, navigation pills, and portrait framing.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.5.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">palette</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.5.0</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Material 3 Landing Page</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 11:58 AM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>De-Cluttered Material Design 3 Landing Page (<code>index.html</code> &amp; <code>assets/css/m3-expressive.css</code>):</strong> Streamlined the homepage into a calm, distraction-free Google Material Design 3 landing page using the blue-led tonal palette (<code>#0B57D0</code> light / <code>#A8C7FA</code> dark) and <code>Google Sans Flex</code> / <code>Google Sans</code> / <code>Google Sans Mono</code> typography.</li>
+          <li><strong>Top Navigation Bar &amp; Mobile M3 Navigation:</strong> Moved desktop navigation to a clean Top App Bar with active pill indicators, a &ldquo;More&rdquo; menu, segmented theme control, and profile avatar, paired with a mobile drawer and M3 bottom navigation bar.</li>
+          <li><strong>Focused Content Rhythm:</strong> Replaced heavy multi-section cards with a single rounded M3 hero container framing the portrait, four compact tonal destination tiles (About, Resume, Portfolio, Insights), and a single-row footer displaying live Kottayam IST time and weather.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.26 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">description</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.26</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">ATS Word Document Redesign</span>
+          </div>
+          <time class="changelog-date">05 Nov 2026, 08:25 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>ATS-Friendly Word Document Architecture:</strong> Redesigned <code>resume.html</code> into an authentic Microsoft Word / Google Docs document file layout, featuring a centered paper sheet (<code>.word-doc-sheet</code>), high-contrast document typography (<code>#111827</code> on <code>#ffffff</code>), classical uppercase section rules, and semantic single-column HTML for 100% parseability by corporate ATS systems.</li>
+          <li><strong>Exhaustive Keyword Indexing:</strong> Replaced graphic progress bars with structured ATS keyword rows covering statutory labor legislations (Factories Act 1948, Industrial Disputes Act, Contract Labour Act, ESI, EPF), plant HR operations, employee welfare counseling, and software tech stacks.</li>
+          <li><strong>Universal Document Print Parity:</strong> Engineered print output to render an authentic Word document printout on A4 paper with DIN/ISO 14mm/16mm margins, margin-box header suppression, page-break hygiene, and standard disc bullet points.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.25 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.25</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Aesthetic &amp; Layout Refinement</span>
+          </div>
+          <time class="changelog-date">05 Nov 2026, 08:08 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Material 3 Expressive Typography Overhaul:</strong> Eliminated forced text justification and awkward word-spacing rivers across all profile sections, migrating to modern left-aligned typography with <code>text-wrap: pretty</code>, optimized line-heights (1.65&ndash;1.68), and crisp Google Sans / Roboto hierarchy.</li>
+          <li><strong>Fluid Hero Header &amp; Frosted Accents:</strong> Reimagined the profile banner with an ambient Google fluid mesh gradient, frosted glass verification pill (<code>backdrop-filter: blur(12px)</code>), gentle status indicator pulse, and harmonized Material 3 full-pill action buttons.</li>
+          <li><strong>Elevated Section Headers &amp; Unified Showcases:</strong> Transformed section icons into styled, Google-tinted squircle badges, added uniform project icon containers (<code>.gdev-project-icon-box</code>), polished navigation filter chips with full-pill radii, and refined card surfaces with subtle ambient shadows.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.24 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">straighten</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.24</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Universal Print Margins</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:52 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Universal Executive Page Margins:</strong> Established universally accepted DIN/ISO executive resume margins in <code>resume.html</code> using <code>@page { size: A4 portrait; margin: 14mm 15mm; }</code>, ensuring reliable 14mm top/bottom and symmetrical 15mm left/right margins across every printed page.</li>
+          <li><strong>Margin Box Header/URL Suppression:</strong> Explicitly cleared CSS Paged Media margin boxes (<code>@top-left</code>, <code>@top-center</code>, <code>@top-right</code>, <code>@bottom-left</code>, <code>@bottom-center</code>, <code>@bottom-right</code> to <code>content: none !important</code>) to suppress browser-injected document titles, dates, URLs, and page numbers.</li>
+          <li><strong>Clean Geometry Delegation:</strong> Zeroed out body margins and padding (<code>html, body { margin: 0 !important; padding: 0 !important; }</code>), allowing the page-box margin model to control page boundaries without margin calculation conflicts or clipping on physical desktop printers.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.23 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">crop_free</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.23</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">A4 Print Alignment</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:46 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Browser Header &amp; URL Suppression:</strong> Configured <code>@page { margin: 0; size: A4 portrait; }</code> to automatically suppress browser-generated titles, dates, URLs, and page numbers. Recreated crisp, uniform page padding directly on <code>body { padding: 10mm 12mm; }</code>.</li>
+          <li><strong>Eliminated Blank Pages &amp; Trailing Space:</strong> Hid website footer elements (<code>footer { display: none !important; }</code>) and zeroed out bottom margin on the final section card (<code>.gdev-section-card:last-of-type</code>) to prevent accidental trailing blank pages.</li>
+          <li><strong>Flow &amp; Gap Normalization:</strong> Unconstrained <code>html</code> and <code>body</code> overflow/height, set cohesive <code>16px</code> section margins, and fine-tuned card break rules to eliminate gaps and render an exact 1:1 replica of the website.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.22 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">picture_as_pdf</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.22</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">A4 Print Layout</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:40 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>A4 Proportional Adaptation &amp; 1:1 Desktop Parity:</strong> Engineered strict 1:1 layout parity between the desktop screen and A4 paper output on <code>resume.html</code>. Locked multi-column desktop structures across A4: 4-column quick highlights (<code>repeat(4, 1fr)</code>), 2-column accredited degrees, 2-column developer showcase projects, and 2-column skills matrix.</li>
+          <li><strong>Mobile Query Print Isolation:</strong> Scoped the responsive mobile media query strictly to <code>@media screen and (max-width: 768px)</code>, permanently preventing the browser's print renderer from collapsing A4 prints into single-column mobile views.</li>
+          <li><strong>A4 Page Boundary &amp; Typography Tuning:</strong> Configured <code>@page { size: A4 portrait; margin: 8mm 10mm; }</code> with 100% printable container width, fluid navigation chips, and balanced <code>13.5px</code> typography to fit the A4 printable area with balanced margins.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.21 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">print</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.21</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Print Styles</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:33 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>High-Fidelity WYSIWYG Print Stylesheet:</strong> Replaced the destructive legacy print styles on <code>resume.html</code> with a true 1:1 screen-matching print engine. Configured <code>print-color-adjust: exact</code> and <code>-webkit-print-color-adjust: exact</code> to faithfully retain all background gradients, Google brand colors, badge chips, and progress bars when printing or saving as PDF.</li>
+          <li><strong>Legacy Print Banner Removal:</strong> Deleted the unstyled <code>.print-only-header</code> fallback block that was previously replacing the Google Developer Hero header during print.</li>
+          <li><strong>Component &amp; Page Break Preservation:</strong> Retained original 20px/24px rounded card radii, full 120px hero banner gradient, verified profile badges, CTA buttons, and project links, while adding clean <code>break-inside: avoid</code> rules to prevent cards and timeline items from splitting across page breaks.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.20 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">mouse</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.20</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:25 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Card Hover Effect Removal:</strong> Eliminated distracting, non-functional <code>:hover</code> states on static cards throughout <code>resume.html</code>, including <code>.gdev-stat-card:hover</code> (box-shadow expansion), <code>.gdev-edu-card:hover</code> (blue border highlighting on static degrees and credentials), and <code>.gdev-project-card:hover</code> (vertical lifting <code>translateY(-2px)</code>, border recoloring, and drop shadow).</li>
+          <li><strong>CSS Transition Cleanup:</strong> Removed obsolete CSS <code>transition</code> declarations from <code>.gdev-hero-card</code>, <code>.gdev-stat-card</code>, <code>.gdev-edu-card</code>, and <code>.gdev-project-card</code> to ensure a stable, distraction-free reading experience where only clickable links and buttons respond to pointer interactions.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.19 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">summarize</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.19</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:18 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Executive Summary Iconography:</strong> Replaced the out-of-place quote icon (<code>format_quote</code>) in the "Executive Summary &amp; Professional Philosophy" section header on <code>resume.html</code> with <code>summarize</code>, aligning with Google Material Design conventions for executive overviews and profile summaries.</li>
+          <li><strong>Section Navigation Chip Synchronization:</strong> Updated the navigation chip for Executive Summary from <code>article</code> to <code>summarize</code> to ensure complete visual consistency across the page's navigation system.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.18 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">timeline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.18</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+          </div>
+          <time class="changelog-date">04 Nov 2026, 08:10 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Timeline Connector Termination:</strong> Removed the trailing timeline line beneath the final card on the resume page (<code>resume.html</code>). Refactored the connector line from a full-container pseudo-element (<code>.gdev-timeline::before</code>) to item-level linking (<code>.gdev-timeline-item:not(:last-child)::before</code>).</li>
+          <li><strong>Milestone Dot Alignment:</strong> Ensured the connecting line runs seamlessly between consecutive milestone dots and cleanly terminates at the final role entry without overshooting past the last card.</li>
+          <li><strong>Print Media Sync:</strong> Updated print styles (<code>@media print</code>) to target the item-level timeline connector with appropriate spacing offsets for exported documents.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.17 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">format_align_justify</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.17</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Typography</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 10:11 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Hero Tagline Justification:</strong> Explicitly applied inline and CSS justification (<code>text-align: justify !important</code> and <code>text-justify: inter-word !important</code>) to <code>.gdev-hero-tagline</code> on the resume page (<code>resume.html</code>).</li>
+          <li><strong>Full-Width Card Alignment:</strong> Expanded <code>max-width</code> from <code>820px</code> to <code>100%</code> on <code>.gdev-hero-tagline</code>, allowing the tagline text to span and justify smoothly across the full width of the hero card container.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.16 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">format_align_justify</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.16</span>
+            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Typography</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 10:05 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Resume Paragraph Justification:</strong> Enforced justified text alignment (<code>text-align: justify</code> and <code>text-justify: inter-word</code>) across all paragraph elements on the resume page (<code>resume.html</code>), including the hero tagline (<code>.gdev-hero-tagline</code>), Executive Summary narratives, timeline role descriptions (<code>.gdev-timeline-desc</code>), education summaries (<code>.gdev-edu-desc</code>), project descriptions (<code>.gdev-project-desc</code>), and connect invitation.</li>
+          <li><strong>Experience &amp; Credential Bullets Alignment:</strong> Configured justified text alignment on timeline and certification bullet points (<code>.gdev-timeline-bullets li</code>) to eliminate ragged line endings and produce crisp, balanced margin alignment.</li>
+          <li><strong>Core Stylesheet Enhancement:</strong> Added <code>text-justify: inter-word</code> to global <code>p</code> typography in <code>assets/css/style.css</code> for consistent spacing across all modern web browsers.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.4.15 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.15</span>
+            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-green); color: white;">Badge Accent</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 09:30 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Google Green Verified Badge:</strong> Updated <code>.gdev-hero-avatar-badge</code> background to authentic Google Green (<code>var(--google-green)</code> / <code>#34a853</code>), presenting an unmistakable verification emblem on the profile picture.</li>
+          <li><strong>Dark Mode Tonal Accessibility:</strong> Paired the dark theme pastel green surface (<code>#81c995</code>) with high-contrast deep forest green icon styling (<code>#092c15</code>) for compliance with Material Design 3 tonal container guidelines.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.14 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">portrait</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.14</span>
+            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-blue); color: white;">Avatar Backdrop</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 09:25 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Studio Portrait Radial Backdrop:</strong> Added a soft photographic studio lighting backdrop (<code>radial-gradient(circle at 50% 35%, #ffffff 0%, #e8f0fe 55%, #c6daf9 100%)</code>) behind the transparent portrait cutout, providing authentic depth, luminosity, and sharp separation against both the hero banner and card body.</li>
+          <li><strong>Adaptive Dark Theme Studio Palette:</strong> Implemented a deep studio slate/navy radial gradient (<code>radial-gradient(circle at 50% 35%, #2d3e58 0%, #1a2538 65%, #141c28 100%)</code>) under <code>[data-theme="dark"]</code>, creating contrast and definition around hair and beard contours.</li>
+          <li><strong>Refined Portrait Crop Alignment:</strong> Configured <code>object-position: 50% 12%</code> for <code>.gdev-hero-avatar</code> and top-bar <code>.google-avatar</code> to maintain natural headroom and golden-ratio eye-line composition.</li>
+          <li><strong>Design Token Harmonization:</strong> Explicitly defined <code>--google-card-bg</code> in <code>style.css</code> (<code>#ffffff</code> light / <code>#202124</code> dark) to guarantee <code>4px</code> bezel borders and verified badge rings render crisply across all themes.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.13 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">account_circle</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.13</span>
+            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-blue); color: white;">Profile Styling</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 09:10 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Clean Profile Picture Architecture:</strong> Removed all artificial light rings, ambient aurora glows, and spinning gradient animations behind the avatar in favor of a clean, executive Material Design 3 profile photo presentation.</li>
+          <li><strong>Crisp Adaptive Framing:</strong> Styled the profile picture (<code>.gdev-hero-avatar</code>) with a crisp <code>4px solid var(--google-card-bg)</code> bezel and smooth elevation drop-shadow (<code>0 4px 20px rgba(0,0,0,0.14)</code>), cleanly cutting across the banner and card body in both light and dark themes.</li>
+          <li><strong>Official Verified Badge:</strong> Refined the verified status badge with authentic Google Blue (<code>var(--google-blue)</code>), a protective card-bg border, and subtle elevation shadow.</li>
+          <li><strong>Markup &amp; Print Sanitization:</strong> Streamlined the DOM structure by removing redundant decorative animation elements and simplified <code>@media print</code> rules for pristine document output.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.12 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">
+          <span class="material-symbols-outlined">motion_photos_on</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.12</span>
+            <span class="changelog-tag changelog-tag--feature" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">Animation Refinement</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 09:05 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Fluid Orbital Gemini Stream:</strong> Resolved static circle appearance by introducing an asymmetric, directional conic gradient beam with a transparent trailing tail that flows into an intense White/Cyan/Coral/Purple/Blue head, creating clear, unmistakable circular orbital motion at <code>3.5s</code>.</li>
+          <li><strong>Natural Background Merging:</strong> Because the orbital stream begins at <code>transparent</code> and uses an outer <code>14px</code> blurred ambient aura (<code>.gdev-hero-avatar-ambient</code>), the animated light emerges and dissolves organically into the background banner and card surface without clipping or harsh edges.</li>
+          <li><strong>Hover Effect Decommissioning:</strong> Completely eradicated interactive displacement (scale, translateY, speed-up) so the avatar stays serene and grounded while the light loop orbits smoothly.</li>
+          <li><strong>Simplified GPU Architecture:</strong> Removed complex radial gradient masks in favor of concentric layer geometry and clean <code>3.5px</code> bezel framing, avoiding browser mask-caching and accessibility motion-cancellation bugs.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.11 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: linear-gradient(135deg, #4285F4, #9B72CB, #D96570); color: white;">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.11</span>
+            <span class="changelog-tag changelog-tag--feature" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">Gemini Animation</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 08:55 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Authentic Multi-Layer Gemini Aurora Engine (<code>resume.html</code>):</strong> Architected a high-fidelity, liquid-light aurora system with 4 mathematically decoupled GPU compositing layers: a wide counter-rotating deep nebula (<code>.gdev-hero-avatar-nebula</code>, <code>22px</code> blur, <code>14s</code> reverse spin), an active chromatic corona (<code>.gdev-hero-avatar-corona</code>, <code>9px</code> blur, <code>8s</code> clockwise spin), an ultra-sharp vector core ribbon (<code>.gdev-hero-avatar-stream</code>, <code>6s</code> spin), and a specular glass optical glint (<code>.gdev-hero-avatar-sheen</code>).</li>
+          <li><strong>Zero-Jitter Transform Decoupling:</strong> Completely eliminated CSS transform collisions by separating spatial rotation and opacity breathing into dedicated keyframes (<code>geminiStreamRotate</code>, <code>geminiNebulaFloat</code>, <code>geminiCoronaPulse</code>, <code>geminiNebulaBreathe</code>) backed by <code>transform: translateZ(0)</code> and <code>will-change</code> hardware acceleration for flawless 60/120fps fluidity.</li>
+          <li><strong>Organic Fluid Chromatic Blending:</strong> Utilized precise Google Gemini color anchors (Electric Blue <code>#4285F4</code>, Indigo <code>#7048E8</code>, Gemini Purple <code>#9B72CB</code>, Coral Pink <code>#D96570</code>, Rose <code>#FF758C</code>, and Celestial Cyan <code>#00E5FF</code>) whose counter-rotating speeds cause colors to organically morph, pulse, and interweave like living AI intelligence.</li>
+          <li><strong>Spring Physics &amp; Dynamic Shimmer:</strong> Refined hover physics with a fluid spring curve (<code>cubic-bezier(0.16, 1, 0.3, 1)</code>), doubling stream velocity, expanding the nebula aura to <code>26px</code> blur, and activating badge elevation.</li>
+          <li><strong>Print &amp; Accessibility Hardening:</strong> Configured clean suppression of heavy filters in <code>@media print</code> and automated animation cancellation under <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.10 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true">
+          <span class="material-symbols-outlined">visibility</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.10</span>
+            <span class="changelog-tag changelog-tag--bugfix">Bugfix</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 08:37 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>LinkedIn Vector Logo Correction (<code>assets/logos/linkedin.svg</code>):</strong> Re-engineered the LinkedIn SVG asset with an authentic two-layer structure featuring a solid LinkedIn blue container (<code>#0A66C2</code>) and crisp, opaque white typography (<code>#FFFFFF</code>). Previously, single-path transparent cutouts caused the icon to blend into blue button backgrounds.</li>
+          <li><strong>Branded Social CTA Button Styling:</strong> Styled the LinkedIn (<code>.google-btn--linkedin</code>) and GitHub (<code>.google-btn--github</code>) action buttons in <code>resume.html</code> with their authentic brand color palettes and high-contrast vector assets.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.9 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true">
+          <span class="material-symbols-outlined">navigation</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.9</span>
+            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-blue); color: white;">Navigation</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 07:28 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Top Navigation Modernization:</strong> Replaced the <code>about.html</code> ("Personal info") navigation link with the new interactive <code>resume.html</code> ("Resume") across the top navigation bar on all website pages and blog article templates.</li>
+          <li><strong>Clean Route Parity:</strong> Unified navigation routing using extensionless clean paths (<code>/resume</code>), fully integrated with the client-side active tab highlighter in <code>assets/js/main.js</code>.</li>
+          <li><strong>Resume Header &amp; Breadcrumb Streamlining:</strong> Removed the back arrow button from the top app bar on <code>resume.html</code> in favor of the standard mobile drawer toggle, and eliminated the redundant breadcrumb bar (<code>.gdev-breadcrumb-bar</code>) to bring the hero profile directly to the top.</li>
+          <li><strong>Personalized Profile Branding:</strong> Rebranded the hero card banner badge from the generic <code>terminal Google Developer Profile</code> to <code>verified Verified Professional Profile</code>, reflecting Solomon Rajan's official professional identity.</li>
+        </ul>
+      </article>
+    </div>
+    <!-- Version 4.4.8 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true">
+          <span class="material-symbols-outlined">badge</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.4.8</span>
+            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-blue); color: white;">Feature</span>
+          </div>
+          <time class="changelog-date">22 Oct 2026, 07:05 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Interactive Google Developer Resume (<code>resume.html</code>):</strong> Architected and launched a dedicated, comprehensive web curriculum vitae designed with the Google Developer Profile aesthetic. Features structured timeline career milestones, accredited degrees, categorized skills matrix with M3 linear progress indicators, showcased open-source projects, and print-optimized stylesheets (<code>@media print</code>).</li>
+          <li><strong>New Tab Resume Navigation:</strong> Updated the resume action CTA on the homepage (<code>index.html</code>) from a direct PDF download to an interactive view action opening the new developer resume in a fresh tab.</li>
+          <li><strong>Nav Chips Scroll Realignment:</strong> Resolved visual overlap where <code>.gdev-nav-chips</code> hovered over section cards during vertical scrolling by transitioning the navigation strip to natural document flow with smooth anchor scrolling and calibrated scroll margins.</li>
+        </ul>
+      </article>
+    </div>
     <!-- Version 4.4.7 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">

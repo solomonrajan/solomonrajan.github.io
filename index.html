@@ -5,224 +5,710 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Solomon Rajan - Officer, Labour Relations">
-  <title>Solomon Rajan | Home</title>
+  <meta name="description" content="Solomon Rajan — Officer, Labour Relations &amp; HR Operations Specialist. Building better workplaces through labour welfare, employee relations, and open-source software.">
+  <title>Solomon Rajan</title>
 
-  <!-- Google Fonts (Strict Google Sans & Material Symbols) -->
+  <!-- Early Theme Initialization (prevents FOUC) -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- Variable Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono & Material Symbols -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400..700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
 
-  <!-- Core Google Styles -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Material Design 3 Bento Stylesheet -->
+  <link rel="stylesheet" href="assets/css/m3-expressive.css">
+
   <!-- Analytics -->
   <script data-goatcounter="https://solomonrajan.goatcounter.com/count" async src="assets/js/count.js"></script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
   <!-- Anti-Clickjacking -->
   <style id="antiClickjack">body{display:none !important;}</style>
   <script type="text/javascript">
     if (self === top) {
       var antiClickjack = document.getElementById("antiClickjack");
-      antiClickjack.parentNode.removeChild(antiClickjack);
+      if (antiClickjack && antiClickjack.parentNode) {
+        antiClickjack.parentNode.removeChild(antiClickjack);
+      }
     } else {
       top.location = self.location;
     }
   </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top App Bar -->
-  <header class="google-app-bar">
-    <div class="google-app-bar__left">
-      <button class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
-      <a href="/" class="google-logo">
-        <!-- Using text as logo with Google colors -->
-        <span style="color: #F9A825; font-weight: 500;">Solomon Rajan</span>
-        <span style="color: var(--google-text-secondary); font-size: 20px; margin-left: 4px;">Workspace</span>
-      </a>
-    </div>
-    
-    <nav class="google-top-nav" id="google-sidebar">
-      <ul class="google-nav-list">
-        <li class="google-nav-item">
-          <a href="/" class="google-nav-link active">
-            <span class="material-symbols-outlined">account_circle</span>
-            Home
-          </a>
-        </li>
-        <li class="google-nav-item">
-          <a href="/about" class="google-nav-link">
-            <span class="material-symbols-outlined">badge</span>
-            Personal info
-          </a>
-        </li>
-        <li class="google-nav-item">
-          <a href="/portfolio" class="google-nav-link">
-            <span class="material-symbols-outlined">work</span>
-            Portfolio
-          </a>
-        </li>
-        <li class="google-nav-item">
-          <a href="/blog" class="google-nav-link">
-            <span class="material-symbols-outlined">article</span>
-            Blog
-          </a>
-        </li>
-        <li class="google-nav-item">
-          <a href="/contact" class="google-nav-link">
-            <span class="material-symbols-outlined">contact_page</span>
-            Contact
-          </a>
-        </li>
-        <li class="google-nav-item">
-          <a href="/updates" class="google-nav-link">
-            <span class="material-symbols-outlined">update</span>
-            Changelog
-          </a>
-        </li>
-        <hr style="border: 0; border-top: 1px solid var(--google-border-color); margin: 8px 0;">
-        <li class="google-nav-item google-theme-control-container">
-          <div class="google-theme-segmented-control" id="theme-toggle-group">
-            <button class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
-              <span class="material-symbols-outlined">monitor</span>
-            </button>
-            <button class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
-              <span class="material-symbols-outlined">light_mode</span>
-            </button>
-            <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
-              <span class="material-symbols-outlined">dark_mode</span>
-            </button>
-          </div>
-        </li>
-      </ul>
-    </nav>
-    <div class="google-app-bar__right">
-      <div class="google-apps-container">
-        <button class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
-          <span class="material-symbols-outlined">apps</span>
-        </button>
-        <div class="google-apps-dropdown" id="google-apps-dropdown">
-          <div class="google-apps-header">
-            <span>Your favourites</span>
-          </div>
-          <div class="google-apps-grid">
-            <a href="https://github.com/solomonrajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/github.svg" alt="GitHub">
-              <span>GitHub</span>
-            </a>
-            <a href="https://linkedin.com/in/solomonrajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/linkedin.svg" alt="LinkedIn">
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://liberapay.com/solomon.rajan" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/liberapay.svg" alt="Liberapay">
-              <span>Liberapay</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/kofi.svg" alt="Ko-fi">
-              <span>Ko-fi</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/buymeacoffee.svg" alt="Coffee">
-              <span>Coffee</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/gitlab.svg" alt="GitLab">
-              <span>GitLab</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/reddit.svg" alt="Reddit">
-              <span>Reddit</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/x.svg" alt="X">
-              <span>X</span>
-            </a>
-            <a href="#" class="google-app-item" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/telegram.svg" alt="Telegram">
-              <span>Telegram</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="google-avatar-ring"><img src="assets/images/profile.png" alt="Profile" class="google-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Solomon+Rajan&background=1a73e8&color=fff'"></div>
-    </div>
-  </header>
-
-  <!-- Main Layout -->
-  <div class="google-layout">
-    
-    <!-- Content Area -->
-    <main class="google-main-content">
-      <div class="google-content-container">
-        
-        <div class="google-page-header">
-          <h1>Welcome to <span class="highlight-wavy">Solomon Rajan's</span> Profile</h1>
-          <p>Explore his professional info, portfolio, and experience to learn more about his work.</p>
-        </div>
-
-        <!-- Personal Info Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Current Status</h2>
-            <p>Info about your employment and availability</p>
-          </div>
-          <div class="google-card-body">
-            
-            <div class="google-list-item">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">Title</div>
-                <div class="google-list-item-value"><span class="highlight-circle">Officer, Labour Relations</span></div>
-              </div>
-            </div>
-
-            <div class="google-list-item">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">Availability</div>
-                <div class="google-list-item-value">Fully Employed (Open to selected freelance)</div>
-              </div>
-            </div>
-
-          </div>
-          <div class="google-card-footer">
-            <a href="assets/resume.pdf" class="google-btn">Download Resume</a>
-          </div>
-        </div>
-
-        <!-- Local Time / Weather Card -->
-        <div class="google-card">
-          <div class="google-card-header">
-            <h2>Local Information</h2>
-            <p>Kottayam, Kerala, India</p>
-          </div>
-          <div class="google-card-body">
-            
-            <div class="google-list-item">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">Current Time</div>
-                <div class="google-list-item-value" id="ist-live-clock">--:--:-- IST</div>
-              </div>
-            </div>
-
-            <div class="google-list-item">
-              <div class="google-list-item-content">
-                <div class="google-list-item-title">Weather</div>
-                <div class="google-list-item-value" id="kottayam-weather">Loading...</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </main>
-
+  <!-- Google AI-Era Visual Identity: Full-Canvas Overlapping Luminous Planes -->
+  <div class="md-ambient-glow" aria-hidden="true">
+    <div class="md-ai-plane md-ai-plane--blue"></div>
+    <div class="md-ai-plane md-ai-plane--green"></div>
+    <div class="md-ai-plane md-ai-plane--yellow"></div>
+    <div class="md-ai-plane md-ai-plane--red"></div>
   </div>
 
+  <!-- Asymmetrical M3 Bento Landing Canvas -->
+  <main class="md-main" id="main-content">
+    <div class="md-bento">
+
+      <!-- Band 1 Left (8 cols desktop / 2 cols mobile): Hero Card -->
+      <section class="bento-hero" aria-labelledby="hero-title">
+        <div>
+          <button type="button" class="md-hero__status-btn md-ripple-host" id="m3-status-trigger" aria-haspopup="dialog" aria-controls="m3-quick-sheet">
+            <span class="md-status-dot" aria-hidden="true"></span>
+            <span>Officer, Labour Relations &middot; India</span>
+            <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
+          </button>
+
+          <h1 class="md-typescale-display-large md-hero__title" id="hero-title">
+            <span class="md-hero__greet">Hi, I&rsquo;m</span>
+            <span class="md-hero__name" id="md-hero-wordmark" aria-label="Solomon Rajan.">
+              <span class="md-hero__first" aria-hidden="true"><span class="md-hero__char">S</span><span class="md-hero__char">o</span><span class="md-hero__char">l</span><span class="md-hero__char">o</span><span class="md-hero__char">m</span><span class="md-hero__char">o</span><span class="md-hero__char">n</span></span><span class="md-hero__space" aria-hidden="true">&nbsp;</span><span class="md-hero__surname" aria-hidden="true"><span class="md-hero__char">R</span><span class="md-hero__char">a</span><span class="md-hero__char">j</span><span class="md-hero__char">a</span><span class="md-hero__char">n</span><span class="md-hero__char">.</span></span>
+            </span>
+          </h1>
+
+          <div class="md-lens-row" role="tablist" aria-label="Explore focus">
+            <button type="button" class="md-lens-chip md-ripple-host active" data-lens="all" role="tab" aria-selected="true">Overview</button>
+            <button type="button" class="md-lens-chip md-ripple-host" data-lens="hr" role="tab" aria-selected="false">Labour &amp; HR</button>
+            <button type="button" class="md-lens-chip md-ripple-host" data-lens="dev" role="tab" aria-selected="false">Android &amp; Code</button>
+          </div>
+
+          <p class="md-typescale-body-large md-hero__subtitle" id="hero-subtitle">
+            By day, I guide labour relations and employee welfare; after hours, I build privacy-first Android apps.
+          </p>
+
+          <div class="md-hero__actions">
+            <a href="resume.html" class="md-btn md-btn--filled md-ripple-host">
+              View Resume
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="md-btn md-btn--tonal md-ripple-host">
+              <span class="material-symbols-outlined">download</span>
+              Download CV
+            </a>
+          </div>
+        </div>
+
+        <div class="md-hero__visual">
+          <div class="md-portrait-organic">
+            <img src="assets/images/profile.png" alt="Portrait of Solomon Rajan" onerror="this.src='https://ui-avatars.com/api/?name=Solomon+Rajan&background=1A73E8&color=fff&size=512'">
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 1 Right (4 cols desktop / 1 col mobile): Blue Tonal About Spotlight -->
+      <a href="about.html" class="bento-resume bento-interactive md-ripple-host">
+        <div class="bento-resume__top">
+          <div>
+            <div class="bento-resume__stat">4</div>
+            <div class="bento-resume__sub">Accredited Degrees</div>
+          </div>
+          <span class="bento-circle-arrow" aria-hidden="true">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_outward</span>
+          </span>
+        </div>
+
+        <div>
+          <h2 class="md-typescale-title-medium" data-kinetic="bloom">About Me</h2>
+          <p class="bento-resume__desc">
+            Social work roots, people-first HR philosophy, and 4 accredited degrees across labour &amp; technology.
+          </p>
+        </div>
+      </a>
+
+      <!-- Band 2 (4 cols desktop / 2 cols mobile): Portfolio Highlight -->
+      <a href="portfolio.html" class="bento-portfolio bento-interactive md-ripple-host">
+        <div class="bento-portfolio__head">
+          <div class="bento-app-badge">
+            <img src="assets/images/cashledger-logo.png" alt="cashledger app icon">
+            <span class="bento-pill-tag">Open Source</span>
+          </div>
+          <span class="material-symbols-outlined bento-arrow">arrow_forward</span>
+        </div>
+        <div>
+          <h2 class="md-typescale-title-medium bento-card__title" data-kinetic="bounce">Projects &amp; Portfolio</h2>
+          <p class="md-typescale-body-medium bento-card__desc">cashledger, moneywallet, and privacy-first native Kotlin Android tools.</p>
+        </div>
+      </a>
+
+      <!-- Band 2 (3 cols desktop / 1 col mobile): Experience & Resume Card -->
+      <a href="resume.html" class="bento-about bento-interactive md-ripple-host">
+        <div class="bento-card__top">
+          <span class="bento-icon-chip"><span class="material-symbols-outlined">work_history</span></span>
+          <span class="material-symbols-outlined bento-arrow">arrow_forward</span>
+        </div>
+        <div>
+          <h2 class="md-typescale-title-medium bento-card__title" data-kinetic="stretch">Experience &amp; Resume</h2>
+          <p class="md-typescale-body-medium bento-card__desc">5+ yrs HR, statutory labour compliance, 500+ payroll &amp; CV.</p>
+        </div>
+      </a>
+
+      <!-- Band 2 (3 cols desktop / 1 col mobile): Tonal Insights Card -->
+      <a href="blog.html" class="bento-blog bento-interactive md-ripple-host">
+        <div class="bento-card__top">
+          <span class="bento-icon-chip"><span class="material-symbols-outlined">article</span></span>
+          <span class="material-symbols-outlined bento-arrow">arrow_forward</span>
+        </div>
+        <div>
+          <h2 class="md-typescale-title-medium bento-card__title" data-kinetic="editorial">Blog &amp; Insights</h2>
+          <p class="md-typescale-body-medium bento-card__desc">5 articles on labour relations, welfare &amp; Android engineering.</p>
+        </div>
+      </a>
+
+      <!-- Band 2 (2 cols desktop / 1 col stacked beside Resume on mobile): Contact + Changelog -->
+      <div class="bento-stack">
+        <a href="contact.html" class="bento-mini-primary bento-interactive md-ripple-host">
+          <div class="bento-mini__row">
+            <span class="material-symbols-outlined">mail</span>
+            <span class="material-symbols-outlined">arrow_outward</span>
+          </div>
+          <div>
+            <div class="bento-mini__label" data-kinetic="pulse">Contact</div>
+            <div class="bento-mini__sub">Open to freelance</div>
+          </div>
+        </a>
+
+        <a href="changelog.html" class="bento-mini-tonal bento-interactive md-ripple-host">
+          <div class="bento-mini__row">
+            <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">update</span>
+            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.7</span>
+          </div>
+          <div>
+            <div class="bento-mini__label" data-kinetic="precision">Changelog</div>
+            <div class="bento-mini__sub">Release history</div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer with Copyright, Live Local Info & Socials -->
+  <footer class="md-footer">
+    <div class="md-footer__meta">
+      <span>&copy; 2026 Solomon Rajan</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span>Kottayam, Kerala</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span><span class="md-mono" id="ist-live-clock">--:--:--</span> IST</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span id="kottayam-weather">Loading...</span>
+    </div>
+
+    <div class="md-footer__right">
+      <div class="md-footer__links" aria-label="Social links">
+        <a href="https://github.com/solomonrajan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/solomonrajan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer">Liberapay</a>
+      </div>
+
+      <div class="md-footer__actions">
+        <button type="button" class="md-icon-circle md-icon-circle--sm md-ripple-host" id="m3-share-btn" aria-label="Share or copy profile link" title="Share profile">
+          <span class="material-symbols-outlined">share</span>
+        </button>
+        <button type="button" class="md-icon-circle md-icon-circle--sm md-ripple-host" id="m3-theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="material-symbols-outlined" id="m3-theme-icon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- M3 Modal Bottom Sheet (Triggered by Hero Status Pill) -->
+  <div class="md-sheet-scrim" id="m3-sheet-scrim"></div>
+  <section class="md-sheet" id="m3-quick-sheet" role="dialog" aria-modal="true" aria-labelledby="m3-sheet-title" aria-hidden="true">
+    <div class="md-sheet__handle" aria-hidden="true"></div>
+    <div class="md-sheet__header">
+      <h2 class="md-typescale-title-medium" id="m3-sheet-title">Current Status &amp; Quick Actions</h2>
+      <button type="button" class="md-icon-circle md-ripple-host" id="m3-sheet-close" aria-label="Close quick status sheet" style="width: 36px; height: 36px;">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="md-sheet__list">
+      <div class="md-sheet__row">
+        <span class="md-sheet__row-label"><span class="material-symbols-outlined">badge</span>Role</span>
+        <strong>Officer, Labour Relations</strong>
+      </div>
+      <div class="md-sheet__row">
+        <span class="md-sheet__row-label"><span class="material-symbols-outlined">work_outline</span>Availability</span>
+        <strong>Employed &middot; Freelance open</strong>
+      </div>
+      <div class="md-sheet__row">
+        <span class="md-sheet__row-label"><span class="material-symbols-outlined">location_on</span>Location</span>
+        <strong>Kottayam, Kerala, India</strong>
+      </div>
+    </div>
+
+    <div class="md-sheet__actions">
+      <button type="button" class="md-btn md-btn--tonal md-ripple-host" id="m3-copy-link">
+        <span class="material-symbols-outlined">content_copy</span>
+        Copy Link
+      </button>
+      <a href="contact.html" class="md-btn md-btn--filled md-ripple-host">
+        <span class="material-symbols-outlined">mail</span>
+        Message
+      </a>
+    </div>
+  </section>
+
+  <!-- Shared Core Logic (IST Clock, Weather) -->
   <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('m3-theme-toggle');
+      const themeIcon = document.getElementById('m3-theme-icon');
+
+      // 1. M3 Theme Icon Toggle
+      function syncThemeButton() {
+        if (!themeBtn || !themeIcon) return;
+        const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        themeIcon.textContent = next === 'dark' ? 'dark_mode' : 'light_mode';
+        const label = `Switch to ${next} theme`;
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.setAttribute('title', label);
+      }
+
+      if (themeBtn) {
+        syncThemeButton();
+        themeBtn.addEventListener('click', () => {
+          const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('solomon-theme-preference', next);
+          html.classList.add('theme-transitioning');
+          html.setAttribute('data-theme', next);
+          html.setAttribute('data-theme-preference', next);
+          syncThemeButton();
+          setTimeout(() => html.classList.remove('theme-transitioning'), 300);
+        });
+      }
+
+      // 2. M3 Touch / Click Ripple Effect
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        document.querySelectorAll('.md-ripple-host').forEach((host) => {
+          host.addEventListener('pointerdown', (e) => {
+            if (e.button && e.button !== 0) return;
+            const rect = host.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const wave = document.createElement('span');
+            wave.className = 'md-ripple-wave';
+            wave.style.width = `${size}px`;
+            wave.style.height = `${size}px`;
+            wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+            wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+            host.appendChild(wave);
+            wave.addEventListener('animationend', () => wave.remove(), { once: true });
+          });
+        });
+      }
+
+      // 3. M3 Modal Bottom Sheet (Status Pill)
+      const statusBtn = document.getElementById('m3-status-trigger');
+      const sheet = document.getElementById('m3-quick-sheet');
+      const scrim = document.getElementById('m3-sheet-scrim');
+      const sheetClose = document.getElementById('m3-sheet-close');
+
+      function setSheetOpen(open) {
+        if (!sheet || !scrim) return;
+        sheet.classList.toggle('open', open);
+        scrim.classList.toggle('open', open);
+        sheet.setAttribute('aria-hidden', String(!open));
+      }
+
+      if (statusBtn) statusBtn.addEventListener('click', () => setSheetOpen(true));
+      if (sheetClose) sheetClose.addEventListener('click', () => setSheetOpen(false));
+      if (scrim) scrim.addEventListener('click', () => setSheetOpen(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setSheetOpen(false);
+      });
+
+      // 4. Native Share & Copy Link with M3 Snackbar
+      async function copyProfileUrl() {
+        const url = window.location.origin + '/';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          }
+          if (typeof window.showSnackbar === 'function') {
+            window.showSnackbar('Profile link copied to clipboard');
+          }
+        } catch (err) {
+          if (typeof window.showSnackbar === 'function') {
+            window.showSnackbar('Unable to copy link');
+          }
+        }
+      }
+
+      const shareBtn = document.getElementById('m3-share-btn');
+      const copyBtn = document.getElementById('m3-copy-link');
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'Solomon Rajan | Officer, Labour Relations',
+                text: 'People. Purpose. Progress. — HR & Labour Relations portfolio of Solomon Rajan.',
+                url: window.location.href
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          copyProfileUrl();
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          copyProfileUrl();
+          setSheetOpen(false);
+        });
+      }
+
+      // 5. Interactive Variable Font Animation on Hero Wordmark ("Solomon Rajan.")
+      const wordmark = document.getElementById('md-hero-wordmark');
+      if (wordmark && !reduceMotion) {
+        const chars = Array.from(wordmark.querySelectorAll('.md-hero__char'));
+        const baseGrad = () => (html.getAttribute('data-theme') === 'dark' ? 0 : 20);
+        let rafId = null;
+        let pointerX = null;
+        let cachedCenters = null;
+
+        function measureCenters() {
+          cachedCenters = chars.map((ch) => {
+            const rect = ch.getBoundingClientRect();
+            return rect.left + rect.width / 2;
+          });
+        }
+
+        function renderProximity() {
+          rafId = null;
+          if (pointerX === null) return;
+          if (!cachedCenters) measureCenters();
+          const radius = 130;
+          for (let i = 0; i < chars.length; i++) {
+            const dist = Math.abs(pointerX - cachedCenters[i]);
+            const t = Math.max(0, 1 - dist / radius);
+            const eased = t * t * (3 - 2 * t);
+            const wght = Math.round(560 + eased * 240);
+            const wdth = Math.round(92 + eased * 8);
+            const opsz = Math.round(36 + eased * 60);
+            const grad = Math.round(eased * 120);
+            chars[i].style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+            chars[i].style.webkitTextStroke = eased > 0.05 ? `${(0.62 * eased).toFixed(2)}px currentColor` : '';
+          }
+        }
+
+        window.addEventListener('resize', () => { cachedCenters = null; }, { passive: true });
+
+        wordmark.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          wordmark.classList.add('is-tracking');
+          measureCenters();
+        });
+
+        wordmark.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          pointerX = e.clientX;
+          if (!rafId) rafId = requestAnimationFrame(renderProximity);
+        });
+
+        wordmark.addEventListener('pointerleave', () => {
+          pointerX = null;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          wordmark.classList.remove('is-tracking');
+          chars.forEach((ch) => {
+            ch.style.fontVariationSettings = '';
+            ch.style.webkitTextStroke = '';
+          });
+        });
+
+        // Subtle tactile variable-font wave on touch tap
+        wordmark.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'touch') return;
+          chars.forEach((ch, idx) => {
+            setTimeout(() => {
+              ch.style.fontVariationSettings = `'GRAD' 120, 'opsz' 96, 'wdth' 100, 'wght' 800`;
+              ch.style.webkitTextStroke = '0.62px currentColor';
+              setTimeout(() => {
+                ch.style.fontVariationSettings = '';
+                ch.style.webkitTextStroke = '';
+              }, 220);
+            }, idx * 24);
+          });
+        });
+      }
+
+      // 6. Interactive Hero Role Lens Switcher (Morphs copy, highlights Bento card, shifts variable axes)
+      const lensButtons = document.querySelectorAll('.md-lens-chip[data-lens]');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroName = document.querySelector('.md-hero__name');
+      const resumeCard = document.querySelector('a[href="resume.html"].bento-interactive');
+      const portfolioCard = document.querySelector('.bento-portfolio');
+
+      const lensCopy = {
+        all: 'By day, I guide labour relations and employee welfare; after hours, I build privacy-first Android apps.',
+        hr: '5+ years in industrial relations, statutory compliance (Factories Act, ID Act, ESI & EPF), and 500+ workforce payroll.',
+        dev: 'Creator of cashledger — offline-first Kotlin personal finance apps built with Material Design 3 and local encryption.'
+      };
+
+      lensButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lens = btn.getAttribute('data-lens') || 'all';
+          lensButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+
+          if (heroSubtitle && lensCopy[lens]) {
+            heroSubtitle.classList.add('is-swapping');
+            setTimeout(() => {
+              heroSubtitle.textContent = lensCopy[lens];
+              heroSubtitle.classList.remove('is-swapping');
+            }, reduceMotion ? 0 : 120);
+          }
+
+          if (heroName) {
+            heroName.setAttribute('data-lens', lens);
+          }
+
+          if (resumeCard) resumeCard.classList.toggle('is-spotlight', lens === 'hr');
+          if (portfolioCard) portfolioCard.classList.toggle('is-spotlight', lens === 'dev');
+        });
+      });
+
+      // 7. Fluent In-Glass Liquid Specular Flow (Buttons Stay Anchored, Zero Reflow)
+      if (!reduceMotion) {
+        document.querySelectorAll('.md-btn, .md-lens-chip, .md-hero__status-btn, .md-icon-circle').forEach((el) => {
+          let rafId = null;
+          let latestEvent = null;
+          let rect = null;
+
+          const updateLiquid = () => {
+            rafId = null;
+            if (!latestEvent || !rect) return;
+            const relX = latestEvent.clientX - rect.left;
+            const relY = latestEvent.clientY - rect.top;
+            el.style.setProperty('--liq-x', `${relX.toFixed(1)}px`);
+            el.style.setProperty('--liq-y', `${relY.toFixed(1)}px`);
+          };
+
+          el.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            rect = el.getBoundingClientRect();
+          });
+
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            latestEvent = e;
+            if (!rect) rect = el.getBoundingClientRect();
+            if (!rafId) rafId = requestAnimationFrame(updateLiquid);
+          });
+
+          el.addEventListener('pointerleave', () => {
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            latestEvent = null;
+            rect = null;
+          });
+        });
+      }
+
+      // 8. Unique Per-Letter Kinetic Variable Font Hover Effects (Pre-Measured, Zero Reflow)
+      if (!reduceMotion) {
+        const kineticConfigs = {
+          bloom: {
+            radius: 95,
+            apply: (ch, e) => {
+              const wght = Math.round(580 + e * 220);
+              const wdth = Math.round(92 + e * 8);
+              const opsz = Math.round(24 + e * 56);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.0 * e).toFixed(2)}px, 0)` : '';
+            }
+          },
+          bounce: {
+            radius: 90,
+            apply: (ch, e) => {
+              const wght = Math.round(580 + e * 220);
+              const wdth = Math.round(96 - e * 14);
+              const opsz = Math.round(24 + e * 72);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `translate3d(0, ${(-4.0 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.08).toFixed(3)})` : '';
+              ch.style.color = e > 0.45 ? 'var(--md-sys-color-primary)' : '';
+            }
+          },
+          stretch: {
+            radius: 95,
+            apply: (ch, e) => {
+              const wght = Math.round(560 + e * 220);
+              const wdth = Math.round(82 + e * 18);
+              const opsz = Math.round(24 + e * 44);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `scaleX(${(1 + e * 0.06).toFixed(3)})` : '';
+            }
+          },
+          editorial: {
+            radius: 90,
+            apply: (ch, e) => {
+              const wght = Math.round(640 - e * 340);
+              const wdth = Math.round(96 - e * 16);
+              const opsz = Math.round(20 + e * 76);
+              const skew = (-6 * e).toFixed(2);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `translate3d(${(1.5 * e).toFixed(2)}px, 0, 0) skewX(${skew}deg)` : '';
+              ch.style.color = e > 0.5 ? 'var(--md-sys-color-primary)' : '';
+            }
+          },
+          pulse: {
+            radius: 78,
+            apply: (ch, e) => {
+              const wght = Math.round(560 + e * 220);
+              const wdth = Math.round(90 + e * 10);
+              const opsz = Math.round(18 + e * 42);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `translate3d(0, ${(-1.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.09).toFixed(3)})` : '';
+              ch.style.textShadow = e > 0.35 ? `0 2px 12px rgba(255, 255, 255, ${(0.52 * e).toFixed(2)})` : '';
+            }
+          },
+          precision: {
+            radius: 78,
+            apply: (ch, e) => {
+              const wght = Math.round(560 + e * 240);
+              const wdth = Math.round(96 - e * 21);
+              const opsz = Math.round(18 + e * 34);
+              ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+              ch.style.transform = e > 0.02 ? `scaleY(${(1 + e * 0.08).toFixed(3)})` : '';
+              ch.style.color = e > 0.45 ? 'var(--md-sys-color-primary)' : '';
+            }
+          }
+        };
+
+        document.querySelectorAll('[data-kinetic]').forEach((heading) => {
+          const mode = heading.getAttribute('data-kinetic');
+          const cfg = kineticConfigs[mode];
+          if (!cfg) return;
+
+          const rawText = heading.textContent.trim();
+          heading.setAttribute('aria-label', rawText);
+          heading.textContent = '';
+
+          const chars = [];
+          const words = rawText.split(/\s+/);
+          words.forEach((word, wIdx) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'md-kinetic-word';
+            wordSpan.setAttribute('aria-hidden', 'true');
+            for (const letter of word) {
+              const chSpan = document.createElement('span');
+              chSpan.className = 'md-kinetic-char';
+              chSpan.textContent = letter;
+              wordSpan.appendChild(chSpan);
+              chars.push(chSpan);
+            }
+            heading.appendChild(wordSpan);
+            if (wIdx < words.length - 1) {
+              heading.appendChild(document.createTextNode(' '));
+            }
+          });
+
+          let kRaf = null;
+          let ptrX = null;
+          let ptrY = null;
+          let cachedPts = null;
+          const baseG = () => (html.getAttribute('data-theme') === 'dark' ? 0 : 12);
+
+          const measurePts = () => {
+            cachedPts = chars.map((ch) => {
+              const r = ch.getBoundingClientRect();
+              return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            });
+          };
+
+          const renderWave = () => {
+            kRaf = null;
+            if (ptrX === null || ptrY === null) return;
+            if (!cachedPts) measurePts();
+            const g = baseG();
+            for (let i = 0; i < chars.length; i++) {
+              const pt = cachedPts[i];
+              const dist = Math.hypot(ptrX - pt.x, ptrY - pt.y);
+              const t = Math.max(0, 1 - dist / cfg.radius);
+              const eased = t * t * (3 - 2 * t);
+              cfg.apply(chars[i], eased, g);
+            }
+          };
+
+          const resetWave = () => {
+            ptrX = null;
+            ptrY = null;
+            if (kRaf) {
+              cancelAnimationFrame(kRaf);
+              kRaf = null;
+            }
+            heading.classList.remove('is-tracking');
+            chars.forEach((ch) => {
+              ch.style.fontVariationSettings = '';
+              ch.style.transform = '';
+              ch.style.color = '';
+              ch.style.textShadow = '';
+            });
+          };
+
+          window.addEventListener('resize', () => { cachedPts = null; }, { passive: true });
+
+          heading.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            heading.classList.add('is-tracking');
+            measurePts();
+          });
+
+          heading.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            ptrX = e.clientX;
+            ptrY = e.clientY;
+            if (!kRaf) kRaf = requestAnimationFrame(renderWave);
+          });
+
+          heading.addEventListener('pointerleave', resetWave);
+
+          let touchTimers = [];
+          heading.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'touch') return;
+            touchTimers.forEach(clearTimeout);
+            touchTimers = [];
+            const g = baseG();
+            chars.forEach((ch, idx) => {
+              touchTimers.push(setTimeout(() => {
+                cfg.apply(ch, 1, g);
+                touchTimers.push(setTimeout(() => {
+                  ch.style.fontVariationSettings = '';
+                  ch.style.transform = '';
+                  ch.style.color = '';
+                  ch.style.textShadow = '';
+                }, 220));
+              }, idx * 22));
+            });
+          });
+        });
+      }
+    });
+  </script>
 </body>
 </html>
