@@ -33,9 +33,222 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Force Uninstall PWA (Crucial for users with cached PWA)
   uninstallPWA();
 
-  // 8. Dynamic Vintage Doodles
-  initVintageDoodles();
+  // 8. Index Design Language: Google AI-Era Flowing Ambient Gradient Planes
+  initAmbientBackdrop();
+
+  // 9. Index Design Language: Anchored In-Glass Liquid Flow & Kinetic Variable Headings
+  initLiquidInteractions();
+  initKineticHeadings();
 });
+
+function initAmbientBackdrop() {
+  if (document.querySelector('.md-ambient-glow')) return;
+  const glow = document.createElement('div');
+  glow.className = 'md-ambient-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  ['blue', 'green', 'yellow', 'red'].forEach((tone) => {
+    const plane = document.createElement('div');
+    plane.className = `md-ai-plane md-ai-plane--${tone}`;
+    glow.appendChild(plane);
+  });
+  document.body.insertBefore(glow, document.body.firstChild);
+}
+
+function initLiquidInteractions() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.google-btn, .google-nav-link, .google-menu-btn, .google-fab').forEach((el) => {
+    let rafId = null;
+    let latestEvent = null;
+
+    const updateLiquid = () => {
+      rafId = null;
+      if (!latestEvent) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const relX = latestEvent.clientX - rect.left;
+      const relY = latestEvent.clientY - rect.top;
+      const pctX = Math.max(0, Math.min(100, (relX / rect.width) * 100));
+      el.style.setProperty('--liq-x', `${relX.toFixed(1)}px`);
+      el.style.setProperty('--liq-y', `${relY.toFixed(1)}px`);
+      el.style.setProperty('--liq-pct', `${(100 - pctX).toFixed(1)}%`);
+    };
+
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      latestEvent = e;
+      if (!rafId) rafId = requestAnimationFrame(updateLiquid);
+    });
+
+    el.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      latestEvent = null;
+      el.style.setProperty('--liq-pct', '50%');
+    });
+  });
+}
+
+function initKineticHeadings() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const html = document.documentElement;
+  const kineticConfigs = {
+    bloom: {
+      radius: 95,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(580 + e * 260);
+        const wdth = Math.round(100 + e * 14);
+        const rond = Math.round(e * 100);
+        const grad = Math.round(baseG + e * (100 - baseG));
+        const opsz = Math.round(22 + e * 12);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translateY(${(-2.0 * e).toFixed(2)}px)` : '';
+      }
+    },
+    bounce: {
+      radius: 90,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(560 + e * 340);
+        const wdth = Math.round(100 - e * 4);
+        const rond = Math.round(e * 100);
+        const grad = Math.round(baseG + e * (100 - baseG));
+        const opsz = Math.round(20 + e * 28);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translateY(${(-3.5 * e).toFixed(2)}px) scale(${(1 + e * 0.07).toFixed(3)})` : '';
+        ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
+      }
+    },
+    stretch: {
+      radius: 95,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(560 + e * 320);
+        const wdth = Math.round(100 + e * 25);
+        const grad = Math.round(baseG + e * (95 - baseG));
+        const opsz = Math.round(20 + e * 10);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' 0, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `scaleX(${(1 + e * 0.05).toFixed(3)})` : '';
+      }
+    },
+    editorial: {
+      radius: 90,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(560 - e * 280);
+        const wdth = Math.round(100 - e * 18);
+        const rond = Math.round(e * 20);
+        const grad = Math.round(baseG + e * (80 - baseG));
+        const opsz = Math.round(20 + e * 22);
+        const slnt = (-10 * e).toFixed(1);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' ${slnt}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translateX(${(1.4 * e).toFixed(2)}px)` : '';
+        ch.style.color = e > 0.5 ? 'var(--google-blue)' : '';
+      }
+    },
+    pulse: {
+      radius: 82,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(560 + e * 220);
+        const wdth = Math.round(100 + e * 6);
+        const rond = Math.round(20 + e * 80);
+        const grad = Math.round(baseG + e * (100 - baseG));
+        const opsz = Math.round(18 + e * 10);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.marginInline = e > 0.02 ? `${(1.4 * e).toFixed(2)}px` : '';
+        ch.style.transform = e > 0.02 ? `scale(${(1 + e * 0.07).toFixed(3)})` : '';
+      }
+    },
+    precision: {
+      radius: 82,
+      apply: (ch, e, baseG) => {
+        const wght = Math.round(560 + e * 340);
+        const wdth = Math.round(100 - e * 24);
+        const grad = Math.round(baseG + e * (100 - baseG));
+        const opsz = Math.round(18 + e * 10);
+        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' 0, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `scaleY(${(1 + e * 0.07).toFixed(3)})` : '';
+        ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
+      }
+    }
+  };
+
+  const modes = ['bloom', 'bounce', 'stretch', 'editorial', 'pulse', 'precision'];
+  const headings = document.querySelectorAll('.google-page-header h1, .google-card-header h2, .google-card-header h1');
+
+  headings.forEach((heading, idx) => {
+    if (heading.children.length > 0) return; // Skip headings with custom child elements
+    const mode = heading.getAttribute('data-kinetic') || modes[idx % modes.length];
+    const cfg = kineticConfigs[mode];
+    if (!cfg) return;
+
+    const rawText = heading.textContent.trim();
+    if (!rawText) return;
+    heading.setAttribute('aria-label', rawText);
+    heading.textContent = '';
+
+    const chars = [];
+    const words = rawText.split(/\s+/);
+    words.forEach((word, wIdx) => {
+      const wordSpan = document.createElement('span');
+      wordSpan.className = 'md-kinetic-word';
+      wordSpan.setAttribute('aria-hidden', 'true');
+      for (const letter of word) {
+        const chSpan = document.createElement('span');
+        chSpan.className = 'md-kinetic-char';
+        chSpan.textContent = letter;
+        wordSpan.appendChild(chSpan);
+        chars.push(chSpan);
+      }
+      heading.appendChild(wordSpan);
+      if (wIdx < words.length - 1) {
+        heading.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    let kRaf = null;
+    let ptrX = null;
+    let ptrY = null;
+    const baseG = () => (html.getAttribute('data-theme') === 'dark' ? 0 : 12);
+
+    const renderWave = () => {
+      kRaf = null;
+      if (ptrX === null || ptrY === null) return;
+      const g = baseG();
+      chars.forEach((ch) => {
+        const rect = ch.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(ptrX - cx, ptrY - cy);
+        const t = Math.max(0, 1 - dist / cfg.radius);
+        const eased = t * t * (3 - 2 * t);
+        cfg.apply(ch, eased, g);
+      });
+    };
+
+    const resetWave = () => {
+      ptrX = null;
+      ptrY = null;
+      if (kRaf) {
+        cancelAnimationFrame(kRaf);
+        kRaf = null;
+      }
+      chars.forEach((ch) => {
+        ch.style.fontVariationSettings = '';
+        ch.style.transform = '';
+        ch.style.color = '';
+        ch.style.marginInline = '';
+      });
+    };
+
+    heading.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (!kRaf) kRaf = requestAnimationFrame(renderWave);
+    });
+
+    heading.addEventListener('pointerleave', resetWave);
+  });
+}
 
 function initVintageDoodles() {
   const container = document.querySelector('.google-main-content');

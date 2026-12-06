@@ -1047,6 +1047,9 @@ a, button {
   color: var(--md-sys-color-on-surface-variant);
   max-width: 46ch;
   margin-bottom: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
   transition: opacity 150ms ease;
 }
 
@@ -1180,6 +1183,9 @@ a, button {
   line-height: 1.48;
   opacity: 0.9;
   margin-top: 6px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 /* --- Band 2: LB Frosted Glass Bento Cards --- */
@@ -1431,6 +1437,9 @@ a, button {
 
 .bento-card__desc {
   color: var(--md-sys-color-on-surface-variant);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 /* Stacked Action Pair */
