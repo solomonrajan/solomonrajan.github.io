@@ -10,8 +10,9 @@
 
 /* 1. Reset & Base Variables */
 :root {
-  --google-font-family: 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --google-mono-family: 'Google Sans Code', 'JetBrains Mono', 'Roboto Mono', monospace;
+  --google-display-font: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --google-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --google-mono-family: 'JetBrains Mono', 'Roboto Mono', Consolas, monospace;
   --google-border-color: rgba(255, 255, 255, 0.58);
   --google-divider-color: rgba(60, 64, 67, 0.10);
   --google-bg-color: #ffffff;
@@ -77,7 +78,7 @@ html.theme-transitioning *::after {
 
 body {
   font-family: var(--google-font-family);
-  font-variation-settings: 'GRAD' var(--md-type-grad-base), 'ROND' 0, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 400;
+  font-variation-settings: 'wght' 400;
   background-color: var(--google-bg-color);
   color: var(--google-text-primary);
   line-height: 1.54;
@@ -113,128 +114,117 @@ a:hover {
   overflow: hidden;
   background:
     linear-gradient(
-      var(--ai-angle),
+      125deg,
       rgba(66, 133, 244, 0.08) 0%,
-      rgba(52, 168, 83, 0.07) 33%,
-      rgba(251, 188, 4, 0.08) 66%,
-      rgba(234, 67, 53, 0.07) 100%
+      rgba(52, 168, 83, 0.06) 34%,
+      rgba(251, 188, 4, 0.07) 68%,
+      rgba(234, 67, 53, 0.06) 100%
     ),
     radial-gradient(circle at 50% 0%, rgba(232, 240, 254, 0.35), transparent 70%);
-  animation: mdAmbientGradientSpin 18s linear infinite;
 }
 
 [data-theme="dark"] .md-ambient-glow {
   background:
     linear-gradient(
-      var(--ai-angle),
-      rgba(66, 133, 244, 0.09) 0%,
-      rgba(52, 168, 83, 0.06) 33%,
-      rgba(251, 188, 4, 0.05) 66%,
-      rgba(234, 67, 53, 0.07) 100%
+      125deg,
+      rgba(66, 133, 244, 0.08) 0%,
+      rgba(52, 168, 83, 0.05) 34%,
+      rgba(251, 188, 4, 0.04) 68%,
+      rgba(234, 67, 53, 0.06) 100%
     ),
     radial-gradient(circle at 50% 0%, rgba(23, 78, 166, 0.16), transparent 70%);
 }
 
 .md-ai-plane {
   position: absolute;
-  border-radius: 46% 54% 52% 48% / 48% 44% 56% 52%;
-  filter: blur(76px);
+  border-radius: 50%;
   will-change: transform;
-  mix-blend-mode: multiply;
-}
-
-[data-theme="dark"] .md-ai-plane {
-  mix-blend-mode: screen;
+  transform: translate3d(0, 0, 0);
 }
 
 .md-ai-plane--blue {
-  width: 60vw;
-  height: 56vw;
-  max-width: 780px;
-  max-height: 740px;
-  top: -18%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(66, 133, 244, 0.34) 0%, rgba(28, 181, 189, 0.20) 48%, transparent 74%);
-  animation: mdPlaneOrbitBlue 13s ease-in-out infinite;
+  width: 68vw;
+  height: 64vw;
+  max-width: 880px;
+  max-height: 820px;
+  top: -22%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.24) 0%, rgba(28, 181, 189, 0.14) 32%, rgba(66, 133, 244, 0.05) 56%, transparent 74%);
+  animation: mdPlaneOrbitBlue 20s ease-in-out infinite;
 }
 
 .md-ai-plane--green {
-  width: 54vw;
-  height: 52vw;
-  max-width: 700px;
-  max-height: 680px;
-  bottom: -20%;
-  left: 12%;
-  background: radial-gradient(circle, rgba(52, 168, 83, 0.30) 0%, rgba(163, 217, 66, 0.18) 48%, transparent 74%);
-  animation: mdPlaneOrbitGreen 15s ease-in-out infinite;
+  width: 62vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 760px;
+  bottom: -24%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(52, 168, 83, 0.20) 0%, rgba(163, 217, 66, 0.12) 32%, rgba(52, 168, 83, 0.04) 56%, transparent 74%);
+  animation: mdPlaneOrbitGreen 23s ease-in-out infinite;
 }
 
 .md-ai-plane--yellow {
-  width: 52vw;
-  height: 50vw;
-  max-width: 680px;
-  max-height: 660px;
-  top: -14%;
-  right: 8%;
-  background: radial-gradient(circle, rgba(251, 188, 4, 0.32) 0%, rgba(255, 109, 63, 0.18) 50%, transparent 74%);
-  animation: mdPlaneOrbitYellow 12s ease-in-out infinite;
+  width: 60vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 740px;
+  top: -18%;
+  right: 4%;
+  background: radial-gradient(circle, rgba(251, 188, 4, 0.22) 0%, rgba(255, 109, 63, 0.12) 34%, rgba(251, 188, 4, 0.04) 58%, transparent 74%);
+  animation: mdPlaneOrbitYellow 19s ease-in-out infinite;
 }
 
 .md-ai-plane--red {
-  width: 56vw;
-  height: 54vw;
-  max-width: 720px;
-  max-height: 700px;
-  bottom: -16%;
-  right: -12%;
-  background: radial-gradient(circle, rgba(234, 67, 53, 0.30) 0%, rgba(123, 156, 255, 0.18) 52%, transparent 76%);
-  animation: mdPlaneOrbitRed 16s ease-in-out infinite;
+  width: 64vw;
+  height: 62vw;
+  max-width: 820px;
+  max-height: 780px;
+  bottom: -20%;
+  right: -16%;
+  background: radial-gradient(circle, rgba(234, 67, 53, 0.20) 0%, rgba(123, 156, 255, 0.12) 34%, rgba(234, 67, 53, 0.04) 58%, transparent 76%);
+  animation: mdPlaneOrbitRed 25s ease-in-out infinite;
 }
 
 [data-theme="dark"] .md-ai-plane--blue {
-  background: radial-gradient(circle, rgba(66, 133, 244, 0.34) 0%, rgba(77, 208, 225, 0.18) 48%, transparent 74%);
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.26) 0%, rgba(77, 208, 225, 0.14) 34%, rgba(66, 133, 244, 0.04) 58%, transparent 74%);
 }
 [data-theme="dark"] .md-ai-plane--green {
-  background: radial-gradient(circle, rgba(52, 168, 83, 0.26) 0%, rgba(129, 201, 149, 0.16) 48%, transparent 74%);
+  background: radial-gradient(circle, rgba(52, 168, 83, 0.20) 0%, rgba(129, 201, 149, 0.12) 34%, rgba(52, 168, 83, 0.03) 58%, transparent 74%);
 }
 [data-theme="dark"] .md-ai-plane--yellow {
-  background: radial-gradient(circle, rgba(251, 188, 4, 0.24) 0%, rgba(255, 138, 101, 0.14) 50%, transparent 74%);
+  background: radial-gradient(circle, rgba(251, 188, 4, 0.18) 0%, rgba(255, 138, 101, 0.10) 34%, rgba(251, 188, 4, 0.03) 58%, transparent 74%);
 }
 [data-theme="dark"] .md-ai-plane--red {
-  background: radial-gradient(circle, rgba(234, 67, 53, 0.26) 0%, rgba(138, 180, 248, 0.18) 52%, transparent 76%);
-}
-
-@keyframes mdAmbientGradientSpin {
-  0% { --ai-angle: 0deg; }
-  100% { --ai-angle: 360deg; }
+  background: radial-gradient(circle, rgba(234, 67, 53, 0.20) 0%, rgba(138, 180, 248, 0.13) 34%, rgba(234, 67, 53, 0.04) 58%, transparent 76%);
 }
 
 @keyframes mdPlaneOrbitBlue {
-  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  33%  { transform: translate3d(22vw, 12vh, 0) scale(1.14) rotate(12deg); }
-  66%  { transform: translate3d(10vw, 24vh, 0) scale(0.96) rotate(-8deg); }
-  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(18vw, 10vh, 0); }
+  66%  { transform: translate3d(8vw, 18vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes mdPlaneOrbitGreen {
-  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  33%  { transform: translate3d(18vw, -18vh, 0) scale(1.12) rotate(-14deg); }
-  66%  { transform: translate3d(-14vw, -8vh, 0) scale(1.04) rotate(10deg); }
-  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(15vw, -14vh, 0); }
+  66%  { transform: translate3d(-12vw, -6vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes mdPlaneOrbitYellow {
-  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  33%  { transform: translate3d(-22vw, 14vh, 0) scale(1.15) rotate(10deg); }
-  66%  { transform: translate3d(-8vw, 22vh, 0) scale(0.95) rotate(-12deg); }
-  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(-18vw, 11vh, 0); }
+  66%  { transform: translate3d(-6vw, 18vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes mdPlaneOrbitRed {
-  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-  33%  { transform: translate3d(-20vw, -16vh, 0) scale(1.14) rotate(-10deg); }
-  66%  { transform: translate3d(6vw, -22vh, 0) scale(1.03) rotate(14deg); }
-  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(-16vw, -13vh, 0); }
+  66%  { transform: translate3d(5vw, -18vh, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 /* 2. Frosted Glass Top App Bar */
@@ -245,10 +235,10 @@ a:hover {
   height: calc(var(--google-appbar-height) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) 16px 0 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.34) 100%);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 4px 20px rgba(32, 33, 36, 0.04);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 100%);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 4px 16px rgba(32, 33, 36, 0.04);
   flex-shrink: 0;
   position: relative;
   z-index: 100;
@@ -256,8 +246,8 @@ a:hover {
 
 [data-theme="dark"] .google-app-bar {
   border-bottom-color: rgba(255, 255, 255, 0.09);
-  background: linear-gradient(135deg, rgba(32, 33, 36, 0.70) 0%, rgba(32, 33, 36, 0.48) 100%);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, rgba(32, 33, 36, 0.78) 0%, rgba(32, 33, 36, 0.56) 100%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .google-app-bar__left {
@@ -275,18 +265,15 @@ a:hover {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.48);
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.16) 100%);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
   color: var(--google-text-secondary);
   cursor: pointer;
   padding: 10px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: background 380ms var(--md-sys-motion-easing-liquid),
-              border-color 380ms var(--md-sys-motion-easing-liquid),
-              color 280ms var(--md-sys-motion-easing-liquid),
-              transform 180ms var(--md-sys-motion-easing-liquid);
+  transition: border-color 260ms var(--md-sys-motion-easing-liquid),
+              color 240ms var(--md-sys-motion-easing-liquid),
+              transform 160ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-menu-btn::before {
@@ -297,15 +284,12 @@ a:hover {
   border-radius: inherit;
   background: radial-gradient(64px circle at var(--liq-x, 50%) var(--liq-y, 50%), rgba(255, 255, 255, 0.72) 0%, rgba(26, 115, 232, 0.14) 50%, transparent 78%);
   opacity: 0;
-  transform: scale(0.7);
   pointer-events: none;
-  transition: opacity 400ms var(--md-sys-motion-easing-liquid),
-              transform 500ms var(--md-sys-motion-easing-liquid);
+  transition: opacity 280ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-menu-btn:hover::before {
   opacity: 1;
-  transform: scale(1.1);
 }
 
 .google-menu-btn:hover {
@@ -352,18 +336,18 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--google-font-family);
+  font-family: var(--google-display-font);
   font-size: 20px;
   font-weight: 600;
-  font-variation-settings: 'GRAD' var(--md-type-grad-title), 'ROND' 40, 'opsz' 22, 'slnt' 0, 'wdth' 100, 'wght' 620;
+  font-variation-settings: 'opsz' 24, 'wdth' 96, 'wght' 640;
   color: var(--google-text-primary);
   text-decoration: none;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   transition: font-variation-settings 320ms var(--md-sys-motion-easing-liquid);
 }
 .google-logo:hover {
   text-decoration: none;
-  font-variation-settings: 'GRAD' var(--md-type-grad-hover), 'ROND' 85, 'opsz' 22, 'slnt' 0, 'wdth' 102, 'wght' 680;
+  font-variation-settings: 'opsz' 32, 'wdth' 100, 'wght' 740;
 }
 .google-logo__name {
   color: var(--google-text-primary);
@@ -647,7 +631,7 @@ a:hover {
   font-family: var(--google-font-family);
   font-weight: 500;
   font-size: 13.5px;
-  font-variation-settings: 'GRAD' var(--md-type-grad-base), 'ROND' 25, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 500;
+  font-variation-settings: 'wght' 500;
   text-decoration: none;
   position: relative;
   isolation: isolate;
@@ -667,15 +651,12 @@ a:hover {
   border-radius: inherit;
   background: radial-gradient(95px circle at var(--liq-x, 50%) var(--liq-y, 50%), rgba(255, 255, 255, 0.58) 0%, rgba(26, 115, 232, 0.12) 48%, transparent 76%);
   opacity: 0;
-  transform: scale(0.75);
   pointer-events: none;
-  transition: opacity 380ms var(--md-sys-motion-easing-liquid),
-              transform 480ms var(--md-sys-motion-easing-liquid);
+  transition: opacity 280ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-nav-link:hover::before {
   opacity: 1;
-  transform: scale(1.1);
 }
 
 .google-nav-link:hover {
@@ -683,7 +664,7 @@ a:hover {
   border-color: rgba(255, 255, 255, 0.58);
   color: var(--google-text-primary);
   text-decoration: none;
-  font-variation-settings: 'GRAD' var(--md-type-grad-hover), 'ROND' 80, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 580;
+  font-variation-settings: 'wght' 600;
 }
 
 .google-nav-link.active {
@@ -691,7 +672,7 @@ a:hover {
   border-color: rgba(255, 255, 255, 0.78);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 4px 12px rgba(26, 115, 232, 0.10);
   color: var(--google-blue);
-  font-variation-settings: 'GRAD' 40, 'ROND' 100, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 600;
+  font-variation-settings: 'wght' 650;
 }
 
 .google-nav-link .material-symbols-outlined {
@@ -745,10 +726,10 @@ a:hover {
   margin-bottom: 40px;
 }
 .google-page-header h1 {
-  font-family: var(--google-font-family);
+  font-family: var(--google-display-font);
   font-size: clamp(2rem, 3.6vw, 2.75rem);
   font-weight: 700;
-  font-variation-settings: 'GRAD' var(--md-type-grad-title), 'ROND' 35, 'opsz' 72, 'slnt' 0, 'wdth' 100, 'wght' 680;
+  font-variation-settings: 'opsz' 72, 'wdth' 96, 'wght' 700;
   letter-spacing: -0.025em;
   color: var(--google-text-primary);
   margin-bottom: 10px;
@@ -769,16 +750,15 @@ a:hover {
   border: 1px solid rgba(255, 255, 255, 0.58);
   border-radius: 28px;
   margin-bottom: 24px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.20) 100%);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.30) 100%);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88),
               inset 1px 0 0 rgba(255, 255, 255, 0.48),
-              0 10px 32px rgba(32, 33, 36, 0.06);
-  transition: background 320ms var(--md-sys-motion-easing-liquid),
-              border-color 320ms var(--md-sys-motion-easing-liquid),
-              box-shadow 320ms var(--md-sys-motion-easing-liquid);
+              0 10px 28px rgba(32, 33, 36, 0.05);
+  contain: layout style;
+  transition: border-color 260ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-card:hover {
@@ -833,10 +813,10 @@ a:hover {
   flex-direction: column;
 }
 .google-card-header h2 {
-  font-family: var(--google-font-family);
+  font-family: var(--google-display-font);
   font-size: 21px;
-  font-weight: 500;
-  font-variation-settings: 'GRAD' var(--md-type-grad-title), 'ROND' 0, 'opsz' 20, 'slnt' 0, 'wdth' 100, 'wght' 560;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 24, 'wdth' 96, 'wght' 600;
   color: var(--google-text-primary);
   margin-bottom: 6px;
 }
@@ -945,13 +925,11 @@ a:hover {
   font-family: var(--google-font-family);
   font-size: 14px;
   font-weight: 500;
-  font-variation-settings: 'GRAD' var(--md-type-grad-base), 'ROND' 25, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 520;
+  font-variation-settings: 'wght' 540;
   text-align: center;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.38);
-  background: linear-gradient(135deg, rgba(26, 115, 232, 0.86) 0%, rgba(66, 133, 244, 0.64) 100%);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.88) 0%, rgba(66, 133, 244, 0.68) 100%);
   color: #fff !important;
   text-decoration: none !important;
   position: relative;
@@ -959,12 +937,10 @@ a:hover {
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52),
               inset 1px 0 0 rgba(255, 255, 255, 0.24),
-              0 10px 28px rgba(26, 115, 232, 0.20);
-  transition: box-shadow 440ms var(--md-sys-motion-easing-liquid),
-              background 420ms var(--md-sys-motion-easing-liquid),
-              border-color 420ms var(--md-sys-motion-easing-liquid),
-              font-variation-settings 420ms var(--md-sys-motion-easing-liquid),
-              transform 180ms var(--md-sys-motion-easing-liquid);
+              0 8px 22px rgba(26, 115, 232, 0.18);
+  transition: border-color 280ms var(--md-sys-motion-easing-liquid),
+              font-variation-settings 280ms var(--md-sys-motion-easing-liquid),
+              transform 160ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-btn::before {
@@ -980,10 +956,8 @@ a:hover {
     transparent 76%
   );
   opacity: 0;
-  transform: scale(0.75);
   pointer-events: none;
-  transition: opacity 420ms var(--md-sys-motion-easing-liquid),
-              transform 540ms var(--md-sys-motion-easing-liquid);
+  transition: opacity 280ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-btn::after {
@@ -992,28 +966,18 @@ a:hover {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(
-    115deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.40) 48%,
-    rgba(255, 255, 255, 0.12) 64%,
-    transparent 85%
-  );
-  background-size: 220% 100%;
-  background-position: var(--liq-pct, 50%) 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, transparent 62%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 420ms var(--md-sys-motion-easing-liquid),
-              background-position 480ms var(--md-sys-motion-easing-liquid);
+  transition: opacity 280ms var(--md-sys-motion-easing-liquid);
 }
 
 .google-btn:hover::before {
   opacity: 1;
-  transform: scale(1.12);
 }
 
 .google-btn:hover::after {
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .google-btn:hover,
@@ -1025,7 +989,7 @@ a:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64),
               inset 1px 0 0 rgba(255, 255, 255, 0.32),
               0 10px 30px rgba(26, 115, 232, 0.26);
-  font-variation-settings: 'GRAD' var(--md-type-grad-hover), 'ROND' 85, 'opsz' 16, 'slnt' 0, 'wdth' 100, 'wght' 600;
+  font-variation-settings: 'wght' 650;
 }
 
 .google-btn:active {
@@ -1061,6 +1025,9 @@ a:hover {
 }
 
 /* Kinetic Per-Letter Heading Typography (matches index.html) */
+[data-kinetic] {
+  font-family: var(--google-display-font);
+}
 .md-kinetic-word {
   display: inline-block;
   white-space: nowrap;
@@ -1070,10 +1037,13 @@ a:hover {
 .md-kinetic-char {
   display: inline-block;
   font-variation-settings: inherit;
-  transition: font-variation-settings 220ms var(--md-sys-motion-easing-emphasized),
-              transform 280ms var(--md-sys-motion-easing-liquid),
-              color 220ms var(--md-sys-motion-easing-emphasized);
-  will-change: font-variation-settings, transform;
+  transition: font-variation-settings 200ms var(--md-sys-motion-easing-emphasized),
+              transform 220ms var(--md-sys-motion-easing-liquid),
+              color 200ms var(--md-sys-motion-easing-emphasized);
+}
+
+.is-tracking .md-kinetic-char {
+  transition: none;
 }
 
 /* 8. Mobile Responsiveness */
@@ -1159,9 +1129,7 @@ a:hover {
 .google-theme-segmented-control {
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.18) 100%);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.20) 100%);
   border: 1px solid rgba(255, 255, 255, 0.52);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
   border-radius: 24px;
@@ -1674,6 +1642,153 @@ a:hover {
 
 .donate-arrow-svg {
   display: none !important;
+}
+
+/* ==========================================================================
+   Unified Centered Floating Dock Bar Pill (Desktop >= 901px)
+   Contains Brand ("Solomon Rajan") + Nav Links + Theme Switcher + Apps Drawer
+   ========================================================================== */
+@media (min-width: 901px) {
+  .google-app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: calc(100vw - 28px);
+    height: auto;
+    min-height: 0;
+    margin: calc(12px + env(safe-area-inset-top, 0px)) auto 4px;
+    padding: 5px 8px 5px 18px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.40) 100%);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94),
+                inset 1px 0 0 rgba(255, 255, 255, 0.50),
+                0 12px 32px rgba(32, 33, 36, 0.08),
+                0 2px 8px rgba(26, 115, 232, 0.06);
+  }
+
+  .google-app-bar__left {
+    padding: 0 12px 0 0;
+    margin-right: 2px;
+    border-right: 1px solid var(--google-divider-color);
+  }
+
+  .google-logo {
+    font-size: 17.5px;
+    white-space: nowrap;
+  }
+
+  .google-top-nav {
+    flex: 0 1 auto;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .google-nav-list {
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .google-nav-link {
+    height: 36px;
+    padding: 0 11px;
+    margin: 0 1px;
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .google-nav-link .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  .google-theme-control-container {
+    padding: 0 0 0 8px;
+    margin-left: 4px;
+    border-left: 1px solid var(--google-divider-color);
+  }
+
+  .google-theme-segmented-control {
+    padding: 3px;
+    gap: 2px;
+    border-radius: 9999px;
+  }
+
+  .google-theme-segmented-control::before {
+    top: 3px;
+    left: 3px;
+    width: 30px;
+    height: 30px;
+    transform: translateX(calc(var(--active-index, 0) * 32px));
+  }
+
+  .theme-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .theme-btn .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .google-app-bar__right {
+    padding: 0 0 0 4px;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .google-app-bar__right .google-menu-btn {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+
+  .google-apps-dropdown {
+    top: 52px;
+  }
+
+  .google-main-content {
+    padding-top: 24px;
+  }
+
+  [data-theme="dark"] .google-app-bar {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: linear-gradient(135deg, rgba(44, 45, 48, 0.80) 0%, rgba(30, 31, 34, 0.56) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 14px 36px rgba(0, 0, 0, 0.36);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .google-app-bar__left {
+    padding-right: 9px;
+  }
+
+  .google-logo {
+    font-size: 16px;
+  }
+
+  .google-nav-link {
+    padding: 0 9px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+
+  .google-nav-link .material-symbols-outlined {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

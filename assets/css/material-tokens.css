@@ -3,10 +3,10 @@
    ========================================================================== */
 
 :root {
-  /* Google Material Design 3 Typefaces: Google Sans Flex for text, Google Sans Code for numbers */
-  --md-ref-typeface-brand: 'GoogleSansCustom', 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --md-ref-typeface-plain: 'GoogleSansCustom', 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --md-ref-typeface-code: 'Google Sans Code', 'GoogleSansCode', 'Google Sans Mono', 'JetBrains Mono', 'Roboto Mono', Consolas, monospace;
+  /* Expressive Dual Variable Font Pairing: Bricolage Grotesque (Display), Plus Jakarta Sans (UI/Body), JetBrains Mono (Code/Numbers) */
+  --md-ref-typeface-brand: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --md-ref-typeface-plain: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --md-ref-typeface-code: 'JetBrains Mono', 'Roboto Mono', Consolas, monospace;
 
   /* Google Material Design 3 Expressive Typography Scale */
   --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);

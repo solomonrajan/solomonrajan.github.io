@@ -59,23 +59,26 @@ function initLiquidInteractions() {
   document.querySelectorAll('.google-btn, .google-nav-link, .google-menu-btn, .google-fab').forEach((el) => {
     let rafId = null;
     let latestEvent = null;
+    let rect = null;
 
     const updateLiquid = () => {
       rafId = null;
-      if (!latestEvent) return;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!latestEvent || !rect) return;
       const relX = latestEvent.clientX - rect.left;
       const relY = latestEvent.clientY - rect.top;
-      const pctX = Math.max(0, Math.min(100, (relX / rect.width) * 100));
       el.style.setProperty('--liq-x', `${relX.toFixed(1)}px`);
       el.style.setProperty('--liq-y', `${relY.toFixed(1)}px`);
-      el.style.setProperty('--liq-pct', `${(100 - pctX).toFixed(1)}%`);
     };
+
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      rect = el.getBoundingClientRect();
+    });
 
     el.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
       latestEvent = e;
+      if (!rect) rect = el.getBoundingClientRect();
       if (!rafId) rafId = requestAnimationFrame(updateLiquid);
     });
 
@@ -85,7 +88,7 @@ function initLiquidInteractions() {
         rafId = null;
       }
       latestEvent = null;
-      el.style.setProperty('--liq-pct', '50%');
+      rect = null;
     });
   });
 }
@@ -96,75 +99,64 @@ function initKineticHeadings() {
   const kineticConfigs = {
     bloom: {
       radius: 95,
-      apply: (ch, e, baseG) => {
-        const wght = Math.round(580 + e * 260);
-        const wdth = Math.round(100 + e * 14);
-        const rond = Math.round(e * 100);
-        const grad = Math.round(baseG + e * (100 - baseG));
-        const opsz = Math.round(22 + e * 12);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
-        ch.style.transform = e > 0.02 ? `translateY(${(-2.0 * e).toFixed(2)}px)` : '';
+      apply: (ch, e) => {
+        const wght = Math.round(600 + e * 200);
+        const wdth = Math.round(92 + e * 8);
+        const opsz = Math.round(24 + e * 56);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.0 * e).toFixed(2)}px, 0)` : '';
       }
     },
     bounce: {
       radius: 90,
-      apply: (ch, e, baseG) => {
-        const wght = Math.round(560 + e * 340);
-        const wdth = Math.round(100 - e * 4);
-        const rond = Math.round(e * 100);
-        const grad = Math.round(baseG + e * (100 - baseG));
-        const opsz = Math.round(20 + e * 28);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
-        ch.style.transform = e > 0.02 ? `translateY(${(-3.5 * e).toFixed(2)}px) scale(${(1 + e * 0.07).toFixed(3)})` : '';
+      apply: (ch, e) => {
+        const wght = Math.round(580 + e * 220);
+        const wdth = Math.round(96 - e * 14);
+        const opsz = Math.round(24 + e * 72);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-3.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.07).toFixed(3)})` : '';
         ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
       }
     },
     stretch: {
       radius: 95,
-      apply: (ch, e, baseG) => {
-        const wght = Math.round(560 + e * 320);
-        const wdth = Math.round(100 + e * 25);
-        const grad = Math.round(baseG + e * (95 - baseG));
-        const opsz = Math.round(20 + e * 10);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' 0, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
-        ch.style.transform = e > 0.02 ? `scaleX(${(1 + e * 0.05).toFixed(3)})` : '';
+      apply: (ch, e) => {
+        const wght = Math.round(560 + e * 220);
+        const wdth = Math.round(82 + e * 18);
+        const opsz = Math.round(24 + e * 44);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `scaleX(${(1 + e * 0.06).toFixed(3)})` : '';
       }
     },
     editorial: {
       radius: 90,
-      apply: (ch, e, baseG) => {
-        const wght = Math.round(560 - e * 280);
-        const wdth = Math.round(100 - e * 18);
-        const rond = Math.round(e * 20);
-        const grad = Math.round(baseG + e * (80 - baseG));
-        const opsz = Math.round(20 + e * 22);
-        const slnt = (-10 * e).toFixed(1);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' ${slnt}, 'wdth' ${wdth}, 'wght' ${wght}`;
-        ch.style.transform = e > 0.02 ? `translateX(${(1.4 * e).toFixed(2)}px)` : '';
+      apply: (ch, e) => {
+        const wght = Math.round(640 - e * 340);
+        const wdth = Math.round(96 - e * 16);
+        const opsz = Math.round(20 + e * 76);
+        const skew = (-6 * e).toFixed(2);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(${(1.4 * e).toFixed(2)}px, 0, 0) skewX(${skew}deg)` : '';
         ch.style.color = e > 0.5 ? 'var(--google-blue)' : '';
       }
     },
     pulse: {
       radius: 82,
-      apply: (ch, e, baseG) => {
+      apply: (ch, e) => {
         const wght = Math.round(560 + e * 220);
-        const wdth = Math.round(100 + e * 6);
-        const rond = Math.round(20 + e * 80);
-        const grad = Math.round(baseG + e * (100 - baseG));
-        const opsz = Math.round(18 + e * 10);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' ${rond}, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
-        ch.style.marginInline = e > 0.02 ? `${(1.4 * e).toFixed(2)}px` : '';
-        ch.style.transform = e > 0.02 ? `scale(${(1 + e * 0.07).toFixed(3)})` : '';
+        const wdth = Math.round(90 + e * 10);
+        const opsz = Math.round(18 + e * 42);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+        ch.style.transform = e > 0.02 ? `translate3d(0, ${(-1.5 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.08).toFixed(3)})` : '';
       }
     },
     precision: {
       radius: 82,
-      apply: (ch, e, baseG) => {
-        const wght = Math.round(560 + e * 340);
-        const wdth = Math.round(100 - e * 24);
-        const grad = Math.round(baseG + e * (100 - baseG));
-        const opsz = Math.round(18 + e * 10);
-        ch.style.fontVariationSettings = `'GRAD' ${grad}, 'ROND' 0, 'opsz' ${opsz}, 'slnt' 0, 'wdth' ${wdth}, 'wght' ${wght}`;
+      apply: (ch, e) => {
+        const wght = Math.round(560 + e * 240);
+        const wdth = Math.round(96 - e * 21);
+        const opsz = Math.round(18 + e * 34);
+        ch.style.fontVariationSettings = `'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
         ch.style.transform = e > 0.02 ? `scaleY(${(1 + e * 0.07).toFixed(3)})` : '';
         ch.style.color = e > 0.45 ? 'var(--google-blue)' : '';
       }
@@ -172,10 +164,11 @@ function initKineticHeadings() {
   };
 
   const modes = ['bloom', 'bounce', 'stretch', 'editorial', 'pulse', 'precision'];
-  const headings = document.querySelectorAll('.google-page-header h1, .google-card-header h2, .google-card-header h1');
+  const headings = document.querySelectorAll('.google-page-header h1, .google-card-header h2, .google-card-header h1, [data-kinetic]');
+  const mainScroller = document.querySelector('.google-main-content');
 
   headings.forEach((heading, idx) => {
-    if (heading.children.length > 0) return; // Skip headings with custom child elements
+    if (heading.children.length > 0) return;
     const mode = heading.getAttribute('data-kinetic') || modes[idx % modes.length];
     const cfg = kineticConfigs[mode];
     if (!cfg) return;
@@ -207,21 +200,32 @@ function initKineticHeadings() {
     let kRaf = null;
     let ptrX = null;
     let ptrY = null;
+    let cachedPts = null;
     const baseG = () => (html.getAttribute('data-theme') === 'dark' ? 0 : 12);
+
+    const measurePts = () => {
+      cachedPts = chars.map((ch) => {
+        const r = ch.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+    };
+
+    const invalidatePts = () => { cachedPts = null; };
+    window.addEventListener('resize', invalidatePts, { passive: true });
+    if (mainScroller) mainScroller.addEventListener('scroll', invalidatePts, { passive: true });
 
     const renderWave = () => {
       kRaf = null;
       if (ptrX === null || ptrY === null) return;
+      if (!cachedPts) measurePts();
       const g = baseG();
-      chars.forEach((ch) => {
-        const rect = ch.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dist = Math.hypot(ptrX - cx, ptrY - cy);
+      for (let i = 0; i < chars.length; i++) {
+        const pt = cachedPts[i];
+        const dist = Math.hypot(ptrX - pt.x, ptrY - pt.y);
         const t = Math.max(0, 1 - dist / cfg.radius);
         const eased = t * t * (3 - 2 * t);
-        cfg.apply(ch, eased, g);
-      });
+        cfg.apply(chars[i], eased, g);
+      }
     };
 
     const resetWave = () => {
@@ -231,13 +235,19 @@ function initKineticHeadings() {
         cancelAnimationFrame(kRaf);
         kRaf = null;
       }
+      heading.classList.remove('is-tracking');
       chars.forEach((ch) => {
         ch.style.fontVariationSettings = '';
         ch.style.transform = '';
         ch.style.color = '';
-        ch.style.marginInline = '';
       });
     };
+
+    heading.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      heading.classList.add('is-tracking');
+      measurePts();
+    });
 
     heading.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
