@@ -4,6 +4,48 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.7 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">commit</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.7</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Node Connection</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:26 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Full Node-to-Node Timeline Spine (<code>changelog.html</code>):</strong> Moved the vertical connector pseudo-element from <code>.changelog-node-wrapper::after</code> (whose flex box ended above <code>.changelog-item</code>'s <code>padding-bottom: 24px</code>) onto <code>.changelog-item::after</code> (<code>top: 38px; bottom: 0; left: 20px;</code>) so the spine bridges the full 24px gap cleanly into the next card icon.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.6 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">timeline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.6</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Line Fix</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:25 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Connected Changelog Timeline Spine (<code>changelog.html</code>):</strong> Fixed <code>.changelog-node-wrapper::after</code> being clipped at the bottom edge of <code>.changelog-item</code> by <code>content-visibility: auto</code> paint containment; replaced the flex <code>gap: 24px</code> with internal <code>padding-bottom: 24px</code> on <code>.changelog-item</code> (<code>bottom: 0</code> on <code>::after</code>) and sharpened the connector contrast for light and dark themes.</li>
+        </ul>
+      </article>
+    </div>
+
     <!-- Version 4.9.5 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">

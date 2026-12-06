@@ -22,17 +22,25 @@
   <style>
     /* Add basic styling for the changelog timeline that was previously in the modal */
     .changelog-timeline {
+      --changelog-line-color: rgba(60, 64, 67, 0.20);
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 0;
       margin-top: 24px;
+    }
+    [data-theme="dark"] .changelog-timeline {
+      --changelog-line-color: rgba(232, 234, 237, 0.20);
     }
     .changelog-item {
       display: flex;
       gap: 16px;
+      padding-bottom: 24px;
       position: relative;
       content-visibility: auto;
-      contain-intrinsic-size: auto 180px;
+      contain-intrinsic-size: auto 204px;
+    }
+    .changelog-item:last-child {
+      padding-bottom: 0;
     }
     .changelog-node-wrapper {
       position: relative;
@@ -49,22 +57,24 @@
       left: 40px; /* Starts exactly at the right edge of the 40px node */
       width: 16px; /* Spans the 16px gap to the card */
       height: 2px;
-      background-color: var(--google-divider-color);
+      background-color: var(--changelog-line-color);
     }
-    .changelog-node-wrapper::after {
+    .changelog-item::after {
       content: '';
       position: absolute;
-      top: 40px; /* Touches bottom of the current node */
-      bottom: -24px; /* Touches top of the next node */
-      left: 50%;
+      top: 38px; /* Tucks slightly behind bottom of current 40px node */
+      bottom: 0; /* Spans through padding-bottom to touch top of next card's node */
+      left: 20px; /* Horizontal center of the 40px node */
       transform: translateX(-50%);
       width: 2px;
-      background-color: var(--google-divider-color);
+      background-color: var(--changelog-line-color);
     }
-    .changelog-item:last-child .changelog-node-wrapper::after {
+    .changelog-item:last-child::after {
       display: none;
     }
     .changelog-node {
+      position: relative;
+      z-index: 1;
       width: 40px;
       height: 40px;
       border-radius: 50%;
