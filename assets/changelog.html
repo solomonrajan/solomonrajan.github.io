@@ -4,6 +4,155 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.5 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">drive_file_rename_outline</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.5</span>
+            <span class="changelog-tag changelog-tag--maintenance" style="background: var(--google-blue); color: white;">Changelog Route Rename</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:17 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Renamed <code>updates.html</code> to <code>changelog.html</code>:</strong> Renamed the standalone changelog page from <code>updates.html</code> to <code>changelog.html</code> and updated navigation/tile links across <code>index.html</code>, main pages, <code>changelog.html</code>, and <code>assets/blog/*</code> templates from <code>/updates</code> and <code>updates.html</code> to <code>/changelog</code> and <code>changelog.html</code>.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.4 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">fiber_manual_record</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.4</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Static Badge &amp; Blinking Dot</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:13 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>About Hero Eyebrow Badge (<code>about.html</code>):</strong> Removed hover color, border, weight, and dot-scale transitions from <code>.about-status-pill</code> (<em>Personal Info &middot; HR &amp; Social Work Journey</em>) and added a continuous live blinking beacon animation (<code>aboutStatusBlink</code>) to <code>.about-status-dot</code> with <code>prefers-reduced-motion</code> support.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.3 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">swap_vert</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.3</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Mobile Scroll Fix</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:11 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Mobile Vertical Scroll Restoration (<code>style.css</code>):</strong> Fixed mobile (<code>&le; 900px</code>) vertical scrolling being locked when setting <code>overflow-x: hidden</code> alone left desktop <code>body { overflow-y: hidden }</code> active; switched mobile <code>body</code> to <code>overflow-y: visible</code> with <code>overflow-x: clip</code> so document scrolling works smoothly under the floating dock pill.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.2 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">smartphone</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.2</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Mobile Dock &amp; Motion Parity</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:10 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Mobile Floating Dock Pill &amp; Scroll Blend (<code>style.css</code>):</strong> Converted the mobile navbar (<code>&le; 900px</code>) into a centered floating frosted dock pill with the static <em>Solomon Rajan</em> watermark, progressive blurred scroll blend under the bar (<code>.google-layout::before</code>), and a floating rounded glass navigation drawer.</li>
+          <li><strong>Mobile Liquid Nav Pill &amp; Touch Kinetic Parity (<code>main.js</code> &amp; <code>index.html</code>):</strong> Enabled the sliding frosted liquid highlighter pill (<code>.google-nav-pill</code>) inside the mobile drawer across touch, click, and drawer toggle events, and added staggered variable-font touch tap ripples to all <code>[data-kinetic]</code> headings on mobile.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.1 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">branding_watermark</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.1</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Static Brand Watermark</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:08 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Stable Watermark <em>Solomon Rajan</em> in Navbar:</strong> Removed <code>initNavBrandWave()</code> from <code>main.js</code> and all hover effects on <code>.google-logo</code> in <code>style.css</code>, styling the navbar brand wordmark as a calm, completely stationary subtle watermark (<code>var(--google-text-secondary)</code> at <code>0.78</code> opacity).</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.9.0 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">waves</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.0</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Locked Dock Brand Wave</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:06 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Zero-Shift Harmonic Ribbon Wave on Navbar <em>Solomon Rajan</em>:</strong> Locked <code>.google-app-bar__left</code> pixel width on desktop (<code>&ge; 901px</code>) and replaced the global <code>wdth</code>-expanding <code>.google-logo:hover</code> rule in <code>style.css</code> with <code>initNavBrandWave()</code> in <code>main.js</code>, driving a unique counter-balanced optical ribbon wave (<code>opsz</code> 28&rarr;96, inverse condensed crest + lifted shoulder wave, Google Blue peak tint) that animates smoothly without shifting the floating dock pill or nav highlighter.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Version 4.8.9 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+          <span class="material-symbols-outlined">linear_scale</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.8.9</span>
+            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Liquid Sliding Nav Pill</span>
+          </div>
+          <time class="changelog-date">06 Dec 2026, 08:03 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Fluid Liquid Highlighter Pill in Floating Dock Navbar:</strong> Added a shared GPU-composited sliding frosted pill (<code>.google-nav-pill</code> via <code>initNavLiquidPill()</code> in <code>main.js</code> and <code>style.css</code>) that glides and morphs width smoothly from the active page tab to any hovered or focused nav link and flows back on leave.</li>
+          <li><strong>Blog Subpage Active Tab Fix:</strong> Updated <code>normalizePageName()</code> in <code>main.js</code> so individual blog article pages keep <em>Blog</em> highlighted as the resting active tab.</li>
+        </ul>
+      </article>
+    </div>
+
     <!-- Version 4.8.8 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">

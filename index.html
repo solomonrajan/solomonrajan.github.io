@@ -171,10 +171,10 @@
           </div>
         </a>
 
-        <a href="updates.html" class="bento-mini-tonal bento-interactive md-ripple-host">
+        <a href="changelog.html" class="bento-mini-tonal bento-interactive md-ripple-host">
           <div class="bento-mini__row">
             <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">update</span>
-            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.8.8</span>
+            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.5</span>
           </div>
           <div>
             <div class="bento-mini__label" data-kinetic="precision">Changelog</div>
@@ -687,6 +687,25 @@
           });
 
           heading.addEventListener('pointerleave', resetWave);
+
+          let touchTimers = [];
+          heading.addEventListener('pointerdown', (e) => {
+            if (e.pointerType !== 'touch') return;
+            touchTimers.forEach(clearTimeout);
+            touchTimers = [];
+            const g = baseG();
+            chars.forEach((ch, idx) => {
+              touchTimers.push(setTimeout(() => {
+                cfg.apply(ch, 1, g);
+                touchTimers.push(setTimeout(() => {
+                  ch.style.fontVariationSettings = '';
+                  ch.style.transform = '';
+                  ch.style.color = '';
+                  ch.style.textShadow = '';
+                }, 220));
+              }, idx * 22));
+            });
+          });
         });
       }
     });

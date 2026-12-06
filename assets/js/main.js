@@ -10,8 +10,9 @@ if (window.self !== window.top) {
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // 1. Highlight Active Nav Item
+  // 1. Highlight Active Nav Item & Liquid Sliding Highlighter
   highlightActiveNav();
+  initNavLiquidPill();
 
   // 2. Sidebar Toggle (Mobile)
   initSidebarToggle();
@@ -257,6 +258,25 @@ function initKineticHeadings() {
     });
 
     heading.addEventListener('pointerleave', resetWave);
+
+    // Touch tap variable wave ripple for mobile parity
+    let touchTimers = [];
+    heading.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      touchTimers.forEach(clearTimeout);
+      touchTimers = [];
+      const g = baseG();
+      chars.forEach((ch, idx) => {
+        touchTimers.push(setTimeout(() => {
+          cfg.apply(ch, 1, g);
+          touchTimers.push(setTimeout(() => {
+            ch.style.fontVariationSettings = '';
+            ch.style.transform = '';
+            ch.style.color = '';
+          }, 220));
+        }, idx * 22));
+      });
+    });
   });
 }
 
@@ -346,8 +366,9 @@ function initVintageDoodles() {
 function normalizePageName(url) {
   if (!url) return 'index';
   let path = url.split(/[?#]/)[0].split('/').filter(Boolean).pop() || 'index';
-  path = path.replace(/\.html$/i, '');
-  return (path === '' || path === 'index') ? 'index' : path.toLowerCase();
+  path = path.replace(/\.html$/i, '').toLowerCase();
+  if (path.startsWith('blog-post-')) return 'blog';
+  return (path === '' || path === 'index') ? 'index' : path;
 }
 
 function highlightActiveNav() {
@@ -363,6 +384,114 @@ function highlightActiveNav() {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
+    }
+  });
+}
+
+function initNavLiquidPill() {
+  const navList = document.querySelector('.google-nav-list');
+  if (!navList) return;
+
+  const links = Array.from(navList.querySelectorAll('.google-nav-link'));
+  if (!links.length) return;
+
+  const pill = document.createElement('span');
+  pill.className = 'google-nav-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  navList.insertBefore(pill, navList.firstChild);
+  navList.classList.add('has-liquid-pill');
+
+  let activeLink = links.find((l) => l.classList.contains('active')) || null;
+  let currentTarget = activeLink;
+
+  const movePillTo = (target, instant) => {
+    links.forEach((l) => l.classList.toggle('is-pill-target', l === target));
+
+    if (!target) {
+      pill.style.opacity = '0';
+      currentTarget = null;
+      return;
+    }
+
+    if (instant) {
+      pill.style.transition = 'none';
+    }
+
+    const x = target.offsetLeft;
+    const y = target.offsetTop;
+    const w = target.offsetWidth;
+    const h = target.offsetHeight;
+
+    pill.style.width = `${w}px`;
+    pill.style.height = `${h}px`;
+    pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    pill.style.opacity = '1';
+    currentTarget = target;
+
+    if (instant) {
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+  };
+
+  movePillTo(activeLink, true);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (currentTarget) movePillTo(currentTarget, true);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    movePillTo(currentTarget || activeLink, true);
+  }, { passive: true });
+
+  const sidebarToggle = document.getElementById('sidebar-toggle');
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+      requestAnimationFrame(() => movePillTo(activeLink, true));
+    });
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('focus', () => {
+      navList.classList.add('is-hovering');
+      movePillTo(link, !currentTarget);
+    });
+
+    link.addEventListener('click', () => {
+      activeLink = link;
+      navList.classList.remove('is-hovering');
+      movePillTo(link, false);
+    });
+  });
+
+  const restoreActive = () => {
+    navList.classList.remove('is-hovering');
+    movePillTo(activeLink, false);
+  };
+
+  const themeGroup = navList.querySelector('.google-theme-control-container');
+  if (themeGroup) {
+    themeGroup.addEventListener('pointerenter', restoreActive);
+  }
+
+  navList.addEventListener('pointerleave', restoreActive);
+  navList.addEventListener('focusout', (e) => {
+    if (!navList.contains(e.relatedTarget)) {
+      restoreActive();
     }
   });
 }

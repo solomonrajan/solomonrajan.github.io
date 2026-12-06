@@ -333,30 +333,29 @@ a:hover {
 }
 
 .google-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--google-display-font);
   font-size: 20px;
-  font-weight: 600;
-  font-variation-settings: 'opsz' 24, 'wdth' 96, 'wght' 640;
-  color: var(--google-text-primary);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 28, 'wdth' 94, 'wght' 560;
+  color: var(--google-text-secondary);
+  opacity: 0.78;
   text-decoration: none;
   letter-spacing: -0.02em;
-  transition: font-variation-settings 320ms var(--md-sys-motion-easing-liquid);
+  white-space: nowrap;
+  user-select: none;
 }
 .google-logo:hover {
   text-decoration: none;
-  font-variation-settings: 'opsz' 32, 'wdth' 100, 'wght' 740;
+  color: var(--google-text-secondary);
+  opacity: 0.78;
 }
 .google-logo__name {
-  color: var(--google-text-primary);
-}
-.google-logo__workspace {
-  color: var(--google-text-secondary);
-  font-weight: 400;
-  font-size: 17px;
-  opacity: 0.85;
+  display: inline-flex;
+  align-items: baseline;
+  color: inherit;
 }
 .google-logo img {
   height: 32px;
@@ -369,9 +368,6 @@ a:hover {
 }
 
 @media (max-width: 600px) {
-  .google-logo span:last-child {
-    display: none; /* Hide "Account" text on mobile to prevent overflow */
-  }
   .google-app-bar__left {
     gap: 4px;
   }
@@ -583,7 +579,9 @@ a:hover {
 
 @media (max-width: 600px) {
   .google-apps-dropdown {
-    right: -40px;
+    right: 0;
+    top: 50px;
+    width: min(300px, calc(100vw - 24px));
   }
 }
 
@@ -1051,43 +1049,115 @@ a:hover {
   body {
     height: auto;
     min-height: 100vh;
-    overflow: visible;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    overflow-x: clip;
     display: block;
   }
   .google-app-bar {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: calc(100% - 20px);
+    max-width: 560px;
+    height: auto;
+    min-height: 50px;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.40) 100%);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94),
+                inset 1px 0 0 rgba(255, 255, 255, 0.50),
+                0 12px 32px rgba(32, 33, 36, 0.08),
+                0 2px 8px rgba(26, 115, 232, 0.06);
+  }
+  [data-theme="dark"] .google-app-bar {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: linear-gradient(135deg, rgba(44, 45, 48, 0.80) 0%, rgba(30, 31, 34, 0.56) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 14px 36px rgba(0, 0, 0, 0.36);
+  }
+  .google-app-bar__left {
+    gap: 10px;
+  }
+  .google-logo {
+    font-size: 17px;
+  }
+  .google-app-bar .google-menu-btn {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
   }
   .google-layout {
     display: block;
     overflow: visible;
   }
+  .google-layout::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(82px + env(safe-area-inset-top, 0px));
+    pointer-events: none;
+    z-index: 95;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.36) 46%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.68) 46%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.68) 46%, transparent 100%);
+  }
+  [data-theme="dark"] .google-layout::before {
+    background: linear-gradient(
+      to bottom,
+      rgba(32, 33, 36, 0.80) 0%,
+      rgba(32, 33, 36, 0.40) 46%,
+      rgba(32, 33, 36, 0) 100%
+    );
+  }
   .google-top-nav {
     position: fixed;
-    top: var(--google-appbar-height);
-    left: 0;
-    width: var(--google-sidebar-width);
-    height: calc(100vh - var(--google-appbar-height));
+    top: calc(70px + env(safe-area-inset-top, 0px));
+    left: 10px;
+    width: min(var(--google-sidebar-width), calc(100vw - 20px));
+    height: auto;
+    max-height: calc(100dvh - 84px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     z-index: 1000;
-    transform: translateX(-100%);
-    box-shadow: 8px 0 28px rgba(0, 0, 0, 0.14);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
-    backdrop-filter: blur(28px) saturate(175%);
-    -webkit-backdrop-filter: blur(28px) saturate(175%);
-    border-right: 1px solid rgba(255, 255, 255, 0.56);
-    transition: transform 0.24s var(--md-sys-motion-easing-liquid);
+    transform: translateX(calc(-100% - 24px));
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90),
+                0 16px 40px rgba(32, 33, 36, 0.16);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    transition: transform 280ms var(--md-sys-motion-easing-liquid);
     overflow-y: auto;
-    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) 0;
+    padding: 12px 10px;
     display: block;
   }
   [data-theme="dark"] .google-top-nav {
-    background: linear-gradient(160deg, rgba(40, 41, 44, 0.90) 0%, rgba(32, 33, 36, 0.80) 100%);
-    border-right-color: rgba(255, 255, 255, 0.14);
+    background: linear-gradient(160deg, rgba(40, 41, 44, 0.90) 0%, rgba(32, 33, 36, 0.78) 100%);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 18px 44px rgba(0, 0, 0, 0.45);
   }
   .google-top-nav.open {
     transform: translateX(0);
   }
   .google-top-nav .google-nav-list {
+    position: relative;
     flex-direction: column;
     align-items: stretch;
   }
@@ -1095,17 +1165,17 @@ a:hover {
     margin-bottom: 4px;
   }
   .google-top-nav .google-nav-link {
-    height: 48px;
+    height: 46px;
     padding: 0 16px;
-    margin: 0 12px;
-    gap: 16px;
+    margin: 0 4px;
+    gap: 14px;
   }
   .google-top-nav hr {
     display: block;
   }
   .google-main-content {
     overflow-y: visible;
-    padding: 16px 16px calc(80px + env(safe-area-inset-bottom, 0px)) 16px;
+    padding: calc(76px + env(safe-area-inset-top, 0px)) 16px calc(80px + env(safe-area-inset-bottom, 0px)) 16px;
   }
   .google-page-header {
     text-align: center;
@@ -1644,6 +1714,74 @@ a:hover {
   display: none !important;
 }
 
+/* Shared Liquid Sliding Highlighter Pill (Desktop Dock + Mobile Drawer) */
+.google-nav-list {
+  position: relative;
+}
+
+.google-nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(232, 240, 254, 0.86) 0%, rgba(210, 227, 252, 0.48) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94),
+              0 4px 14px rgba(26, 115, 232, 0.14);
+  transition: transform 380ms var(--md-sys-motion-easing-liquid),
+              width 340ms var(--md-sys-motion-easing-liquid),
+              height 340ms var(--md-sys-motion-easing-liquid),
+              opacity 200ms var(--md-sys-motion-easing-liquid);
+  will-change: transform, width;
+}
+
+[data-theme="dark"] .google-nav-pill {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.40) 0%, rgba(23, 78, 166, 0.20) 100%);
+  border-color: rgba(168, 199, 250, 0.42);
+  box-shadow: inset 0 1px 0 rgba(168, 199, 250, 0.32),
+              0 4px 16px rgba(0, 0, 0, 0.30);
+}
+
+.google-nav-list.has-liquid-pill .google-nav-link {
+  z-index: 1;
+  transition: color 240ms var(--md-sys-motion-easing-liquid),
+              font-variation-settings 280ms var(--md-sys-motion-easing-liquid);
+}
+
+.google-nav-list.has-liquid-pill .google-nav-link::before {
+  display: none;
+}
+
+.google-nav-list.has-liquid-pill .google-nav-link:hover,
+.google-nav-list.has-liquid-pill .google-nav-link.active,
+[data-theme="dark"] .google-nav-list.has-liquid-pill .google-nav-link:hover,
+[data-theme="dark"] .google-nav-list.has-liquid-pill .google-nav-link.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.google-nav-list.has-liquid-pill.is-hovering .google-nav-link.active:not(:hover):not(.is-pill-target) {
+  color: var(--google-text-secondary);
+  font-variation-settings: 'wght' 560;
+}
+
+.google-nav-list.has-liquid-pill.is-hovering .google-nav-link.active:not(:hover):not(.is-pill-target) .material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 420, 'GRAD' 0, 'opsz' 20;
+}
+
+.google-nav-list.has-liquid-pill .google-nav-link.is-pill-target {
+  color: var(--google-blue);
+  font-variation-settings: 'wght' 590;
+}
+
+.google-nav-list.has-liquid-pill .google-nav-link.is-pill-target .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 580, 'GRAD' 60, 'opsz' 20;
+}
+
 /* ==========================================================================
    Unified Centered Floating Dock Bar Pill (Desktop >= 901px)
    Contains Brand ("Solomon Rajan") + Nav Links + Theme Switcher + Apps Drawer
@@ -1711,6 +1849,8 @@ a:hover {
     padding: 0 12px 0 0;
     margin-right: 2px;
     border-right: 1px solid var(--google-divider-color);
+    flex-shrink: 0;
+    overflow: visible;
   }
 
   .google-logo {

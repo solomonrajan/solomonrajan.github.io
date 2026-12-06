@@ -62,14 +62,6 @@
       font-size: 13px;
       font-weight: 500;
       font-variation-settings: 'wght' 500;
-      transition: font-variation-settings 280ms var(--md-sys-motion-easing-liquid),
-                  border-color 260ms var(--md-sys-motion-easing-liquid),
-                  color 240ms var(--md-sys-motion-easing-liquid);
-    }
-    .about-status-pill:hover {
-      font-variation-settings: 'wght' 680;
-      color: var(--google-text-primary);
-      border-color: rgba(255, 255, 255, 0.62);
     }
     [data-theme="dark"] .about-status-pill {
       border-color: rgba(255, 255, 255, 0.12);
@@ -77,21 +69,37 @@
     }
 
     .about-status-dot {
+      --dot-glow: rgba(30, 142, 62, 0.22);
+      --dot-glow-fade: rgba(30, 142, 62, 0);
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background-color: #1e8e3e;
-      box-shadow: 0 0 0 3px rgba(30, 142, 62, 0.16);
+      box-shadow: 0 0 0 3px var(--dot-glow);
       flex-shrink: 0;
-      transition: transform 260ms var(--md-sys-motion-easing-liquid),
-                  box-shadow 260ms var(--md-sys-motion-easing-liquid);
-    }
-    .about-status-pill:hover .about-status-dot {
-      transform: scale(1.18);
-      box-shadow: 0 0 0 5px rgba(30, 142, 62, 0.24);
+      animation: aboutStatusBlink 1.8s ease-in-out infinite;
     }
     [data-theme="dark"] .about-status-dot {
+      --dot-glow: rgba(129, 201, 149, 0.24);
+      --dot-glow-fade: rgba(129, 201, 149, 0);
       background-color: #81c995;
+    }
+    @keyframes aboutStatusBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 3px var(--dot-glow);
+      }
+      50% {
+        opacity: 0.28;
+        transform: scale(0.86);
+        box-shadow: 0 0 0 6px var(--dot-glow-fade);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-status-dot {
+        animation: none;
+      }
     }
 
     .about-hero-title {
@@ -768,7 +776,7 @@
           </a>
         </li>
         <li class="google-nav-item">
-          <a href="/updates" class="google-nav-link">
+          <a href="/changelog" class="google-nav-link">
             <span class="material-symbols-outlined">update</span>
             Changelog
           </a>
