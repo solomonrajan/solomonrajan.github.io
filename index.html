@@ -165,7 +165,7 @@
         <a href="changelog.html" class="bento-mini-tonal bento-interactive md-ripple-host">
           <div class="bento-mini__row">
             <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">update</span>
-            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.25</span>
+            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.26</span>
           </div>
           <div>
             <div class="bento-mini__label" data-kinetic="precision">Changelog</div>
@@ -245,42 +245,15 @@
     </div>
   </section>
 
-  <!-- Shared Core Logic (IST Clock, Weather) -->
+  <!-- Shared Core Logic (IST Clock, Weather, Theme Toggle) -->
   <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
       const html = document.documentElement;
-      const themeBtn = document.getElementById('m3-theme-toggle');
-      const themeIcon = document.getElementById('m3-theme-icon');
 
-      // 1. M3 Theme Icon Toggle
-      function syncThemeButton() {
-        if (!themeBtn || !themeIcon) return;
-        const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        const next = current === 'dark' ? 'light' : 'dark';
-        themeIcon.textContent = next === 'dark' ? 'dark_mode' : 'light_mode';
-        const label = `Switch to ${next} theme`;
-        themeBtn.setAttribute('aria-label', label);
-        themeBtn.setAttribute('title', label);
-      }
-
-      if (themeBtn) {
-        syncThemeButton();
-        themeBtn.addEventListener('click', () => {
-          const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-          const next = current === 'dark' ? 'light' : 'dark';
-          localStorage.setItem('solomon-theme-preference', next);
-          html.classList.add('theme-transitioning');
-          html.setAttribute('data-theme', next);
-          html.setAttribute('data-theme-preference', next);
-          syncThemeButton();
-          setTimeout(() => html.classList.remove('theme-transitioning'), 300);
-        });
-      }
-
-      // 2. M3 Touch / Click Ripple Effect
+      // 1. M3 Touch / Click Ripple Effect
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion) {
         document.querySelectorAll('.md-ripple-host').forEach((host) => {

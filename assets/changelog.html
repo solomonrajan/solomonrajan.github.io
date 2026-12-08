@@ -4,6 +4,28 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.26 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+          <span class="material-symbols-outlined">tune</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.26</span>
+            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Footer Alignment &amp; Theme Toggle Fix</span>
+          </div>
+          <time class="changelog-date">08 Dec 2026, 09:36 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Fixed Footer Dark/Light Toggle Double-Trigger (<code>index.html</code>):</strong> Removed the duplicate inline <code>#m3-theme-toggle</code> click handler in <code>index.html</code> that collided with <code>initThemeToggle()</code> in <code>assets/js/main.js</code> and reverted every toggle click immediately back to the previous theme.</li>
+          <li><strong>Desktop &amp; Mobile Footer Alignment (<code>m3-expressive.css</code> &amp; <code>style.css</code>):</strong> Aligned <code>.md-footer</code> border width to the Bento grid inset (`calc(100% - 48px)`, max `1132px` on desktop; `calc(100% - 28px)` centered stack on mobile/tablet `<= 960px` / `<= 700px`) and aligned the Kottayam weather widget baseline with footer metadata and social/action rows.</li>
+        </ul>
+      </article>
+    </div>
+
     <!-- Version 4.9.25 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
