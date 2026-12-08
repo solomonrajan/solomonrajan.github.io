@@ -452,7 +452,7 @@ a:hover {
   padding: 16px;
   display: none;
   flex-direction: column;
-  z-index: 1000;
+  z-index: 1200;
 }
 
 .google-apps-dropdown.active {
@@ -467,42 +467,125 @@ a:hover {
 }
 
 .google-apps-header {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--google-text-secondary);
-  margin-bottom: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--google-text-primary);
+  opacity: 0.86;
+  margin-bottom: 14px;
   padding: 0 8px;
   text-align: left;
 }
 
 .google-apps-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px 4px;
+  gap: 10px 6px;
+}
+
+/* Water-Drop Fluid Floating Indicator for App Drawer */
+.google-apps-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.78) 48%, rgba(147, 197, 253, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+              inset 0 -2px 5px rgba(26, 115, 232, 0.16),
+              0 6px 18px rgba(26, 115, 232, 0.18);
+  will-change: transform, width, height;
+  transform: translate3d(var(--drop-x, 0px), var(--drop-y, 0px), 0) scale(var(--drop-sx, 1), var(--drop-sy, 1));
+  transition: transform 420ms cubic-bezier(0.34, 1.42, 0.64, 1),
+              width 320ms var(--md-sys-motion-easing-liquid),
+              height 320ms var(--md-sys-motion-easing-liquid),
+              opacity 220ms var(--md-sys-motion-easing-liquid),
+              box-shadow 300ms var(--md-sys-motion-easing-liquid);
+}
+
+[data-theme="dark"] .google-apps-drop {
+  background: radial-gradient(circle at 30% 24%, rgba(191, 219, 254, 0.44) 0%, rgba(66, 133, 244, 0.26) 52%, rgba(23, 78, 166, 0.20) 100%);
+  border-color: rgba(168, 199, 250, 0.46);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38),
+              inset 0 -2px 5px rgba(0, 0, 0, 0.32),
+              0 6px 20px rgba(0, 0, 0, 0.38);
 }
 
 .google-app-item {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   color: var(--google-text-primary);
-  padding: 12px 8px;
-  border-radius: 16px;
-  transition: background-color 0.2s;
+  padding: 10px 6px;
+  border-radius: 18px;
+  transition: color 220ms var(--md-sys-motion-easing-liquid),
+              transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.google-app-item:hover {
-  background-color: var(--google-blue-bg);
+.google-app-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(56px circle at var(--liq-x, 50%) var(--liq-y, 50%), rgba(255, 255, 255, 0.58) 0%, rgba(26, 115, 232, 0.12) 55%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--md-sys-motion-easing-liquid);
+}
+
+.google-app-item:hover::after {
+  opacity: 1;
+}
+
+.google-app-item:hover,
+.google-app-item.is-drop-target {
+  color: var(--google-blue);
   text-decoration: none;
 }
 
+.google-app-item:active {
+  transform: scale(0.94);
+}
+
 .google-app-item img {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(60, 64, 67, 0.08);
+  box-shadow: 0 2px 6px rgba(32, 33, 36, 0.06);
   object-fit: contain;
   margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 260ms var(--md-sys-motion-easing-liquid);
+}
+
+.google-app-item:hover img,
+.google-app-item.is-drop-target img {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(26, 115, 232, 0.16);
+}
+
+.google-app-item span {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .google-app-item img {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
 /* Profile Picture Modal */
@@ -568,8 +651,8 @@ a:hover {
 }
 
 .google-app-item span {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 12.5px;
+  font-weight: 500;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -706,6 +789,8 @@ a:hover {
 /* 5. Main Content Area (Transparent over Ambient Gradient Backdrop) */
 .google-main-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   padding: 36px 28px calc(40px + env(safe-area-inset-bottom, 0px)) 28px;
   background-color: transparent;
@@ -1154,7 +1239,10 @@ a:hover {
                 0 18px 44px rgba(0, 0, 0, 0.45);
   }
   .google-top-nav.open {
-    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   .google-top-nav .google-nav-list {
     position: relative;
@@ -1214,7 +1302,7 @@ a:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Fluid Sliding Background Indicator */
+/* Fluid Water-Drop Sliding Indicator */
 .google-theme-segmented-control::before {
   content: "";
   position: absolute;
@@ -1223,10 +1311,38 @@ a:hover {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--google-blue-bg);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.78) 48%, rgba(147, 197, 253, 0.44) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+              inset 0 -2px 4px rgba(26, 115, 232, 0.16),
+              0 4px 14px rgba(26, 115, 232, 0.18);
   z-index: -1;
-  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), background-color 0.4s ease;
-  transform: translateX(calc(var(--active-index, 0) * 44px));
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(calc(var(--drop-index, var(--active-index, 0)) * 44px), 0, 0) scale(var(--drop-sx, 1), var(--drop-sy, 1));
+  transition: transform 420ms cubic-bezier(0.34, 1.42, 0.64, 1),
+              box-shadow 300ms var(--md-sys-motion-easing-liquid),
+              background 320ms var(--md-sys-motion-easing-liquid);
+}
+
+[data-theme="dark"] .google-theme-segmented-control::before {
+  background: radial-gradient(circle at 32% 28%, rgba(191, 219, 254, 0.48) 0%, rgba(66, 133, 244, 0.30) 52%, rgba(23, 78, 166, 0.24) 100%);
+  border-color: rgba(168, 199, 250, 0.46);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38),
+              inset 0 -2px 4px rgba(0, 0, 0, 0.32),
+              0 4px 16px rgba(0, 0, 0, 0.38);
+}
+
+.google-theme-segmented-control.is-hovering::before {
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 1),
+              inset 0 -2px 5px rgba(26, 115, 232, 0.22),
+              0 6px 18px rgba(26, 115, 232, 0.26);
+}
+
+[data-theme="dark"] .google-theme-segmented-control.is-hovering::before {
+  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.48),
+              inset 0 -2px 5px rgba(0, 0, 0, 0.38),
+              0 6px 20px rgba(138, 180, 248, 0.26);
 }
 
 .theme-btn {
@@ -1240,12 +1356,34 @@ a:hover {
   align-items: center;
   justify-content: center;
   color: var(--google-text-secondary);
-  transition: color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transition: color 240ms var(--md-sys-motion-easing-liquid),
+              transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.theme-btn:hover {
-  /* Removed background-color hover so it doesn't conflict with fluid indicator */
-  color: var(--google-text-primary);
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(28px circle at var(--liq-x, 50%) var(--liq-y, 50%), rgba(255, 255, 255, 0.65) 0%, rgba(26, 115, 232, 0.14) 55%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--md-sys-motion-easing-liquid);
+}
+
+.theme-btn:hover::after {
+  opacity: 1;
+}
+
+.theme-btn:hover,
+.theme-btn.is-drop-target {
+  color: var(--google-blue);
+}
+
+.theme-btn:active {
+  transform: scale(0.90);
 }
 
 .theme-btn.active {
@@ -1253,13 +1391,58 @@ a:hover {
   color: var(--google-blue);
 }
 
-.theme-btn.active .material-symbols-outlined {
-  font-variation-settings: 'FILL' 1;
+.google-theme-segmented-control.is-hovering .theme-btn.active:not(.is-drop-target) {
+  color: var(--google-text-secondary);
+}
+
+.google-theme-segmented-control.is-hovering .theme-btn.active:not(.is-drop-target) .material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400;
+  transform: scale(0.96);
+}
+
+.theme-btn.active .material-symbols-outlined,
+.theme-btn.is-drop-target .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 560;
+}
+
+.theme-btn.is-drop-target .material-symbols-outlined {
+  transform: scale(1.12);
 }
 
 .theme-btn .material-symbols-outlined {
   font-size: 20px;
-  transition: font-variation-settings 0.2s ease;
+  position: relative;
+  z-index: 1;
+  transition: font-variation-settings 240ms var(--md-sys-motion-easing-liquid),
+              transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-drop-ripple {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  background: radial-gradient(circle, rgba(26, 115, 232, 0.30) 0%, rgba(26, 115, 232, 0.08) 65%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0.25);
+  pointer-events: none;
+  animation: themeDropRipple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+[data-theme="dark"] .theme-drop-ripple {
+  background: radial-gradient(circle, rgba(138, 180, 248, 0.34) 0%, rgba(138, 180, 248, 0.10) 65%, transparent 72%);
+}
+
+@keyframes themeDropRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
 }
 
 /* Markdown Content Styling for Blog/Terms (Premium UX Patterns Style) */

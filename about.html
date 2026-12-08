@@ -1491,6 +1491,317 @@
           }
         });
       });
+
+      bindVariableWave(document.getElementById('about-signature-wordmark'), {
+        charSelector: '.about-sig-char',
+        radius: 76,
+        applyChar: (ch, e) => {
+          const wght = Math.round(560 + e * 240);
+          const wdth = Math.round(92 + e * 8);
+          const opsz = Math.round(24 + e * 72);
+          const grad = Math.round(e * 120);
+          ch.style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+          ch.style.webkitTextStroke = e > 0.05 ? `${(0.46 * e).toFixed(2)}px currentColor` : '';
+          ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.6 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.06).toFixed(3)})` : '';
+        },
+        applyCrest: (ch) => {
+          ch.style.fontVariationSettings = `'GRAD' 120, 'opsz' 96, 'wdth' 100, 'wght' 800`;
+          ch.style.webkitTextStroke = '0.46px currentColor';
+          ch.style.transform = 'translate3d(0, -3px, 0) scale(1.07)';
+        }
+      });
+
+      // Liquid sheen + Linked Philosophy Chips <-> Career Evolution Arc Nodes
+      const journeyGrid = document.getElementById('about-journey-grid');
+      const journeyNodes = Array.from(document.querySelectorAll('.about-journey-node[data-stage]'));
+      const pillarChips = Array.from(document.querySelectorAll('.about-pillar-chip[data-stages]'));
+
+      if (!reduceMotion) {
+        journeyNodes.forEach((node) => {
+          let nRaf = null;
+          let latest = null;
+          let rect = null;
+          const paintNodeSheen = () => {
+            nRaf = null;
+            if (!latest || !rect) return;
+            node.style.setProperty('--liq-x', `${(latest.clientX - rect.left).toFixed(1)}px`);
+            node.style.setProperty('--liq-y', `${(latest.clientY - rect.top).toFixed(1)}px`);
+          };
+          node.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            rect = node.getBoundingClientRect();
+          });
+          node.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            latest = e;
+            if (!rect) rect = node.getBoundingClientRect();
+            if (!nRaf) nRaf = requestAnimationFrame(paintNodeSheen);
+          });
+          node.addEventListener('pointerleave', () => {
+            if (nRaf) { cancelAnimationFrame(nRaf); nRaf = null; }
+            latest = null;
+            rect = null;
+          });
+        });
+      }
+
+      let lockedChip = null;
+      const highlightStages = (stagesCsv) => {
+        if (!journeyGrid) return;
+        if (!stagesCsv) {
+          journeyGrid.classList.remove('has-pillar-focus');
+          journeyNodes.forEach((n) => n.classList.remove('is-linked'));
+          return;
+        }
+        const targets = stagesCsv.split(',');
+        journeyGrid.classList.add('has-pillar-focus');
+        journeyNodes.forEach((n) => {
+          n.classList.toggle('is-linked', targets.includes(n.getAttribute('data-stage')));
+        });
+      };
+
+      pillarChips.forEach((chip) => {
+        const stages = chip.getAttribute('data-stages');
+        chip.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch' || lockedChip) return;
+          highlightStages(stages);
+        });
+        chip.addEventListener('pointerleave', () => {
+          if (!lockedChip) highlightStages(null);
+        });
+        chip.addEventListener('click', () => {
+          if (lockedChip === chip) {
+            chip.classList.remove('is-active');
+            lockedChip = null;
+            highlightStages(null);
+          } else {
+            pillarChips.forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            lockedChip = chip;
+            highlightStages(stages);
+          }
+        });
+      });
+
+      // Material Design 3 Flat-Wavy Animated Progress Indicators
+      const wavyHosts = Array.from(document.querySelectorAll('.md3-wavy-progress'));
+      if (wavyHosts.length) {
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const HEIGHT = 14;
+        const CY = 7;
+        const PAD = 2.5;
+        const GAP = 8; // center-to-center distance (leaves ~4.2px clear gap with 3.8px rounded caps)
+        const WAVELENGTH = 28;
+        const AMPLITUDE = 2.55;
+        const STEP = 2.5;
+
+        const bars = wavyHosts.map((host, idx) => {
+          const target = Math.max(0, Math.min(1, (parseFloat(host.getAttribute('data-value')) || 0) / 100));
+          const svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('class', 'md3-wavy-svg');
+          svg.setAttribute('aria-hidden', 'true');
+
+          const trackLine = document.createElementNS(SVG_NS, 'line');
+          trackLine.setAttribute('class', 'md3-wavy-track');
+          trackLine.setAttribute('y1', String(CY));
+          trackLine.setAttribute('y2', String(CY));
+
+          const activePath = document.createElementNS(SVG_NS, 'path');
+          activePath.setAttribute('class', 'md3-wavy-active');
+
+          const stopDot = document.createElementNS(SVG_NS, 'circle');
+          stopDot.setAttribute('class', 'md3-wavy-stop');
+          stopDot.setAttribute('cy', String(CY));
+          stopDot.setAttribute('r', '1.9');
+
+          svg.appendChild(trackLine);
+          svg.appendChild(activePath);
+          svg.appendChild(stopDot);
+          host.appendChild(svg);
+
+          const item = host.closest('.skill-item');
+          const state = {
+            host,
+            svg,
+            trackLine,
+            activePath,
+            stopDot,
+            target,
+            progress: prefersReduced ? target : 0,
+            revealStart: 0,
+            delay: (idx % 3) * 75,
+            revealed: prefersReduced,
+            visible: false,
+            width: Math.max(host.clientWidth || 0, 120),
+            phase: idx * 0.85,
+            speed: 1.65,
+            targetSpeed: 1.65,
+            ampScale: 1,
+            targetAmpScale: 1
+          };
+
+          if (item && !prefersReduced) {
+            item.addEventListener('pointerenter', (e) => {
+              if (e.pointerType === 'touch') return;
+              state.targetSpeed = 3.6;
+              state.targetAmpScale = 1.18;
+            });
+            item.addEventListener('pointerleave', () => {
+              state.targetSpeed = 1.65;
+              state.targetAmpScale = 1;
+            });
+            item.addEventListener('pointerdown', (e) => {
+              if (e.pointerType !== 'touch') return;
+              state.targetSpeed = 3.8;
+              state.targetAmpScale = 1.22;
+              setTimeout(() => {
+                state.targetSpeed = 1.65;
+                state.targetAmpScale = 1;
+              }, 850);
+            });
+          }
+
+          return state;
+        });
+
+        const drawBar = (b) => {
+          const w = b.width;
+          if (w < 20) return;
+
+          b.svg.setAttribute('viewBox', `0 0 ${w} ${HEIGHT}`);
+          const xMax = w - PAD;
+          const span = Math.max(0, xMax - PAD);
+          const xActive = PAD + span * b.progress;
+
+          const trackStart = xActive + GAP;
+          if (trackStart < xMax - 0.5) {
+            b.trackLine.style.display = '';
+            b.trackLine.setAttribute('x1', trackStart.toFixed(2));
+            b.trackLine.setAttribute('x2', xMax.toFixed(2));
+          } else {
+            b.trackLine.style.display = 'none';
+          }
+
+          if (xActive <= w - GAP + 1) {
+            b.stopDot.style.display = '';
+            b.stopDot.setAttribute('cx', xMax.toFixed(2));
+          } else {
+            b.stopDot.style.display = 'none';
+          }
+
+          if (xActive <= PAD + 0.5) {
+            b.activePath.setAttribute('d', '');
+            return;
+          }
+
+          const k = (Math.PI * 2) / WAVELENGTH;
+          const amp = AMPLITUDE * b.ampScale * Math.min(1, b.progress / 0.14);
+          let d = '';
+          let x = PAD;
+          while (x < xActive) {
+            const y = CY + Math.sin(x * k - b.phase) * amp;
+            d += x === PAD ? `M${x.toFixed(2)},${y.toFixed(2)}` : ` L${x.toFixed(2)},${y.toFixed(2)}`;
+            x += STEP;
+          }
+          const yEnd = CY + Math.sin(xActive * k - b.phase) * amp;
+          d += ` L${xActive.toFixed(2)},${yEnd.toFixed(2)}`;
+          b.activePath.setAttribute('d', d);
+        };
+
+        const syncSize = (b) => {
+          const w = b.host.clientWidth;
+          if (w > 0 && Math.abs(w - b.width) > 0.5) {
+            b.width = w;
+            drawBar(b);
+          }
+        };
+
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver((entries) => {
+            entries.forEach((entry) => {
+              const bar = bars.find((b) => b.host === entry.target);
+              if (bar) syncSize(bar);
+            });
+          });
+          bars.forEach((b) => ro.observe(b.host));
+        } else {
+          window.addEventListener('resize', () => bars.forEach(syncSize), { passive: true });
+        }
+
+        bars.forEach((b) => {
+          syncSize(b);
+          drawBar(b);
+        });
+
+        if (!prefersReduced) {
+          let rafId = null;
+          let lastTime = 0;
+
+          const tick = (now) => {
+            if (document.hidden) {
+              rafId = null;
+              return;
+            }
+            const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+            lastTime = now;
+
+            let anyVisible = false;
+            bars.forEach((b) => {
+              if (!b.visible) return;
+              anyVisible = true;
+
+              if (b.progress < b.target) {
+                if (!b.revealStart) b.revealStart = now + b.delay;
+                const elapsed = Math.max(0, now - b.revealStart);
+                const t = Math.min(1, elapsed / 1000);
+                const eased = 1 - Math.pow(1 - t, 3);
+                b.progress = b.target * eased;
+              }
+
+              b.speed += (b.targetSpeed - b.speed) * Math.min(1, dt * 8);
+              b.ampScale += (b.targetAmpScale - b.ampScale) * Math.min(1, dt * 8);
+              b.phase = (b.phase + b.speed * dt) % (Math.PI * 200);
+              drawBar(b);
+            });
+
+            if (anyVisible) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+              lastTime = 0;
+            }
+          };
+
+          const ensureRunning = () => {
+            if (!rafId && !document.hidden && bars.some((b) => b.visible)) {
+              lastTime = 0;
+              rafId = requestAnimationFrame(tick);
+            }
+          };
+
+          if (window.IntersectionObserver) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                const bar = bars.find((b) => b.host === entry.target);
+                if (bar) {
+                  bar.visible = entry.isIntersecting;
+                  if (bar.visible) syncSize(bar);
+                }
+              });
+              ensureRunning();
+            }, { threshold: 0.08 });
+            bars.forEach((b) => io.observe(b.host));
+          } else {
+            bars.forEach((b) => { b.visible = true; });
+            ensureRunning();
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) ensureRunning();
+          });
+        }
+      }
     });
   </script>
 </body>

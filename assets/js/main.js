@@ -14,13 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
   highlightActiveNav();
   initNavLiquidPill();
 
-  // 2. Sidebar Toggle (Mobile)
-  initSidebarToggle();
+  // 3. Shared M3 Footer (all subpages matching index.html)
+  initSharedFooter();
 
-  // 3. Theme Toggle (Dark/Light Mode)
+  // 4. Theme Toggle (Dark/Light Mode)
   initThemeToggle();
 
-  // 4. Live Indian Standard Time (IST) Clock & Weather
+  // 5. Live Indian Standard Time (IST) Clock & Weather
   initLiveISTClock();
 
   // 5. Apps Dropdown Toggle
@@ -499,12 +499,37 @@ function initNavLiquidPill() {
 function initSidebarToggle() {
   const toggleBtn = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('google-sidebar');
-  
+
   if (!toggleBtn || !sidebar) return;
+
+  const originalParent = sidebar.parentElement;
+  const originalNextSibling = sidebar.nextElementSibling;
+
+  // Portal drawer to document.body on <= 900px so frosted blur works outside .google-app-bar's backdrop root
+  const syncSidebarMount = () => {
+    const isMobile = window.innerWidth <= 900;
+    if (isMobile) {
+      if (sidebar.parentElement !== document.body) {
+        document.body.appendChild(sidebar);
+      }
+    } else {
+      sidebar.classList.remove('open');
+      if (originalParent && sidebar.parentElement !== originalParent) {
+        originalParent.insertBefore(sidebar, originalNextSibling);
+      }
+    }
+  };
+
+  syncSidebarMount();
+  window.addEventListener('resize', syncSidebarMount, { passive: true });
 
   toggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     sidebar.classList.toggle('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') sidebar.classList.remove('open');
   });
 
   document.addEventListener('click', (e) => {
@@ -514,15 +539,170 @@ function initSidebarToggle() {
   });
 }
 
+function showFooterToast(message) {
+  if (typeof window.showSnackbar === 'function') {
+    window.showSnackbar(message);
+    return;
+  }
+  let snackbar = document.getElementById('md-shared-snackbar');
+  if (!snackbar) {
+    snackbar = document.createElement('div');
+    snackbar.id = 'md-shared-snackbar';
+    snackbar.className = 'md-snackbar';
+    snackbar.setAttribute('role', 'status');
+    snackbar.setAttribute('aria-live', 'polite');
+    document.body.appendChild(snackbar);
+  }
+  snackbar.textContent = message;
+  snackbar.classList.add('is-visible');
+  clearTimeout(snackbar._hideTimer);
+  snackbar._hideTimer = setTimeout(() => {
+    snackbar.classList.remove('is-visible');
+  }, 2600);
+}
+
+function initSharedFooter() {
+  if (document.querySelector('footer.md-footer')) return;
+  const main = document.querySelector('.google-main-content');
+  if (!main) return;
+
+  Array.from(main.children).forEach((child) => {
+    if (child.tagName === 'FOOTER') child.remove();
+  });
+
+  const footer = document.createElement('footer');
+  footer.className = 'md-footer';
+  footer.innerHTML = `
+    <div class="md-footer__meta">
+      <span>&copy; 2026 Solomon Rajan</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span>Kottayam, Kerala</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span><span class="md-mono" id="ist-live-clock">--:--:--</span> IST</span>
+      <span class="md-footer__sep">&middot;</span>
+      <span id="kottayam-weather">Loading...</span>
+    </div>
+
+    <div class="md-footer__right">
+      <div class="md-footer__links" aria-label="Social links">
+        <a href="https://github.com/solomonrajan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/solomonrajan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer">Liberapay</a>
+      </div>
+
+      <div class="md-footer__actions">
+        <button type="button" class="md-icon-circle md-icon-circle--sm md-ripple-host" id="m3-share-btn" aria-label="Share or copy profile link" title="Share profile">
+          <span class="material-symbols-outlined">share</span>
+        </button>
+        <button type="button" class="md-icon-circle md-icon-circle--sm md-ripple-host" id="m3-theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="material-symbols-outlined" id="m3-theme-icon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  main.appendChild(footer);
+
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    footer.querySelectorAll('.md-ripple-host').forEach((host) => {
+      host.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        const rect = host.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const wave = document.createElement('span');
+        wave.className = 'md-ripple-wave';
+        wave.style.width = `${size}px`;
+        wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+        wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+        host.appendChild(wave);
+        wave.addEventListener('animationend', () => wave.remove(), { once: true });
+      });
+    });
+  }
+
+  const shareBtn = footer.querySelector('#m3-share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Solomon Rajan | Officer, Labour Relations',
+            text: 'People. Purpose. Progress. — HR & Labour Relations portfolio of Solomon Rajan.',
+            url: window.location.href
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(window.location.href);
+        }
+        showFooterToast('Link copied to clipboard');
+      } catch (err) {
+        showFooterToast('Unable to copy link');
+      }
+    });
+  }
+}
+
 function initThemeToggle() {
   const themeGroup = document.getElementById('theme-toggle-group');
-  if (!themeGroup) return;
-  
-  const buttons = themeGroup.querySelectorAll('.theme-btn');
+  const buttons = themeGroup ? themeGroup.querySelectorAll('.theme-btn') : [];
+  const footerThemeBtn = document.getElementById('m3-theme-toggle');
+  const footerThemeIcon = document.getElementById('m3-theme-icon');
+  if (!themeGroup && !footerThemeBtn) return;
+
   const html = document.documentElement;
-  
+
+  function syncFooterThemeButton() {
+    if (!footerThemeBtn || !footerThemeIcon) return;
+    const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    footerThemeIcon.textContent = next === 'dark' ? 'dark_mode' : 'light_mode';
+    const label = `Switch to ${next} theme`;
+    footerThemeBtn.setAttribute('aria-label', label);
+    footerThemeBtn.setAttribute('title', label);
+  }
+
+  let activeIndex = 0;
+  let currentDropIndex = 0;
+  let stretchTimer = null;
+
+  const triggerWaterDropGlide = (targetIndex, stretchScale = 1.24) => {
+    if (!themeGroup) return;
+    const distance = Math.abs(targetIndex - currentDropIndex);
+    currentDropIndex = targetIndex;
+    themeGroup.style.setProperty('--drop-index', targetIndex);
+
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle('is-drop-target', i === targetIndex);
+    });
+
+    if (distance > 0) {
+      const sx = distance > 1 ? stretchScale + 0.08 : stretchScale;
+      const sy = distance > 1 ? 0.80 : 0.85;
+      themeGroup.style.setProperty('--drop-sx', sx.toFixed(2));
+      themeGroup.style.setProperty('--drop-sy', sy.toFixed(2));
+      clearTimeout(stretchTimer);
+      stretchTimer = setTimeout(() => {
+        themeGroup.style.setProperty('--drop-sx', '1');
+        themeGroup.style.setProperty('--drop-sy', '1');
+      }, 150);
+    } else {
+      themeGroup.style.setProperty('--drop-sx', '1.06');
+      themeGroup.style.setProperty('--drop-sy', '0.95');
+      clearTimeout(stretchTimer);
+      stretchTimer = setTimeout(() => {
+        themeGroup.style.setProperty('--drop-sx', '1');
+        themeGroup.style.setProperty('--drop-sy', '1');
+      }, 140);
+    }
+  };
+
   function updateActiveButton(preference) {
-    let activeIndex = 0;
     buttons.forEach((btn, index) => {
       if (btn.getAttribute('data-theme-value') === preference) {
         btn.classList.add('active');
@@ -531,50 +711,98 @@ function initThemeToggle() {
         btn.classList.remove('active');
       }
     });
-    themeGroup.style.setProperty('--active-index', activeIndex);
+    if (themeGroup) {
+      themeGroup.style.setProperty('--active-index', activeIndex);
+      if (!themeGroup.classList.contains('is-hovering')) {
+        currentDropIndex = activeIndex;
+        themeGroup.style.setProperty('--drop-index', activeIndex);
+        buttons.forEach((btn, i) => btn.classList.toggle('is-drop-target', i === activeIndex));
+      }
+    }
   }
 
   const savedPreference = localStorage.getItem('solomon-theme-preference') || 'system';
   updateActiveButton(savedPreference);
-  
-  // Apply initial theme based on preference
+
   let initialTheme = savedPreference;
   if (savedPreference === 'system') {
     initialTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   html.setAttribute('data-theme', initialTheme);
   html.setAttribute('data-theme-preference', savedPreference);
+  syncFooterThemeButton();
 
-  // Listen for system theme changes if set to system
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   if (mediaQuery.addEventListener) {
-    mediaQuery.addEventListener('change', e => {
+    mediaQuery.addEventListener('change', (e) => {
       const currentPref = localStorage.getItem('solomon-theme-preference') || 'system';
       if (currentPref === 'system') {
         html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        syncFooterThemeButton();
       }
     });
   }
-  
-  buttons.forEach(btn => {
+
+  const applyThemePreference = (value) => {
+    localStorage.setItem('solomon-theme-preference', value);
+    let themeToApply = value;
+    if (value === 'system') {
+      themeToApply = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    html.classList.add('theme-transitioning');
+    html.setAttribute('data-theme', themeToApply);
+    html.setAttribute('data-theme-preference', value);
+    updateActiveButton(value);
+    syncFooterThemeButton();
+    setTimeout(() => html.classList.remove('theme-transitioning'), 380);
+  };
+
+  buttons.forEach((btn, index) => {
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch' || !themeGroup) return;
+      themeGroup.classList.add('is-hovering');
+      triggerWaterDropGlide(index, 1.24);
+    });
+
+    btn.addEventListener('focus', () => {
+      if (!themeGroup) return;
+      themeGroup.classList.add('is-hovering');
+      triggerWaterDropGlide(index, 1.2);
+    });
+
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const value = btn.getAttribute('data-theme-value');
-      localStorage.setItem('solomon-theme-preference', value);
-      
-      let themeToApply = value;
-      if (value === 'system') {
-        themeToApply = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (themeGroup) {
+        themeGroup.classList.remove('is-hovering');
+        triggerWaterDropGlide(index, 1.26);
+        if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          const ripple = document.createElement('span');
+          ripple.className = 'theme-drop-ripple';
+          btn.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        }
       }
-      
-      html.classList.add('theme-transitioning');
-      html.setAttribute('data-theme', themeToApply);
-      html.setAttribute('data-theme-preference', value);
-      updateActiveButton(value);
-
-      setTimeout(() => html.classList.remove('theme-transitioning'), 380);
+      applyThemePreference(btn.getAttribute('data-theme-value'));
     });
   });
+
+  if (themeGroup) {
+    const settleWaterDrop = () => {
+      themeGroup.classList.remove('is-hovering');
+      triggerWaterDropGlide(activeIndex, 1.18);
+    };
+    themeGroup.addEventListener('pointerleave', settleWaterDrop);
+    themeGroup.addEventListener('focusout', (e) => {
+      if (!themeGroup.contains(e.relatedTarget)) settleWaterDrop();
+    });
+  }
+
+  if (footerThemeBtn) {
+    footerThemeBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyThemePreference(current === 'dark' ? 'light' : 'dark');
+    });
+  }
 }
 
 function initLiveISTClock() {
@@ -654,8 +882,141 @@ function initAppsDropdown() {
   const toggleBtn = document.getElementById('google-apps-toggle');
   const dropdown = document.getElementById('google-apps-dropdown');
   if (!toggleBtn || !dropdown) return;
-  toggleBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('active'); });
-  document.addEventListener('click', (e) => { if (dropdown.classList.contains('active') && !dropdown.contains(e.target) && !toggleBtn.contains(e.target)) { dropdown.classList.remove('active'); } });
+
+  // Move outside .google-app-bar backdrop/transform root so card frosted blur works over page content
+  if (dropdown.parentElement !== document.body) {
+    document.body.appendChild(dropdown);
+  }
+
+  // Water-drop fluid floating highlight inside .google-apps-grid
+  const grid = dropdown.querySelector('.google-apps-grid');
+  const items = grid ? Array.from(grid.querySelectorAll('.google-app-item')) : [];
+  let drop = null;
+  let lastX = null;
+  let lastY = null;
+  let stretchTimer = null;
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (grid && items.length) {
+    drop = document.createElement('span');
+    drop.className = 'google-apps-drop';
+    drop.setAttribute('aria-hidden', 'true');
+    grid.insertBefore(drop, grid.firstChild);
+
+    const moveAppDrop = (item) => {
+      const x = item.offsetLeft;
+      const y = item.offsetTop;
+      const w = item.offsetWidth;
+      const h = item.offsetHeight;
+
+      items.forEach((it) => it.classList.toggle('is-drop-target', it === item));
+      drop.style.width = `${w}px`;
+      drop.style.height = `${h}px`;
+      drop.style.setProperty('--drop-x', `${x}px`);
+      drop.style.setProperty('--drop-y', `${y}px`);
+
+      if (lastX === null) {
+        drop.style.setProperty('--drop-sx', '0.86');
+        drop.style.setProperty('--drop-sy', '0.86');
+        requestAnimationFrame(() => {
+          drop.style.opacity = '1';
+          drop.style.setProperty('--drop-sx', '1');
+          drop.style.setProperty('--drop-sy', '1');
+        });
+      } else {
+        drop.style.opacity = '1';
+        const dx = Math.abs(x - lastX);
+        const dy = Math.abs(y - lastY);
+        if (dx > 2 || dy > 2) {
+          const sx = dx >= dy ? 1.15 : 0.90;
+          const sy = dx >= dy ? 0.88 : 1.14;
+          drop.style.setProperty('--drop-sx', sx.toFixed(2));
+          drop.style.setProperty('--drop-sy', sy.toFixed(2));
+          clearTimeout(stretchTimer);
+          stretchTimer = setTimeout(() => {
+            drop.style.setProperty('--drop-sx', '1');
+            drop.style.setProperty('--drop-sy', '1');
+          }, 150);
+        }
+      }
+
+      lastX = x;
+      lastY = y;
+    };
+
+    const clearAppDrop = () => {
+      clearTimeout(stretchTimer);
+      items.forEach((it) => it.classList.remove('is-drop-target'));
+      drop.style.opacity = '0';
+      lastX = null;
+      lastY = null;
+    };
+
+    items.forEach((item) => {
+      item.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        moveAppDrop(item);
+      });
+      item.addEventListener('focus', () => moveAppDrop(item));
+      item.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') moveAppDrop(item);
+        if (!prefersReduced) {
+          const ripple = document.createElement('span');
+          ripple.className = 'theme-drop-ripple';
+          item.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        }
+      });
+    });
+
+    grid.addEventListener('pointerleave', clearAppDrop);
+    grid.addEventListener('focusout', (e) => {
+      if (!grid.contains(e.relatedTarget)) clearAppDrop();
+    });
+  }
+
+  const closeDropdown = () => {
+    dropdown.classList.remove('active');
+    if (drop) {
+      items.forEach((it) => it.classList.remove('is-drop-target'));
+      drop.style.opacity = '0';
+      lastX = null;
+      lastY = null;
+    }
+  };
+
+  const positionDropdown = () => {
+    const rect = toggleBtn.getBoundingClientRect();
+    const top = Math.round(rect.bottom + 12);
+    const right = Math.max(12, Math.round(window.innerWidth - rect.right));
+    dropdown.style.top = `${top}px`;
+    dropdown.style.right = `${right}px`;
+  };
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = !dropdown.classList.contains('active');
+    if (opening) {
+      positionDropdown();
+      dropdown.classList.add('active');
+    } else {
+      closeDropdown();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (dropdown.classList.contains('active')) positionDropdown();
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDropdown();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdown.classList.contains('active') && !dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+      closeDropdown();
+    }
+  });
 }
 
 function initProfileModal() {
