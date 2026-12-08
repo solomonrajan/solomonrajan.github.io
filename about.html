@@ -22,9 +22,8 @@
   <style>
     /* 12-Column Asymmetrical Bento Grid matching index.html */
     .about-bento-container {
-      width: 100%;
       max-width: 1180px;
-      margin: 0 auto 36px;
+      margin: 0 auto;
       position: relative;
       z-index: 2;
     }
@@ -679,73 +678,7 @@
     }
     .about-skill-card .skill-label {
       font-size: 13px;
-      margin-bottom: 5px;
-    }
-    .about-skill-card .skill-label span:first-child {
-      transition: color 220ms var(--md-sys-motion-easing-liquid);
-    }
-    .about-skill-card .skill-item:hover .skill-label span:first-child {
-      color: var(--google-text-primary);
-    }
-
-    /* Material Design 3 Flat-Wavy Linear Progress Indicator */
-    .md3-wavy-progress {
-      --wavy-active: var(--google-blue);
-      --wavy-track: rgba(26, 115, 232, 0.16);
-      width: 100%;
-      height: 14px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: visible;
-    }
-    [data-theme="dark"] .md3-wavy-progress {
-      --wavy-track: rgba(138, 180, 248, 0.18);
-    }
-    .md3-wavy-progress[data-tone="red"] {
-      --wavy-active: var(--google-red);
-      --wavy-track: rgba(234, 67, 53, 0.16);
-    }
-    [data-theme="dark"] .md3-wavy-progress[data-tone="red"] {
-      --wavy-track: rgba(242, 139, 130, 0.18);
-    }
-    .md3-wavy-progress[data-tone="yellow"] {
-      --wavy-active: #e37400;
-      --wavy-track: rgba(227, 116, 0, 0.16);
-    }
-    [data-theme="dark"] .md3-wavy-progress[data-tone="yellow"] {
-      --wavy-active: var(--google-yellow);
-      --wavy-track: rgba(253, 226, 147, 0.18);
-    }
-    .md3-wavy-progress[data-tone="green"] {
-      --wavy-active: #1e8e3e;
-      --wavy-track: rgba(30, 142, 62, 0.16);
-    }
-    [data-theme="dark"] .md3-wavy-progress[data-tone="green"] {
-      --wavy-active: var(--google-green);
-      --wavy-track: rgba(129, 201, 149, 0.18);
-    }
-    .md3-wavy-svg {
-      display: block;
-      width: 100%;
-      height: 14px;
-      overflow: visible;
-    }
-    .md3-wavy-track {
-      stroke: var(--wavy-track);
-      stroke-width: 3.8;
-      stroke-linecap: round;
-    }
-    .md3-wavy-stop {
-      fill: var(--wavy-active);
-      opacity: 0.9;
-    }
-    .md3-wavy-active {
-      fill: none;
-      stroke: var(--wavy-active);
-      stroke-width: 3.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      margin-bottom: 6px;
     }
 
     @media (max-width: 1024px) {
@@ -1013,7 +946,7 @@
             </div>
 
             <div class="about-hero-actions">
-              <a href="resume.html" class="google-btn">
+              <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="google-btn">
                 <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
                 Download Full Resume
               </a>
@@ -1231,15 +1164,15 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Employee Relations</span><span class="md-mono">95%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Employee Relations proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="blue"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 95%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Welfare Admin</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Welfare Admin proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="blue"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 90%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Statutory Compliance</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Statutory Compliance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="blue"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 85%;"></div></div>
               </div>
             </div>
           </section>
@@ -1252,15 +1185,15 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Recruitment &amp; Onboarding</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Recruitment and Onboarding proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="red"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 85%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Attendance &amp; Leave</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Attendance and Leave proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="red"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 90%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Payroll Assistance</span><span class="md-mono">80%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Payroll Assistance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="red"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 80%;"></div></div>
               </div>
             </div>
           </section>
@@ -1273,11 +1206,11 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Counselling</span><span class="md-mono">95%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Counselling proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="yellow"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 95%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Training Coordination</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Training Coordination proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="yellow"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 85%;"></div></div>
               </div>
             </div>
           </section>
@@ -1290,11 +1223,11 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>HRIS &amp; ATS Software</span><span class="md-mono">80%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="HRIS and ATS Software proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="green"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 80%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>MS Office (Excel, Word)</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="MS Office proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="green"></div>
+                <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 90%;"></div></div>
               </div>
             </div>
           </section>
@@ -1466,6 +1399,97 @@
           ch.style.webkitTextStroke = '0.68px currentColor';
           ch.style.transform = 'translate3d(0, -5px, 0) scale(1.08)';
         }
+      });
+
+      bindVariableWave(document.getElementById('about-signature-wordmark'), {
+        charSelector: '.about-sig-char',
+        radius: 76,
+        applyChar: (ch, e) => {
+          const wght = Math.round(560 + e * 240);
+          const wdth = Math.round(92 + e * 8);
+          const opsz = Math.round(24 + e * 72);
+          const grad = Math.round(e * 120);
+          ch.style.fontVariationSettings = `'GRAD' ${grad}, 'opsz' ${opsz}, 'wdth' ${wdth}, 'wght' ${wght}`;
+          ch.style.webkitTextStroke = e > 0.05 ? `${(0.46 * e).toFixed(2)}px currentColor` : '';
+          ch.style.transform = e > 0.02 ? `translate3d(0, ${(-2.6 * e).toFixed(2)}px, 0) scale(${(1 + e * 0.06).toFixed(3)})` : '';
+        },
+        applyCrest: (ch) => {
+          ch.style.fontVariationSettings = `'GRAD' 120, 'opsz' 96, 'wdth' 100, 'wght' 800`;
+          ch.style.webkitTextStroke = '0.46px currentColor';
+          ch.style.transform = 'translate3d(0, -3px, 0) scale(1.07)';
+        }
+      });
+
+      // Liquid sheen + Linked Philosophy Chips <-> Career Evolution Arc Nodes
+      const journeyGrid = document.getElementById('about-journey-grid');
+      const journeyNodes = Array.from(document.querySelectorAll('.about-journey-node[data-stage]'));
+      const pillarChips = Array.from(document.querySelectorAll('.about-pillar-chip[data-stages]'));
+
+      if (!reduceMotion) {
+        journeyNodes.forEach((node) => {
+          let nRaf = null;
+          let latest = null;
+          let rect = null;
+          const paintNodeSheen = () => {
+            nRaf = null;
+            if (!latest || !rect) return;
+            node.style.setProperty('--liq-x', `${(latest.clientX - rect.left).toFixed(1)}px`);
+            node.style.setProperty('--liq-y', `${(latest.clientY - rect.top).toFixed(1)}px`);
+          };
+          node.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            rect = node.getBoundingClientRect();
+          });
+          node.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            latest = e;
+            if (!rect) rect = node.getBoundingClientRect();
+            if (!nRaf) nRaf = requestAnimationFrame(paintNodeSheen);
+          });
+          node.addEventListener('pointerleave', () => {
+            if (nRaf) { cancelAnimationFrame(nRaf); nRaf = null; }
+            latest = null;
+            rect = null;
+          });
+        });
+      }
+
+      let lockedChip = null;
+      const highlightStages = (stagesCsv) => {
+        if (!journeyGrid) return;
+        if (!stagesCsv) {
+          journeyGrid.classList.remove('has-pillar-focus');
+          journeyNodes.forEach((n) => n.classList.remove('is-linked'));
+          return;
+        }
+        const targets = stagesCsv.split(',');
+        journeyGrid.classList.add('has-pillar-focus');
+        journeyNodes.forEach((n) => {
+          n.classList.toggle('is-linked', targets.includes(n.getAttribute('data-stage')));
+        });
+      };
+
+      pillarChips.forEach((chip) => {
+        const stages = chip.getAttribute('data-stages');
+        chip.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch' || lockedChip) return;
+          highlightStages(stages);
+        });
+        chip.addEventListener('pointerleave', () => {
+          if (!lockedChip) highlightStages(null);
+        });
+        chip.addEventListener('click', () => {
+          if (lockedChip === chip) {
+            chip.classList.remove('is-active');
+            lockedChip = null;
+            highlightStages(null);
+          } else {
+            pillarChips.forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            lockedChip = chip;
+            highlightStages(stages);
+          }
+        });
       });
 
       bindVariableWave(document.getElementById('about-signature-wordmark'), {

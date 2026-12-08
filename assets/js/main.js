@@ -10,8 +10,7 @@ if (window.self !== window.top) {
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // 1. Mobile Drawer Portal & Toggle + Active Nav Highlighter
-  initSidebarToggle();
+  // 1. Highlight Active Nav Item & Liquid Sliding Highlighter
   highlightActiveNav();
   initNavLiquidPill();
 
@@ -58,7 +57,7 @@ function initAmbientBackdrop() {
 
 function initLiquidInteractions() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.google-btn, .google-nav-link, .google-menu-btn, .google-fab, .md-icon-circle, .theme-btn, .google-app-item').forEach((el) => {
+  document.querySelectorAll('.google-btn, .google-nav-link, .google-menu-btn, .google-fab').forEach((el) => {
     let rafId = null;
     let latestEvent = null;
     let rect = null;
