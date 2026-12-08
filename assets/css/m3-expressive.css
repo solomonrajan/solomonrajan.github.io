@@ -1595,17 +1595,18 @@ a, button {
 .md-footer {
   position: relative;
   z-index: 1;
-  max-width: 1180px;
-  width: 100%;
+  max-width: 1132px;
+  width: calc(100% - 48px);
   margin: 0 auto;
-  padding: 12px 24px 16px;
+  padding: 14px 0 18px;
   border-top: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 24px;
+  gap: 12px 24px;
   font-size: 13px;
+  line-height: 1.4;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -1613,11 +1614,12 @@ a, button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 6px 12px;
 }
 
 .md-footer__sep {
   opacity: 0.45;
+  user-select: none;
 }
 
 #ist-live-clock {
@@ -1633,19 +1635,27 @@ a, button {
 #kottayam-weather {
   display: inline-flex;
   align-items: center;
+  line-height: 1;
+}
+
+#kottayam-weather > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
 }
 
 .md-footer__right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px 18px;
 }
 
 .md-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  align-items: center;
+  gap: 8px 18px;
 }
 
 .md-footer__actions {
@@ -1812,6 +1822,17 @@ a, button {
   .bento-stack {
     grid-column: span 4;
   }
+  .md-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .md-footer__meta,
+  .md-footer__right,
+  .md-footer__links {
+    justify-content: center;
+  }
 }
 
 /* Mobile Asymmetrical 2-Column Bento (<= 700px) */
@@ -1909,7 +1930,14 @@ a, button {
   }
 
   .md-footer {
-    padding: 16px 14px 24px;
+    width: calc(100% - 28px);
+    padding: 16px 0 24px;
+  }
+  .md-footer__right {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
 }
 
