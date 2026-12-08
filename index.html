@@ -70,24 +70,15 @@
             </span>
           </h1>
 
-          <div class="md-lens-row" role="tablist" aria-label="Explore focus">
-            <button type="button" class="md-lens-chip md-ripple-host active" data-lens="all" role="tab" aria-selected="true">Overview</button>
-            <button type="button" class="md-lens-chip md-ripple-host" data-lens="hr" role="tab" aria-selected="false">Labour &amp; HR</button>
-            <button type="button" class="md-lens-chip md-ripple-host" data-lens="dev" role="tab" aria-selected="false">Android &amp; Code</button>
-          </div>
-
           <p class="md-typescale-body-large md-hero__subtitle" id="hero-subtitle">
-            By day, I guide labour relations and employee welfare; after hours, I build privacy-first Android apps.
+            5+ years in industrial relations, statutory compliance (Factories Act, ID Act, ESI &amp; EPF), and 1500+ workforce payroll.
           </p>
 
           <div class="md-hero__actions">
-            <a href="resume.html" class="md-btn md-btn--filled md-ripple-host">
-              View Resume
+            <a href="resume.html" class="md-btn md-btn--tonal md-btn--water-drop" id="m3-view-resume-btn">
+              <span class="md-water-bead" aria-hidden="true"></span>
+              <span>View Resume</span>
               <span class="material-symbols-outlined">arrow_forward</span>
-            </a>
-            <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="md-btn md-btn--tonal md-ripple-host">
-              <span class="material-symbols-outlined">download</span>
-              Download CV
             </a>
           </div>
         </div>
@@ -174,7 +165,7 @@
         <a href="changelog.html" class="bento-mini-tonal bento-interactive md-ripple-host">
           <div class="bento-mini__row">
             <span class="material-symbols-outlined" style="color: var(--md-sys-color-primary);">update</span>
-            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.7</span>
+            <span class="md-mono bento-version-tag" style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">v4.9.25</span>
           </div>
           <div>
             <div class="bento-mini__label" data-kinetic="precision">Changelog</div>
@@ -452,48 +443,9 @@
         });
       }
 
-      // 6. Interactive Hero Role Lens Switcher (Morphs copy, highlights Bento card, shifts variable axes)
-      const lensButtons = document.querySelectorAll('.md-lens-chip[data-lens]');
-      const heroSubtitle = document.getElementById('hero-subtitle');
-      const heroName = document.querySelector('.md-hero__name');
-      const resumeCard = document.querySelector('a[href="resume.html"].bento-interactive');
-      const portfolioCard = document.querySelector('.bento-portfolio');
-
-      const lensCopy = {
-        all: 'By day, I guide labour relations and employee welfare; after hours, I build privacy-first Android apps.',
-        hr: '5+ years in industrial relations, statutory compliance (Factories Act, ID Act, ESI & EPF), and 500+ workforce payroll.',
-        dev: 'Creator of cashledger — offline-first Kotlin personal finance apps built with Material Design 3 and local encryption.'
-      };
-
-      lensButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const lens = btn.getAttribute('data-lens') || 'all';
-          lensButtons.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-
-          if (heroSubtitle && lensCopy[lens]) {
-            heroSubtitle.classList.add('is-swapping');
-            setTimeout(() => {
-              heroSubtitle.textContent = lensCopy[lens];
-              heroSubtitle.classList.remove('is-swapping');
-            }, reduceMotion ? 0 : 120);
-          }
-
-          if (heroName) {
-            heroName.setAttribute('data-lens', lens);
-          }
-
-          if (resumeCard) resumeCard.classList.toggle('is-spotlight', lens === 'hr');
-          if (portfolioCard) portfolioCard.classList.toggle('is-spotlight', lens === 'dev');
-        });
-      });
-
-      // 7. Fluent In-Glass Liquid Specular Flow (Buttons Stay Anchored, Zero Reflow)
+      // 6. Fluent In-Glass Liquid Specular Flow (Buttons Stay Anchored, Zero Reflow)
       if (!reduceMotion) {
-        document.querySelectorAll('.md-btn, .md-lens-chip, .md-hero__status-btn, .md-icon-circle').forEach((el) => {
+        document.querySelectorAll('.md-btn, .md-icon-circle').forEach((el) => {
           let rafId = null;
           let latestEvent = null;
           let rect = null;
@@ -527,6 +479,94 @@
             latestEvent = null;
             rect = null;
           });
+        });
+      }
+
+      // Water-Drop Fluid Bead Interaction on View Resume Button
+      const waterDropBtn = document.querySelector('.md-btn--water-drop');
+      if (waterDropBtn && !reduceMotion) {
+        const bead = waterDropBtn.querySelector('.md-water-bead');
+        let btnRect = null;
+        let lastX = null;
+        let stretchTimer = null;
+        let btnTimer = null;
+
+        const pulseButtonTension = (sx, sy) => {
+          waterDropBtn.style.setProperty('--btn-sx', sx.toFixed(3));
+          waterDropBtn.style.setProperty('--btn-sy', sy.toFixed(3));
+          clearTimeout(btnTimer);
+          btnTimer = setTimeout(() => {
+            waterDropBtn.style.setProperty('--btn-sx', '1');
+            waterDropBtn.style.setProperty('--btn-sy', '1');
+          }, 170);
+        };
+
+        const moveBead = (clientX, clientY, isEnter) => {
+          if (!bead) return;
+          if (!btnRect) btnRect = waterDropBtn.getBoundingClientRect();
+          const bw = 64;
+          const bh = 36;
+          const maxX = Math.max(2, btnRect.width - bw - 2);
+          const x = Math.min(maxX, Math.max(2, clientX - btnRect.left - bw / 2));
+          const y = Math.round((btnRect.height - bh) / 2);
+
+          bead.style.setProperty('--bead-x', `${x.toFixed(1)}px`);
+          bead.style.setProperty('--bead-y', `${y}px`);
+          bead.style.opacity = '1';
+
+          if (isEnter || lastX === null) {
+            bead.style.setProperty('--bead-sx', '1.18');
+            bead.style.setProperty('--bead-sy', '0.88');
+            pulseButtonTension(1.045, 0.96);
+          } else {
+            const dx = Math.abs(x - lastX);
+            const sx = dx > 1.5 ? Math.min(1.28, 1.06 + dx * 0.015) : 1.04;
+            const sy = dx > 1.5 ? Math.max(0.82, 0.96 - dx * 0.008) : 0.98;
+            bead.style.setProperty('--bead-sx', sx.toFixed(2));
+            bead.style.setProperty('--bead-sy', sy.toFixed(2));
+          }
+
+          clearTimeout(stretchTimer);
+          stretchTimer = setTimeout(() => {
+            bead.style.setProperty('--bead-sx', '1');
+            bead.style.setProperty('--bead-sy', '1');
+          }, 150);
+
+          lastX = x;
+        };
+
+        waterDropBtn.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          btnRect = waterDropBtn.getBoundingClientRect();
+          moveBead(e.clientX, e.clientY, true);
+        });
+
+        waterDropBtn.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          moveBead(e.clientX, e.clientY, false);
+        });
+
+        waterDropBtn.addEventListener('pointerleave', () => {
+          clearTimeout(stretchTimer);
+          if (bead) {
+            bead.style.opacity = '0';
+            bead.style.setProperty('--bead-sx', '0.84');
+            bead.style.setProperty('--bead-sy', '0.84');
+          }
+          pulseButtonTension(0.985, 1.015);
+          btnRect = null;
+          lastX = null;
+        });
+
+        waterDropBtn.addEventListener('pointerdown', (e) => {
+          btnRect = waterDropBtn.getBoundingClientRect();
+          if (e.pointerType === 'touch') moveBead(e.clientX, e.clientY, true);
+          const ripple = document.createElement('span');
+          ripple.className = 'md-water-ripple';
+          ripple.style.setProperty('--rx', `${(e.clientX - btnRect.left).toFixed(1)}px`);
+          ripple.style.setProperty('--ry', `${(e.clientY - btnRect.top).toFixed(1)}px`);
+          waterDropBtn.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
         });
       }
 
