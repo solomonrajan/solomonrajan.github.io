@@ -22,8 +22,9 @@
   <style>
     /* 12-Column Asymmetrical Bento Grid matching index.html */
     .about-bento-container {
+      width: 100%;
       max-width: 1180px;
-      margin: 0 auto;
+      margin: 0 auto 36px;
       position: relative;
       z-index: 2;
     }
@@ -678,7 +679,73 @@
     }
     .about-skill-card .skill-label {
       font-size: 13px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+    }
+    .about-skill-card .skill-label span:first-child {
+      transition: color 220ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-skill-card .skill-item:hover .skill-label span:first-child {
+      color: var(--google-text-primary);
+    }
+
+    /* Material Design 3 Flat-Wavy Linear Progress Indicator */
+    .md3-wavy-progress {
+      --wavy-active: var(--google-blue);
+      --wavy-track: rgba(26, 115, 232, 0.16);
+      width: 100%;
+      height: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: visible;
+    }
+    [data-theme="dark"] .md3-wavy-progress {
+      --wavy-track: rgba(138, 180, 248, 0.18);
+    }
+    .md3-wavy-progress[data-tone="red"] {
+      --wavy-active: var(--google-red);
+      --wavy-track: rgba(234, 67, 53, 0.16);
+    }
+    [data-theme="dark"] .md3-wavy-progress[data-tone="red"] {
+      --wavy-track: rgba(242, 139, 130, 0.18);
+    }
+    .md3-wavy-progress[data-tone="yellow"] {
+      --wavy-active: #e37400;
+      --wavy-track: rgba(227, 116, 0, 0.16);
+    }
+    [data-theme="dark"] .md3-wavy-progress[data-tone="yellow"] {
+      --wavy-active: var(--google-yellow);
+      --wavy-track: rgba(253, 226, 147, 0.18);
+    }
+    .md3-wavy-progress[data-tone="green"] {
+      --wavy-active: #1e8e3e;
+      --wavy-track: rgba(30, 142, 62, 0.16);
+    }
+    [data-theme="dark"] .md3-wavy-progress[data-tone="green"] {
+      --wavy-active: var(--google-green);
+      --wavy-track: rgba(129, 201, 149, 0.18);
+    }
+    .md3-wavy-svg {
+      display: block;
+      width: 100%;
+      height: 14px;
+      overflow: visible;
+    }
+    .md3-wavy-track {
+      stroke: var(--wavy-track);
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+    .md3-wavy-stop {
+      fill: var(--wavy-active);
+      opacity: 0.9;
+    }
+    .md3-wavy-active {
+      fill: none;
+      stroke: var(--wavy-active);
+      stroke-width: 3.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     @media (max-width: 1024px) {
@@ -946,7 +1013,7 @@
             </div>
 
             <div class="about-hero-actions">
-              <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="google-btn">
+              <a href="resume.html" class="google-btn">
                 <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
                 Download Full Resume
               </a>
@@ -1164,15 +1231,15 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Employee Relations</span><span class="md-mono">95%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 95%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Employee Relations proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="blue"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Welfare Admin</span><span class="md-mono">90%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 90%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Welfare Admin proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="blue"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Statutory Compliance</span><span class="md-mono">85%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar" style="width: 85%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Statutory Compliance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="blue"></div>
               </div>
             </div>
           </section>
@@ -1185,15 +1252,15 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Recruitment &amp; Onboarding</span><span class="md-mono">85%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 85%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Recruitment and Onboarding proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="red"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Attendance &amp; Leave</span><span class="md-mono">90%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 90%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Attendance and Leave proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="red"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Payroll Assistance</span><span class="md-mono">80%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar red" style="width: 80%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Payroll Assistance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="red"></div>
               </div>
             </div>
           </section>
@@ -1206,11 +1273,11 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Counselling</span><span class="md-mono">95%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 95%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Counselling proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="yellow"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Training Coordination</span><span class="md-mono">85%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar yellow" style="width: 85%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="Training Coordination proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="yellow"></div>
               </div>
             </div>
           </section>
@@ -1223,11 +1290,11 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>HRIS &amp; ATS Software</span><span class="md-mono">80%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 80%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="HRIS and ATS Software proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="green"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>MS Office (Excel, Word)</span><span class="md-mono">90%</span></div>
-                <div class="md3-linear-progress"><div class="md3-linear-progress-bar green" style="width: 90%;"></div></div>
+                <div class="md3-wavy-progress" role="progressbar" aria-label="MS Office proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="green"></div>
               </div>
             </div>
           </section>
@@ -1491,6 +1558,226 @@
           }
         });
       });
+
+      // Material Design 3 Flat-Wavy Animated Progress Indicators
+      const wavyHosts = Array.from(document.querySelectorAll('.md3-wavy-progress'));
+      if (wavyHosts.length) {
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const HEIGHT = 14;
+        const CY = 7;
+        const PAD = 2.5;
+        const GAP = 8; // center-to-center distance (leaves ~4.2px clear gap with 3.8px rounded caps)
+        const WAVELENGTH = 28;
+        const AMPLITUDE = 2.55;
+        const STEP = 2.5;
+
+        const bars = wavyHosts.map((host, idx) => {
+          const target = Math.max(0, Math.min(1, (parseFloat(host.getAttribute('data-value')) || 0) / 100));
+          const svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('class', 'md3-wavy-svg');
+          svg.setAttribute('aria-hidden', 'true');
+
+          const trackLine = document.createElementNS(SVG_NS, 'line');
+          trackLine.setAttribute('class', 'md3-wavy-track');
+          trackLine.setAttribute('y1', String(CY));
+          trackLine.setAttribute('y2', String(CY));
+
+          const activePath = document.createElementNS(SVG_NS, 'path');
+          activePath.setAttribute('class', 'md3-wavy-active');
+
+          const stopDot = document.createElementNS(SVG_NS, 'circle');
+          stopDot.setAttribute('class', 'md3-wavy-stop');
+          stopDot.setAttribute('cy', String(CY));
+          stopDot.setAttribute('r', '1.9');
+
+          svg.appendChild(trackLine);
+          svg.appendChild(activePath);
+          svg.appendChild(stopDot);
+          host.appendChild(svg);
+
+          const item = host.closest('.skill-item');
+          const state = {
+            host,
+            svg,
+            trackLine,
+            activePath,
+            stopDot,
+            target,
+            progress: prefersReduced ? target : 0,
+            revealStart: 0,
+            delay: (idx % 3) * 75,
+            revealed: prefersReduced,
+            visible: false,
+            width: Math.max(host.clientWidth || 0, 120),
+            phase: idx * 0.85,
+            speed: 1.65,
+            targetSpeed: 1.65,
+            ampScale: 1,
+            targetAmpScale: 1
+          };
+
+          if (item && !prefersReduced) {
+            item.addEventListener('pointerenter', (e) => {
+              if (e.pointerType === 'touch') return;
+              state.targetSpeed = 3.6;
+              state.targetAmpScale = 1.18;
+            });
+            item.addEventListener('pointerleave', () => {
+              state.targetSpeed = 1.65;
+              state.targetAmpScale = 1;
+            });
+            item.addEventListener('pointerdown', (e) => {
+              if (e.pointerType !== 'touch') return;
+              state.targetSpeed = 3.8;
+              state.targetAmpScale = 1.22;
+              setTimeout(() => {
+                state.targetSpeed = 1.65;
+                state.targetAmpScale = 1;
+              }, 850);
+            });
+          }
+
+          return state;
+        });
+
+        const drawBar = (b) => {
+          const w = b.width;
+          if (w < 20) return;
+
+          b.svg.setAttribute('viewBox', `0 0 ${w} ${HEIGHT}`);
+          const xMax = w - PAD;
+          const span = Math.max(0, xMax - PAD);
+          const xActive = PAD + span * b.progress;
+
+          const trackStart = xActive + GAP;
+          if (trackStart < xMax - 0.5) {
+            b.trackLine.style.display = '';
+            b.trackLine.setAttribute('x1', trackStart.toFixed(2));
+            b.trackLine.setAttribute('x2', xMax.toFixed(2));
+          } else {
+            b.trackLine.style.display = 'none';
+          }
+
+          if (xActive <= w - GAP + 1) {
+            b.stopDot.style.display = '';
+            b.stopDot.setAttribute('cx', xMax.toFixed(2));
+          } else {
+            b.stopDot.style.display = 'none';
+          }
+
+          if (xActive <= PAD + 0.5) {
+            b.activePath.setAttribute('d', '');
+            return;
+          }
+
+          const k = (Math.PI * 2) / WAVELENGTH;
+          const amp = AMPLITUDE * b.ampScale * Math.min(1, b.progress / 0.14);
+          let d = '';
+          let x = PAD;
+          while (x < xActive) {
+            const y = CY + Math.sin(x * k - b.phase) * amp;
+            d += x === PAD ? `M${x.toFixed(2)},${y.toFixed(2)}` : ` L${x.toFixed(2)},${y.toFixed(2)}`;
+            x += STEP;
+          }
+          const yEnd = CY + Math.sin(xActive * k - b.phase) * amp;
+          d += ` L${xActive.toFixed(2)},${yEnd.toFixed(2)}`;
+          b.activePath.setAttribute('d', d);
+        };
+
+        const syncSize = (b) => {
+          const w = b.host.clientWidth;
+          if (w > 0 && Math.abs(w - b.width) > 0.5) {
+            b.width = w;
+            drawBar(b);
+          }
+        };
+
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver((entries) => {
+            entries.forEach((entry) => {
+              const bar = bars.find((b) => b.host === entry.target);
+              if (bar) syncSize(bar);
+            });
+          });
+          bars.forEach((b) => ro.observe(b.host));
+        } else {
+          window.addEventListener('resize', () => bars.forEach(syncSize), { passive: true });
+        }
+
+        bars.forEach((b) => {
+          syncSize(b);
+          drawBar(b);
+        });
+
+        if (!prefersReduced) {
+          let rafId = null;
+          let lastTime = 0;
+
+          const tick = (now) => {
+            if (document.hidden) {
+              rafId = null;
+              return;
+            }
+            const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+            lastTime = now;
+
+            let anyVisible = false;
+            bars.forEach((b) => {
+              if (!b.visible) return;
+              anyVisible = true;
+
+              if (b.progress < b.target) {
+                if (!b.revealStart) b.revealStart = now + b.delay;
+                const elapsed = Math.max(0, now - b.revealStart);
+                const t = Math.min(1, elapsed / 1000);
+                const eased = 1 - Math.pow(1 - t, 3);
+                b.progress = b.target * eased;
+              }
+
+              b.speed += (b.targetSpeed - b.speed) * Math.min(1, dt * 8);
+              b.ampScale += (b.targetAmpScale - b.ampScale) * Math.min(1, dt * 8);
+              b.phase = (b.phase + b.speed * dt) % (Math.PI * 200);
+              drawBar(b);
+            });
+
+            if (anyVisible) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+              lastTime = 0;
+            }
+          };
+
+          const ensureRunning = () => {
+            if (!rafId && !document.hidden && bars.some((b) => b.visible)) {
+              lastTime = 0;
+              rafId = requestAnimationFrame(tick);
+            }
+          };
+
+          if (window.IntersectionObserver) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                const bar = bars.find((b) => b.host === entry.target);
+                if (bar) {
+                  bar.visible = entry.isIntersecting;
+                  if (bar.visible) syncSize(bar);
+                }
+              });
+              ensureRunning();
+            }, { threshold: 0.08 });
+            bars.forEach((b) => io.observe(b.host));
+          } else {
+            bars.forEach((b) => { b.visible = true; });
+            ensureRunning();
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) ensureRunning();
+          });
+        }
+      }
     });
   </script>
 </body>

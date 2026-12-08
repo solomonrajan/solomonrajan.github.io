@@ -50,11 +50,11 @@
 
     /* Document Workspace Canvas */
     .doc-canvas {
-      padding: 24px 16px 56px 16px;
+      width: 100%;
+      padding: 24px 16px 36px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: calc(100vh - 64px);
       box-sizing: border-box;
     }
 
@@ -145,6 +145,7 @@
       padding-bottom: 14px;
       border-bottom: 2px solid #111827;
     }
+    .word-doc-sheet .doc-name,
     .doc-name {
       font-size: 27px;
       font-weight: 700;
@@ -428,9 +429,11 @@
         padding-bottom: 10px !important;
         border-bottom: 1.5px solid #000000 !important;
       }
+      .word-doc-sheet .doc-name,
       .doc-name {
         font-size: 21px !important;
         color: #000000 !important;
+        text-align: center !important;
       }
       .doc-headline {
         font-size: 12px !important;
@@ -587,12 +590,6 @@
 
     <!-- Top App Bar Right Actions -->
     <div class="google-app-bar__right">
-      <!-- Quick Print Button -->
-      <button onclick="window.print()" class="google-btn google-btn--icon-only" title="Print or Save PDF" aria-label="Print or Save PDF" style="height: 38px; padding: 0 12px; gap: 6px;">
-        <span class="material-symbols-outlined" style="font-size: 19px;">print</span>
-        <span style="font-size: 13px; font-weight: 500;" class="hide-mobile">Print</span>
-      </button>
-
       <!-- Apps Dropdown -->
       <div class="google-apps-container">
         <button class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
@@ -666,14 +663,6 @@
               <span class="material-symbols-outlined" style="font-size: 17px;">print</span>
               Print / Save PDF
             </button>
-            <a href="assets/docs/resume.pdf" download="Solomon_Rajan_Resume.pdf" class="google-btn" title="Download Document PDF">
-              <span class="material-symbols-outlined" style="font-size: 17px;">download</span>
-              Download PDF
-            </a>
-            <a href="contact.html" class="google-btn" title="Contact Solomon">
-              <span class="material-symbols-outlined" style="font-size: 17px;">mail</span>
-              Contact
-            </a>
           </div>
         </div>
 
@@ -693,7 +682,7 @@
               <span class="doc-bullet-sep">&bull;</span>
               <a href="https://github.com/solomonrajan" target="_blank" rel="noopener noreferrer">github.com/solomonrajan</a>
               <span class="doc-bullet-sep">&bull;</span>
-              <a href="contact.html">Contact via Form</a>
+              <a href="https://solomonrajan.github.io/contact.html" target="_blank" rel="noopener noreferrer">Contact via Form</a>
             </div>
           </header>
 
@@ -916,19 +905,6 @@
           </section>
 
         </article>
-
-        <!-- Footer Note -->
-        <footer style="text-align: center; padding: 28px 0 16px 0; color: var(--google-text-secondary); font-size: 13px;">
-          <p style="text-align: center; margin-bottom: 6px;">
-            ATS-Friendly Curriculum Vitae &bull; Professional Profile of Solomon Rajan
-          </p>
-          <p style="text-align: center; margin: 0;">
-            <a href="index.html" style="color: var(--google-blue);">Return to Workspace Home</a> &bull;
-            <a href="about.html" style="color: var(--google-blue);">About Page</a> &bull;
-            <a href="portfolio.html" style="color: var(--google-blue);">Portfolio</a> &bull;
-            <a href="contact.html" style="color: var(--google-blue);">Contact Page</a>
-          </p>
-        </footer>
 
       </div>
     </main>
