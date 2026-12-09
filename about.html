@@ -200,8 +200,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .about-journey-label {
       display: inline-flex;
@@ -215,10 +216,30 @@
       font-size: 16px;
       color: var(--google-blue);
     }
-    .about-journey-span {
+    .about-journey-span-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       font-family: var(--google-mono-family);
-      font-size: 11px;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
       color: var(--google-text-secondary);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .about-journey-span-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .about-journey-span-sep {
+      opacity: 0.45;
+    }
+    .about-journey-span-total {
+      font-weight: 650;
+      color: var(--google-blue);
     }
 
     .about-journey-grid {
@@ -226,21 +247,22 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
+      padding-top: 22px;
     }
     .about-journey-grid::before {
       content: "";
       position: absolute;
-      top: 17px;
-      left: 24px;
-      right: 24px;
+      top: 6px;
+      left: calc(12.5% - 3.75px);
+      right: calc(12.5% - 3.75px);
       height: 2px;
       border-radius: 9999px;
       background: linear-gradient(
         90deg,
-        rgba(52, 168, 83, 0.45) 0%,
-        rgba(251, 188, 4, 0.45) 33%,
-        rgba(234, 67, 53, 0.45) 66%,
-        rgba(26, 115, 232, 0.72) 100%
+        rgba(52, 168, 83, 0.58) 0%,
+        rgba(251, 188, 4, 0.58) 33%,
+        rgba(234, 67, 53, 0.58) 66%,
+        rgba(26, 115, 232, 0.84) 100%
       );
       pointer-events: none;
       z-index: 0;
@@ -260,13 +282,110 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      overflow: hidden;
+      height: 100%;
+      overflow: visible;
       isolation: isolate;
       transition: border-color 240ms var(--md-sys-motion-easing-liquid),
                   background 240ms var(--md-sys-motion-easing-liquid),
                   opacity 220ms var(--md-sys-motion-easing-liquid),
                   transform 240ms var(--md-sys-motion-easing-liquid),
                   box-shadow 240ms var(--md-sys-motion-easing-liquid);
+    }
+
+    /* Timeline Node + Connector Stem linking Spine straight into Card */
+    .about-journey-connector {
+      position: absolute;
+      top: -23px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 23px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .about-journey-connector::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      background: var(--google-blue);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+      transition: transform 240ms var(--md-sys-motion-easing-liquid),
+                  box-shadow 240ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-connector::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 0;
+      left: 5px;
+      width: 2px;
+      border-radius: 9999px;
+      background: rgba(26, 115, 232, 0.45);
+      transition: opacity 220ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-journey-node[data-stage="social"] .about-journey-connector::before {
+      background: #34a853;
+      box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.18);
+    }
+    .about-journey-node[data-stage="social"] .about-journey-connector::after {
+      background: rgba(52, 168, 83, 0.52);
+    }
+    .about-journey-node[data-stage="child"] .about-journey-connector::before {
+      background: #fbbc04;
+      box-shadow: 0 0 0 3px rgba(251, 188, 4, 0.22);
+    }
+    .about-journey-node[data-stage="child"] .about-journey-connector::after {
+      background: rgba(251, 188, 4, 0.56);
+    }
+    .about-journey-node[data-stage="personnel"] .about-journey-connector::before {
+      background: #ea4335;
+      box-shadow: 0 0 0 3px rgba(234, 67, 53, 0.18);
+    }
+    .about-journey-node[data-stage="personnel"] .about-journey-connector::after {
+      background: rgba(234, 67, 53, 0.52);
+    }
+    .about-journey-node[data-stage="labour"] .about-journey-connector::before {
+      --dot-glow: rgba(26, 115, 232, 0.26);
+      --dot-glow-fade: rgba(26, 115, 232, 0);
+      background: var(--google-blue);
+      animation: aboutStatusBlink 1.8s ease-in-out infinite;
+    }
+    .about-journey-node[data-stage="labour"] .about-journey-connector::after {
+      background: rgba(26, 115, 232, 0.65);
+    }
+    [data-theme="dark"] .about-journey-connector::before {
+      border-color: rgba(32, 33, 36, 0.96);
+    }
+    [data-theme="dark"] .about-journey-node[data-stage="social"] .about-journey-connector::before {
+      background: #81c995;
+    }
+    [data-theme="dark"] .about-journey-node[data-stage="child"] .about-journey-connector::before {
+      background: #fde293;
+    }
+    [data-theme="dark"] .about-journey-node[data-stage="personnel"] .about-journey-connector::before {
+      background: #f28b82;
+    }
+    [data-theme="dark"] .about-journey-node[data-stage="labour"] .about-journey-connector::before {
+      --dot-glow: rgba(138, 180, 248, 0.28);
+      --dot-glow-fade: rgba(138, 180, 248, 0);
+    }
+    [data-theme="dark"] .about-journey-node[data-stage="labour"] .about-journey-connector::after {
+      background: rgba(138, 180, 248, 0.62);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-journey-node[data-stage="labour"] .about-journey-connector::before {
+        animation: none;
+      }
+    }
+    .about-journey-node:hover .about-journey-connector::before,
+    .about-journey-node.is-stage-hover .about-journey-connector::before,
+    .about-journey-node.is-linked .about-journey-connector::before {
+      transform: scale(1.24);
     }
     .about-journey-node::before {
       content: "";
@@ -284,10 +403,12 @@
       pointer-events: none;
       transition: opacity 240ms var(--md-sys-motion-easing-liquid);
     }
-    .about-journey-node:hover::before {
+    .about-journey-node:hover::before,
+    .about-journey-node.is-stage-hover::before {
       opacity: 1;
     }
-    .about-journey-node:hover {
+    .about-journey-node:hover,
+    .about-journey-node.is-stage-hover {
       border-color: rgba(255, 255, 255, 0.88);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.40) 100%);
       transform: translate3d(0, -2px, 0);
@@ -304,7 +425,8 @@
         transparent 74%
       );
     }
-    [data-theme="dark"] .about-journey-node:hover {
+    [data-theme="dark"] .about-journey-node:hover,
+    [data-theme="dark"] .about-journey-node.is-stage-hover {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
       border-color: rgba(168, 199, 250, 0.36);
     }
@@ -317,14 +439,15 @@
       background: linear-gradient(135deg, rgba(66, 133, 244, 0.24) 0%, rgba(23, 78, 166, 0.10) 100%);
     }
     .about-journey-grid.has-pillar-focus .about-journey-node:not(.is-linked) {
-      opacity: 0.48;
+      opacity: 0.44;
     }
     .about-journey-node.is-linked {
       border-color: rgba(26, 115, 232, 0.56);
       box-shadow: 0 6px 18px rgba(26, 115, 232, 0.14);
       transform: translate3d(0, -2px, 0);
     }
-    .about-journey-node.is-linked .about-journey-role {
+    .about-journey-node.is-linked .about-journey-role,
+    .about-journey-node.is-stage-hover .about-journey-role {
       font-variation-settings: 'opsz' 48, 'wdth' 100, 'wght' 760;
       color: var(--google-blue);
     }
@@ -332,30 +455,25 @@
     .about-journey-top {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 2px;
-    }
-    .about-journey-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: transform 240ms var(--md-sys-motion-easing-liquid);
-    }
-    .about-journey-node:hover .about-journey-dot {
-      transform: scale(1.22);
     }
     .about-journey-year {
       font-family: var(--google-mono-family);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 650;
       font-variation-settings: 'wght' 650;
-      color: var(--google-text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--google-text-secondary);
       transition: font-variation-settings 240ms var(--md-sys-motion-easing-liquid),
                   color 240ms var(--md-sys-motion-easing-liquid);
     }
-    .about-journey-node:hover .about-journey-year {
-      font-variation-settings: 'wght' 760;
+    .about-journey-node:hover .about-journey-year,
+    .about-journey-node.is-stage-hover .about-journey-year,
+    .about-journey-node--active .about-journey-year {
+      font-variation-settings: 'wght' 740;
       color: var(--google-blue);
     }
     .about-journey-role {
@@ -376,6 +494,40 @@
       font-size: 11px;
       color: var(--google-text-secondary);
       line-height: 1.25;
+    }
+    .about-journey-meta {
+      margin-top: auto;
+      padding-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .about-journey-duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      font-family: var(--google-mono-family);
+      font-size: 10px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--google-text-secondary);
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .about-journey-duration {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .about-journey-duration--live {
+      background: var(--google-blue-bg);
+      border-color: rgba(26, 115, 232, 0.28);
+      color: var(--google-blue);
+    }
+    [data-theme="dark"] .about-journey-duration--live {
+      border-color: rgba(138, 180, 248, 0.30);
     }
 
     .about-pillars-row {
@@ -437,10 +589,47 @@
 
     @media (max-width: 720px) {
       .about-journey-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-top: 0;
+        padding-left: 24px;
       }
       .about-journey-grid::before {
-        display: none;
+        left: 7px;
+        right: auto;
+        top: 19px;
+        bottom: 54px;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(
+          180deg,
+          rgba(52, 168, 83, 0.58) 0%,
+          rgba(251, 188, 4, 0.58) 33%,
+          rgba(234, 67, 53, 0.58) 66%,
+          rgba(26, 115, 232, 0.84) 100%
+        );
+      }
+      .about-journey-node {
+        padding: 11px 13px;
+      }
+      .about-journey-connector {
+        top: 13px;
+        left: -25px;
+        transform: none;
+        width: 25px;
+        height: 12px;
+      }
+      .about-journey-connector::before {
+        top: 1px;
+        left: 3px;
+      }
+      .about-journey-connector::after {
+        top: 5px;
+        bottom: auto;
+        left: 12px;
+        right: 0;
+        width: auto;
+        height: 2px;
       }
     }
 
@@ -952,56 +1141,72 @@
                   <span class="material-symbols-outlined" aria-hidden="true">route</span>
                   Career Evolution Arc
                 </span>
-                <span class="about-journey-span">2020 &mdash; Present</span>
+                <span class="about-journey-span-pill" title="Full career span from September 2020 to Present">
+                  <span>Sep 2020 &mdash; Present</span>
+                  <span class="about-journey-span-sep" aria-hidden="true">&middot;</span>
+                  <span class="about-journey-span-total" id="about-journey-total">6 yrs 4 mos</span>
+                </span>
               </div>
 
               <div class="about-journey-grid" id="about-journey-grid">
-                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="social"
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="social" data-start="2020-09" data-end="2021-12"
                         data-title="Medical Social Worker"
-                        data-subtitle="September 2020 — December 2021"
+                        data-subtitle="September 2020 — December 2021 · 1 yr 4 mos"
                         data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
+                  <span class="about-journey-connector" aria-hidden="true"></span>
                   <div class="about-journey-top">
-                    <span class="about-journey-dot" style="background: #34a853; box-shadow: 0 0 0 3px rgba(52,168,83,0.16);"></span>
-                    <span class="about-journey-year">2020</span>
+                    <span class="about-journey-year">Sep '20 &ndash; Dec '21</span>
                   </div>
                   <div class="about-journey-role">Medical Social Work</div>
                   <div class="about-journey-org">Covai Care &middot; TN</div>
+                  <div class="about-journey-meta">
+                    <span class="about-journey-duration">1 yr 4 mos</span>
+                  </div>
                 </button>
 
-                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="child"
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="child" data-start="2021-12" data-end="2023-03"
                         data-title="Child Welfare Officer"
-                        data-subtitle="December 2021 — March 2023"
+                        data-subtitle="December 2021 — March 2023 · 1 yr 4 mos"
                         data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
+                  <span class="about-journey-connector" aria-hidden="true"></span>
                   <div class="about-journey-top">
-                    <span class="about-journey-dot" style="background: #fbbc04; box-shadow: 0 0 0 3px rgba(251,188,4,0.20);"></span>
-                    <span class="about-journey-year">2021</span>
+                    <span class="about-journey-year">Dec '21 &ndash; Mar '23</span>
                   </div>
                   <div class="about-journey-role">Child Welfare</div>
                   <div class="about-journey-org">RTU &middot; Tamil Nadu</div>
+                  <div class="about-journey-meta">
+                    <span class="about-journey-duration">1 yr 4 mos</span>
+                  </div>
                 </button>
 
-                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="personnel"
+                <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="personnel" data-start="2023-06" data-end="2026-07"
                         data-title="Personnel Executive & Welfare Officer"
-                        data-subtitle="June 2023 — July 2026"
+                        data-subtitle="June 2023 — July 2026 · 3 yrs 2 mos"
                         data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
+                  <span class="about-journey-connector" aria-hidden="true"></span>
                   <div class="about-journey-top">
-                    <span class="about-journey-dot" style="background: #ea4335; box-shadow: 0 0 0 3px rgba(234,67,53,0.16);"></span>
-                    <span class="about-journey-year">2023</span>
+                    <span class="about-journey-year">Jun '23 &ndash; Jul '26</span>
                   </div>
                   <div class="about-journey-role">Personnel &amp; Welfare</div>
                   <div class="about-journey-org">Poabs &middot; Kerala</div>
+                  <div class="about-journey-meta">
+                    <span class="about-journey-duration">3 yrs 2 mos</span>
+                  </div>
                 </button>
 
-                <button type="button" class="about-journey-node about-journey-node--active js-info-modal-trigger" data-stage="labour"
+                <button type="button" class="about-journey-node about-journey-node--active js-info-modal-trigger" data-stage="labour" data-start="2026-08" data-end="present"
                         data-title="Officer, Labour Relations"
-                        data-subtitle="August 2026 — Present"
-                        data-desc="<strong>Madura Cotas, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
+                        data-subtitle="August 2026 — Present · 5 mos"
+                        data-desc="<strong>Madura Coats, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
+                  <span class="about-journey-connector" aria-hidden="true"></span>
                   <div class="about-journey-top">
-                    <span class="about-journey-dot" style="background: var(--google-blue); box-shadow: 0 0 0 3px rgba(26,115,232,0.20);"></span>
-                    <span class="about-journey-year">2026</span>
+                    <span class="about-journey-year">Aug '26 &ndash; Present</span>
                   </div>
                   <div class="about-journey-role">Labour Relations</div>
                   <div class="about-journey-org">Madura Coats &middot; TN</div>
+                  <div class="about-journey-meta">
+                    <span class="about-journey-duration about-journey-duration--live"><span id="about-labour-duration">5 mos</span> &middot; Current</span>
+                  </div>
                 </button>
               </div>
 
@@ -1487,10 +1692,67 @@
         }
       });
 
-      // Liquid sheen + Linked Philosophy Chips <-> Career Evolution Arc Nodes
+      // Liquid sheen + Live IST Tenure + Linked Philosophy Chips <-> Career Evolution Arc Nodes
       const journeyGrid = document.getElementById('about-journey-grid');
+      const journeyTotalEl = document.getElementById('about-journey-total');
+      const labourDurationEl = document.getElementById('about-labour-duration');
       const journeyNodes = Array.from(document.querySelectorAll('.about-journey-node[data-stage]'));
       const pillarChips = Array.from(document.querySelectorAll('.about-pillar-chip[data-stages]'));
+
+      // Dynamically compute inclusive month spans anchored to IST
+      const getIstYearMonth = () => {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: 'numeric'
+          }).formatToParts(new Date());
+          const y = parseInt(parts.find((p) => p.type === 'year')?.value || '', 10);
+          const m = parseInt(parts.find((p) => p.type === 'month')?.value || '', 10);
+          if (y && m) return { year: y, month: m };
+        } catch (_) {}
+        const now = new Date();
+        return { year: now.getFullYear(), month: now.getMonth() + 1 };
+      };
+
+      const parseYm = (str, fallbackNow) => {
+        if (!str || str === 'present') return fallbackNow;
+        const [yStr, mStr] = str.split('-');
+        return { year: parseInt(yStr, 10), month: parseInt(mStr, 10) };
+      };
+
+      const countInclusiveMonths = (startStr, endStr, nowYm) => {
+        const s = parseYm(startStr, nowYm);
+        const e = parseYm(endStr, nowYm);
+        return Math.max(1, (e.year - s.year) * 12 + (e.month - s.month) + 1);
+      };
+
+      const formatTenure = (totalMonths) => {
+        const yrs = Math.floor(totalMonths / 12);
+        const mos = totalMonths % 12;
+        const parts = [];
+        if (yrs > 0) parts.push(`${yrs} ${yrs === 1 ? 'yr' : 'yrs'}`);
+        if (mos > 0 || parts.length === 0) parts.push(`${mos} ${mos === 1 ? 'mo' : 'mos'}`);
+        return parts.join(' ');
+      };
+
+      const istNow = getIstYearMonth();
+      const totalCareerMonths = countInclusiveMonths('2020-09', 'present', istNow);
+      if (journeyTotalEl) {
+        journeyTotalEl.textContent = formatTenure(totalCareerMonths);
+      }
+
+      const labourNode = journeyNodes.find((n) => n.getAttribute('data-stage') === 'labour');
+      if (labourNode) {
+        const labourMonths = countInclusiveMonths(
+          labourNode.getAttribute('data-start'),
+          labourNode.getAttribute('data-end'),
+          istNow
+        );
+        const tenureText = formatTenure(labourMonths);
+        if (labourDurationEl) labourDurationEl.textContent = tenureText;
+        labourNode.setAttribute('data-subtitle', `August 2026 — Present · ${tenureText}`);
+      }
 
       if (!reduceMotion) {
         journeyNodes.forEach((node) => {
