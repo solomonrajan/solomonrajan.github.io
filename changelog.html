@@ -201,6 +201,63 @@
         gap: 8px;
       }
     }
+    .google-nav-divider {
+      display: none;
+    }
+    .google-nav-hr {
+      border: 0;
+      border-top: 1px solid var(--google-border-color);
+      margin: 8px 0;
+    }
+    @media (max-width: 900px) {
+      .google-nav-divider {
+        display: block;
+      }
+    }
+    .changelog-search-container {
+      position: relative;
+      margin-bottom: 24px;
+      z-index: 10;
+    }
+    .changelog-search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--google-text-secondary);
+      z-index: 2;
+    }
+    .changelog-search-input {
+      width: 100%;
+      padding: 12px 16px 12px 48px;
+      border-radius: 9999px;
+      border: 1px solid var(--google-border-color);
+      font-family: var(--google-font-family);
+      font-size: 15.5px;
+      outline: none;
+      background: var(--google-card-bg);
+      color: var(--google-text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .changelog-suggestions {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 8px;
+      background: var(--google-card-bg);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      border: 1px solid var(--google-border-color);
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
   </style>
   <!-- Analytics -->
   <script data-goatcounter="https://solomonrajan.goatcounter.com/count" async src="assets/js/count.js"></script>
@@ -208,7 +265,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <!-- Anti-Clickjacking -->
   <style id="antiClickjack">body{display:none !important;}</style>
-  <script type="text/javascript">
+  <script>
     if (self === top) {
       var antiClickjack = document.getElementById("antiClickjack");
       antiClickjack.parentNode.removeChild(antiClickjack);
@@ -222,14 +279,14 @@
   <!-- Top App Bar -->
   <header class="google-app-bar">
     <div class="google-app-bar__left">
-      <button class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
+      <button type="button" class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
       <a href="/" class="google-logo">
         <span class="google-logo__name">Solomon Rajan</span>
       </a>
     </div>
-    
+
     <nav class="google-top-nav" id="google-sidebar">
       <ul class="google-nav-list">
         <li class="google-nav-item">
@@ -268,16 +325,16 @@
             Changelog
           </a>
         </li>
-        <hr style="border: 0; border-top: 1px solid var(--google-border-color); margin: 8px 0;">
+        <li class="google-nav-divider"><hr class="google-nav-hr"></li>
         <li class="google-nav-item google-theme-control-container">
           <div class="google-theme-segmented-control" id="theme-toggle-group">
-            <button class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
+            <button type="button" class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
               <span class="material-symbols-outlined">monitor</span>
             </button>
-            <button class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
+            <button type="button" class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
               <span class="material-symbols-outlined">light_mode</span>
             </button>
-            <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
+            <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
               <span class="material-symbols-outlined">dark_mode</span>
             </button>
           </div>
@@ -286,7 +343,7 @@
     </nav>
     <div class="google-app-bar__right">
       <div class="google-apps-container">
-        <button class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
+        <button type="button" class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
           <span class="material-symbols-outlined">apps</span>
         </button>
         <div class="google-apps-dropdown" id="google-apps-dropdown">
@@ -338,20 +395,20 @@
 
   <!-- Main Layout -->
   <div class="google-layout">
-    
+
     <!-- Content Area -->
     <main class="google-main-content">
       <div class="google-content-container">
-        
+
         <div class="google-page-header">
           <h1>Changelog</h1>
           <p>Complete chronological log of architectural updates and improvements.</p>
         </div>
 
-        <div class="changelog-search-container" style="position: relative; margin-bottom: 24px; z-index: 10;">
-          <span class="material-symbols-outlined" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--google-text-secondary); z-index: 2;">search</span>
-          <input type="text" id="changelog-search-input" autocomplete="off" placeholder="Search version (e.g. v4.7.1)" style="width: 100%; padding: 12px 16px 12px 48px; border-radius: 9999px; border: 1px solid var(--google-border-color); font-family: var(--google-font-family); font-size: 15.5px; outline: none; background: var(--google-card-bg); color: var(--google-text-primary); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: box-shadow 0.2s, border-color 0.2s;">
-          <div id="changelog-suggestions" style="display: none; position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; background: var(--google-card-bg); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.14); border: 1px solid var(--google-border-color); max-height: 200px; overflow-y: auto; padding: 8px 0;">
+        <div class="changelog-search-container">
+          <span class="material-symbols-outlined changelog-search-icon">search</span>
+          <input type="text" id="changelog-search-input" class="changelog-search-input" autocomplete="off" placeholder="Search version (e.g. v4.7.1)">
+          <div id="changelog-suggestions" class="changelog-suggestions">
           </div>
         </div>
 
@@ -360,7 +417,7 @@
         </div>
 
         <!-- Back to Top FAB -->
-        <button id="back-to-top-btn" class="google-fab" aria-label="Back to top" title="Back to top">
+        <button type="button" id="back-to-top-btn" class="google-fab" aria-label="Back to top" title="Back to top">
           <span class="material-symbols-outlined">arrow_upward</span>
         </button>
 
