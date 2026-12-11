@@ -38,8 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. Index Design Language: Google AI-Era Flowing Ambient Gradient Planes
   initAmbientBackdrop();
 
-  // 9. Index Design Language: Anchored In-Glass Liquid Flow & Kinetic Variable Headings
+  // 9. Index Design Language: Anchored In-Glass Liquid Flow, Water-Drop Buttons & Kinetic Headings
   initLiquidInteractions();
+  initWaterDropButtons();
   initKineticHeadings();
 });
 
@@ -91,6 +92,95 @@ function initLiquidInteractions() {
       }
       latestEvent = null;
       rect = null;
+    });
+  });
+}
+
+function initWaterDropButtons() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.google-btn--water-drop').forEach((btn) => {
+    const bead = btn.querySelector('.google-water-bead');
+    let btnRect = null;
+    let lastX = null;
+    let stretchTimer = null;
+    let btnTimer = null;
+
+    const pulseButtonTension = (sx, sy) => {
+      btn.style.setProperty('--btn-sx', sx.toFixed(3));
+      btn.style.setProperty('--btn-sy', sy.toFixed(3));
+      clearTimeout(btnTimer);
+      btnTimer = setTimeout(() => {
+        btn.style.setProperty('--btn-sx', '1');
+        btn.style.setProperty('--btn-sy', '1');
+      }, 170);
+    };
+
+    const moveBead = (clientX, isEnter) => {
+      if (!bead) return;
+      if (!btnRect) btnRect = btn.getBoundingClientRect();
+      const bw = 64;
+      const bh = 34;
+      const maxX = Math.max(2, btnRect.width - bw - 2);
+      const x = Math.min(maxX, Math.max(2, clientX - btnRect.left - bw / 2));
+      const y = Math.round((btnRect.height - bh) / 2);
+
+      bead.style.setProperty('--bead-x', `${x.toFixed(1)}px`);
+      bead.style.setProperty('--bead-y', `${y}px`);
+      bead.style.opacity = '1';
+
+      if (isEnter || lastX === null) {
+        bead.style.setProperty('--bead-sx', '1.18');
+        bead.style.setProperty('--bead-sy', '0.88');
+        pulseButtonTension(1.045, 0.96);
+      } else {
+        const dx = Math.abs(x - lastX);
+        const sx = dx > 1.5 ? Math.min(1.28, 1.06 + dx * 0.015) : 1.04;
+        const sy = dx > 1.5 ? Math.max(0.82, 0.96 - dx * 0.008) : 0.98;
+        bead.style.setProperty('--bead-sx', sx.toFixed(2));
+        bead.style.setProperty('--bead-sy', sy.toFixed(2));
+      }
+
+      clearTimeout(stretchTimer);
+      stretchTimer = setTimeout(() => {
+        bead.style.setProperty('--bead-sx', '1');
+        bead.style.setProperty('--bead-sy', '1');
+      }, 150);
+
+      lastX = x;
+    };
+
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      btnRect = btn.getBoundingClientRect();
+      moveBead(e.clientX, true);
+    });
+
+    btn.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      moveBead(e.clientX, false);
+    });
+
+    btn.addEventListener('pointerleave', () => {
+      clearTimeout(stretchTimer);
+      if (bead) {
+        bead.style.opacity = '0';
+        bead.style.setProperty('--bead-sx', '0.84');
+        bead.style.setProperty('--bead-sy', '0.84');
+      }
+      pulseButtonTension(0.985, 1.015);
+      btnRect = null;
+      lastX = null;
+    });
+
+    btn.addEventListener('pointerdown', (e) => {
+      btnRect = btn.getBoundingClientRect();
+      if (e.pointerType === 'touch') moveBead(e.clientX, true);
+      const ripple = document.createElement('span');
+      ripple.className = 'google-water-ripple';
+      ripple.style.setProperty('--rx', `${(e.clientX - btnRect.left).toFixed(1)}px`);
+      ripple.style.setProperty('--ry', `${(e.clientY - btnRect.top).toFixed(1)}px`);
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
     });
   });
 }

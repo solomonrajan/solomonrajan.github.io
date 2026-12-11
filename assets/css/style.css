@@ -1096,16 +1096,201 @@ a:hover {
   width: 18px;
   height: 18px;
   object-fit: contain;
+  flex-shrink: 0;
 }
-.google-btn--yellow {
-  background: linear-gradient(135deg, rgba(251, 188, 4, 0.88) 0%, rgba(249, 171, 0, 0.68) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.56) !important;
-  color: #202124 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 8px 24px rgba(251, 188, 4, 0.22);
+.google-btn.google-btn--liberapay {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 100%);
+  border-color: rgba(255, 255, 255, 0.68);
+  color: var(--google-text-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86),
+              inset 1px 0 0 rgba(255, 255, 255, 0.42),
+              0 6px 18px rgba(32, 33, 36, 0.06);
 }
-.google-btn--yellow:hover {
-  background: linear-gradient(135deg, rgba(251, 188, 4, 0.96) 0%, rgba(249, 171, 0, 0.78) 100%) !important;
-  color: #202124 !important;
+.google-btn.google-btn--liberapay::before {
+  background: radial-gradient(
+    160px circle at var(--liq-x, 50%) var(--liq-y, 50%),
+    rgba(246, 201, 21, 0.24) 0%,
+    rgba(255, 255, 255, 0.56) 46%,
+    transparent 76%
+  );
+}
+.google-btn.google-btn--liberapay:hover,
+.google-btn.google-btn--liberapay:focus {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.54) 100%);
+  border-color: rgba(246, 201, 21, 0.55);
+  color: var(--google-text-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96),
+              inset 1px 0 0 rgba(255, 255, 255, 0.54),
+              0 10px 24px rgba(246, 201, 21, 0.16);
+}
+.google-btn.google-btn--liberapay img {
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(32, 33, 36, 0.14);
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.google-btn.google-btn--liberapay:hover img {
+  transform: scale(1.1);
+}
+[data-theme="dark"] .google-btn.google-btn--liberapay {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.035) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--google-text-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20),
+              inset 1px 0 0 rgba(255, 255, 255, 0.08),
+              0 8px 22px rgba(0, 0, 0, 0.26);
+}
+[data-theme="dark"] .google-btn.google-btn--liberapay::before {
+  background: radial-gradient(
+    160px circle at var(--liq-x, 50%) var(--liq-y, 50%),
+    rgba(246, 201, 21, 0.22) 0%,
+    rgba(255, 255, 255, 0.10) 48%,
+    transparent 76%
+  );
+}
+[data-theme="dark"] .google-btn.google-btn--liberapay:hover,
+[data-theme="dark"] .google-btn.google-btn--liberapay:focus {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(253, 226, 147, 0.38);
+  color: var(--google-text-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26),
+              0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+/* Frosted Tonal Blue Glass Variant (matches index.html View Resume CTA) */
+.google-btn.google-btn--tonal {
+  background: linear-gradient(135deg, rgba(232, 240, 254, 0.64) 0%, rgba(210, 227, 252, 0.28) 100%);
+  border-color: rgba(255, 255, 255, 0.70);
+  color: #174ea6 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90),
+              inset 1px 0 0 rgba(255, 255, 255, 0.50),
+              0 8px 24px rgba(26, 115, 232, 0.10);
+}
+.google-btn.google-btn--tonal:hover,
+.google-btn.google-btn--tonal:focus {
+  background: linear-gradient(135deg, rgba(232, 240, 254, 0.80) 0%, rgba(210, 227, 252, 0.44) 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  color: var(--google-blue) !important;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+              inset 0 -2px 6px rgba(26, 115, 232, 0.14),
+              0 10px 26px rgba(26, 115, 232, 0.20);
+}
+.google-btn.google-btn--tonal .material-symbols-outlined {
+  transition: font-variation-settings 260ms var(--md-sys-motion-easing-liquid),
+              transform 260ms var(--md-sys-motion-easing-liquid);
+}
+.google-btn.google-btn--tonal:hover .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 60, 'opsz' 18;
+  transform: translateY(1.5px) scale(1.1);
+}
+[data-theme="dark"] .google-btn.google-btn--tonal {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.28) 0%, rgba(23, 78, 166, 0.12) 100%);
+  border-color: rgba(168, 199, 250, 0.28);
+  color: #d2e3fc !important;
+  box-shadow: inset 0 1px 0 rgba(168, 199, 250, 0.28),
+              inset 1px 0 0 rgba(168, 199, 250, 0.14),
+              0 10px 28px rgba(0, 0, 0, 0.34);
+}
+[data-theme="dark"] .google-btn.google-btn--tonal:hover,
+[data-theme="dark"] .google-btn.google-btn--tonal:focus {
+  background: linear-gradient(135deg, rgba(66, 133, 244, 0.38) 0%, rgba(23, 78, 166, 0.18) 100%);
+  border-color: rgba(168, 199, 250, 0.46);
+  color: #e8f0fe !important;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+              0 10px 28px rgba(138, 180, 248, 0.20);
+}
+
+/* Water-Drop Liquid Bead Button Variant (matches index.html) */
+.google-btn.google-btn--water-drop {
+  transition: border-color 280ms var(--md-sys-motion-easing-liquid),
+              box-shadow 300ms var(--md-sys-motion-easing-liquid),
+              font-variation-settings 280ms var(--md-sys-motion-easing-liquid),
+              transform 380ms cubic-bezier(0.34, 1.48, 0.64, 1);
+  transform: scale(var(--btn-sx, 1), var(--btn-sy, 1));
+}
+.google-btn.google-btn--water-drop::before,
+.google-btn.google-btn--water-drop::after {
+  display: none;
+}
+.google-btn.google-btn--water-drop:active {
+  transform: scale(0.95, 1.03);
+}
+.google-btn.google-btn--water-drop > *:not(.google-water-bead):not(.google-water-ripple) {
+  position: relative;
+  z-index: 1;
+}
+.google-water-bead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 34px;
+  border-radius: 9999px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.78) 48%, rgba(147, 197, 253, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+              inset 0 -2px 5px rgba(26, 115, 232, 0.18),
+              0 4px 14px rgba(26, 115, 232, 0.20);
+  will-change: transform, opacity;
+  transform: translate3d(var(--bead-x, 12px), var(--bead-y, 4px), 0) scale(var(--bead-sx, 0.8), var(--bead-sy, 0.8));
+  transition: transform 380ms cubic-bezier(0.34, 1.42, 0.64, 1),
+              opacity 220ms var(--md-sys-motion-easing-liquid),
+              box-shadow 280ms var(--md-sys-motion-easing-liquid);
+}
+[data-theme="dark"] .google-water-bead {
+  background: radial-gradient(circle at 32% 26%, rgba(191, 219, 254, 0.48) 0%, rgba(66, 133, 244, 0.30) 52%, rgba(23, 78, 166, 0.22) 100%);
+  border-color: rgba(168, 199, 250, 0.48);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.40),
+              inset 0 -2px 5px rgba(0, 0, 0, 0.34),
+              0 4px 16px rgba(138, 180, 248, 0.24);
+}
+.google-btn--liberapay .google-water-bead {
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(254, 243, 199, 0.76) 48%, rgba(246, 201, 21, 0.30) 100%);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+              inset 0 -2px 5px rgba(246, 201, 21, 0.22),
+              0 4px 14px rgba(246, 201, 21, 0.20);
+}
+[data-theme="dark"] .google-btn--liberapay .google-water-bead {
+  background: radial-gradient(circle at 32% 26%, rgba(253, 226, 147, 0.44) 0%, rgba(246, 201, 21, 0.22) 52%, rgba(255, 255, 255, 0.12) 100%);
+  border-color: rgba(253, 226, 147, 0.42);
+  box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36),
+              inset 0 -2px 5px rgba(0, 0, 0, 0.34),
+              0 4px 16px rgba(246, 201, 21, 0.18);
+}
+.google-water-ripple {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(26, 115, 232, 0.30) 0%, rgba(26, 115, 232, 0.08) 65%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0.25);
+  animation: googleWaterBtnRipple 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+[data-theme="dark"] .google-water-ripple {
+  background: radial-gradient(circle, rgba(138, 180, 248, 0.36) 0%, rgba(138, 180, 248, 0.10) 65%, transparent 72%);
+}
+.google-btn--liberapay .google-water-ripple {
+  background: radial-gradient(circle, rgba(246, 201, 21, 0.34) 0%, rgba(246, 201, 21, 0.08) 65%, transparent 72%);
+}
+[data-theme="dark"] .google-btn--liberapay .google-water-ripple {
+  background: radial-gradient(circle, rgba(253, 226, 147, 0.36) 0%, rgba(253, 226, 147, 0.10) 65%, transparent 72%);
+}
+@keyframes googleWaterBtnRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.2);
+  }
 }
 
 /* Kinetic Per-Letter Heading Typography (matches index.html) */

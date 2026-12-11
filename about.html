@@ -757,13 +757,13 @@
     }
 
     .about-snapshot-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--google-blue);
+      margin-top: 12px;
+      height: 38px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+    .about-snapshot-cta.google-btn--tonal:hover .material-symbols-outlined {
+      transform: translateX(2.5px) scale(1.1);
     }
 
     .about-card-title {
@@ -1285,13 +1285,15 @@
             </div>
 
             <div class="about-hero-actions">
-              <a href="resume.html" class="google-btn">
+              <a href="resume.html" class="google-btn google-btn--tonal google-btn--water-drop">
+                <span class="google-water-bead" aria-hidden="true"></span>
                 <span class="material-symbols-outlined">download</span>
-                Download Full Resume
+                <span>Download Full Resume</span>
               </a>
-              <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer" class="google-btn google-btn--yellow">
-                <img src="assets/logos/liberapay.svg" alt="Liberapay Icon">
-                Donate via Liberapay
+              <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer" class="google-btn google-btn--liberapay google-btn--water-drop">
+                <span class="google-water-bead" aria-hidden="true"></span>
+                <img src="assets/logos/liberapay.svg" alt="">
+                <span>Donate via Liberapay</span>
               </a>
             </div>
           </section>
@@ -1345,7 +1347,8 @@
             <div>
               <h2 class="about-card-title" data-kinetic="stretch">Career Snapshot</h2>
               <p class="about-card-desc">Certified Labour Welfare Officer bridging Madura Coats, Poabs Enterprises, and people-first HR systems.</p>
-              <div class="about-snapshot-cta">
+              <div class="google-btn google-btn--tonal google-btn--water-drop about-snapshot-cta">
+                <span class="google-water-bead" aria-hidden="true"></span>
                 <span>View ATS Resume</span>
                 <span class="material-symbols-outlined">arrow_forward</span>
               </div>
