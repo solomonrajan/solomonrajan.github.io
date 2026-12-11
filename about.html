@@ -477,6 +477,7 @@
       color: var(--google-blue);
     }
     .about-journey-role {
+      display: block;
       font-family: var(--google-display-font);
       font-size: 13px;
       font-weight: 600;
@@ -491,6 +492,7 @@
       color: var(--google-blue);
     }
     .about-journey-org {
+      display: block;
       font-size: 11px;
       color: var(--google-text-secondary);
       line-height: 1.25;
@@ -580,6 +582,12 @@
       font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 18;
       transition: font-variation-settings 260ms var(--md-sys-motion-easing-liquid),
                   transform 260ms var(--md-sys-motion-easing-liquid);
+    }
+    .about-pillar-chip--red .material-symbols-outlined {
+      color: var(--google-red);
+    }
+    .about-pillar-chip--green .material-symbols-outlined {
+      color: var(--google-green);
     }
     .about-pillar-chip:hover .material-symbols-outlined,
     .about-pillar-chip.is-active .material-symbols-outlined {
@@ -970,6 +978,64 @@
         display: none;
       }
     }
+
+    /* Accessibility, Divider & Component Utility Classes */
+    .about-sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .google-nav-divider {
+      display: none;
+    }
+    .google-nav-hr {
+      border: 0;
+      border-top: 1px solid var(--google-border-color);
+      margin: 8px 0;
+    }
+    @media (max-width: 900px) {
+      .google-nav-divider {
+        display: block;
+      }
+    }
+    .about-hero-actions .google-btn .material-symbols-outlined,
+    .about-circle-arrow .material-symbols-outlined {
+      font-size: 18px;
+    }
+    .about-snapshot-cta .material-symbols-outlined {
+      font-size: 16px;
+    }
+    .about-bento .google-list-item {
+      align-items: flex-start;
+    }
+    .about-item-role {
+      font-weight: 500;
+    }
+    .about-item-org {
+      font-size: 13.5px;
+      color: var(--google-text-secondary);
+      margin-top: 2px;
+    }
+    .about-icon-chip--red {
+      color: var(--google-red);
+    }
+    .about-icon-chip--amber {
+      color: #b06000;
+    }
+    .about-icon-chip--green {
+      color: var(--google-green);
+    }
+    .about-modal-subtitle {
+      font-weight: 500;
+      color: var(--google-text-primary);
+      margin-bottom: 8px;
+    }
   </style>
   <!-- Analytics -->
   <script data-goatcounter="https://solomonrajan.goatcounter.com/count" async src="assets/js/count.js"></script>
@@ -977,7 +1043,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <!-- Anti-Clickjacking -->
   <style id="antiClickjack">body{display:none !important;}</style>
-  <script type="text/javascript">
+  <script>
     if (self === top) {
       var antiClickjack = document.getElementById("antiClickjack");
       antiClickjack.parentNode.removeChild(antiClickjack);
@@ -991,14 +1057,14 @@
   <!-- Top App Bar -->
   <header class="google-app-bar">
     <div class="google-app-bar__left">
-      <button class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
+      <button type="button" class="google-menu-btn" id="sidebar-toggle" aria-label="Main menu">
         <span class="material-symbols-outlined">menu</span>
       </button>
       <a href="/" class="google-logo">
         <span class="google-logo__name">Solomon Rajan</span>
       </a>
     </div>
-    
+
     <nav class="google-top-nav" id="google-sidebar">
       <ul class="google-nav-list">
         <li class="google-nav-item">
@@ -1037,16 +1103,16 @@
             Changelog
           </a>
         </li>
-        <hr style="border: 0; border-top: 1px solid var(--google-border-color); margin: 8px 0;">
+        <li class="google-nav-divider"><hr class="google-nav-hr"></li>
         <li class="google-nav-item google-theme-control-container">
           <div class="google-theme-segmented-control" id="theme-toggle-group">
-            <button class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
+            <button type="button" class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
               <span class="material-symbols-outlined">monitor</span>
             </button>
-            <button class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
+            <button type="button" class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
               <span class="material-symbols-outlined">light_mode</span>
             </button>
-            <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
+            <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
               <span class="material-symbols-outlined">dark_mode</span>
             </button>
           </div>
@@ -1055,7 +1121,7 @@
     </nav>
     <div class="google-app-bar__right">
       <div class="google-apps-container">
-        <button class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
+        <button type="button" class="google-menu-btn" id="google-apps-toggle" aria-label="Google apps" title="Google apps">
           <span class="material-symbols-outlined">apps</span>
         </button>
         <div class="google-apps-dropdown" id="google-apps-dropdown">
@@ -1107,7 +1173,7 @@
 
   <!-- Main Layout -->
   <div class="google-layout">
-    
+
     <!-- Content Area -->
     <main class="google-main-content">
       <div class="about-bento-container">
@@ -1121,14 +1187,15 @@
                 <span>Personal Info &middot; HR &amp; Social Work Journey</span>
               </div>
 
-              <h1 class="about-hero-title" id="about-hero-heading" aria-label="About Solomon Rajan.">
+              <h1 class="about-hero-title" id="about-hero-heading">
+                <span class="about-sr-only">About Solomon Rajan.</span>
                 <span class="about-hero-word about-hero-word--intro" aria-hidden="true"><span class="about-hero-char" data-word="intro">A</span><span class="about-hero-char" data-word="intro">b</span><span class="about-hero-char" data-word="intro">o</span><span class="about-hero-char" data-word="intro">u</span><span class="about-hero-char" data-word="intro">t</span></span>
                 <span class="about-hero-word about-hero-word--first" aria-hidden="true"><span class="about-hero-char" data-word="first">S</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">l</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">m</span><span class="about-hero-char" data-word="first">o</span><span class="about-hero-char" data-word="first">n</span></span>
                 <span class="about-hero-word about-hero-word--last" aria-hidden="true"><span class="about-hero-char" data-word="last">R</span><span class="about-hero-char" data-word="last">a</span><span class="about-hero-char" data-word="last">j</span><span class="about-hero-char" data-word="last">a</span><span class="about-hero-char" data-word="last">n</span><span class="about-hero-char" data-word="last">.</span></span>
               </h1>
 
               <div class="about-bio-prose">
-                <p>Hello! I am <strong class="about-signature-name" id="about-signature-wordmark" aria-label="Solomon Rajan"><span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">S</span><span class="about-sig-char">o</span><span class="about-sig-char">l</span><span class="about-sig-char">o</span><span class="about-sig-char">m</span><span class="about-sig-char">o</span><span class="about-sig-char">n</span></span> <span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">R</span><span class="about-sig-char">a</span><span class="about-sig-char">j</span><span class="about-sig-char">a</span><span class="about-sig-char">n</span></span></strong>, a seasoned Human Resources Professional whose journey began as a Medical Social Worker. Over the years, my career has evolved dynamically, progressing through roles such as Child Welfare Officer, Labour Welfare Officer, Personnel Executive-HR, and currently, Officer Labour Relations.</p>
+                <p>Hello! I am <strong class="about-signature-name" id="about-signature-wordmark"><span class="about-sr-only">Solomon Rajan</span><span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">S</span><span class="about-sig-char">o</span><span class="about-sig-char">l</span><span class="about-sig-char">o</span><span class="about-sig-char">m</span><span class="about-sig-char">o</span><span class="about-sig-char">n</span></span> <span class="about-sig-word" aria-hidden="true"><span class="about-sig-char">R</span><span class="about-sig-char">a</span><span class="about-sig-char">j</span><span class="about-sig-char">a</span><span class="about-sig-char">n</span></span></strong>, a seasoned Human Resources Professional whose journey began as a Medical Social Worker. Over the years, my career has evolved dynamically, progressing through roles such as Child Welfare Officer, Labour Welfare Officer, Personnel Executive-HR, and currently, Officer Labour Relations.</p>
                 <p>My philosophy centers on fostering a positive workplace culture and ensuring operational excellence. I specialize in comprehensive HR activities, including end-to-end Payroll administration, strict adherence to Statutory compliances, and holistic Employee and Office management.</p>
                 <p>I am highly proficient in leveraging modern technology to streamline HR operations, with extensive experience in implementing and managing advanced HRMS platforms and the latest HR-related software solutions to optimize organizational efficiency.</p>
               </div>
@@ -1154,14 +1221,14 @@
                         data-subtitle="September 2020 — December 2021 · 1 yr 4 mos"
                         data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
                   <span class="about-journey-connector" aria-hidden="true"></span>
-                  <div class="about-journey-top">
+                  <span class="about-journey-top">
                     <span class="about-journey-year">Sep '20 &ndash; Dec '21</span>
-                  </div>
-                  <div class="about-journey-role">Medical Social Work</div>
-                  <div class="about-journey-org">Covai Care &middot; TN</div>
-                  <div class="about-journey-meta">
+                  </span>
+                  <span class="about-journey-role">Medical Social Work</span>
+                  <span class="about-journey-org">Covai Care &middot; TN</span>
+                  <span class="about-journey-meta">
                     <span class="about-journey-duration">1 yr 4 mos</span>
-                  </div>
+                  </span>
                 </button>
 
                 <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="child" data-start="2021-12" data-end="2023-03"
@@ -1169,14 +1236,14 @@
                         data-subtitle="December 2021 — March 2023 · 1 yr 4 mos"
                         data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
                   <span class="about-journey-connector" aria-hidden="true"></span>
-                  <div class="about-journey-top">
+                  <span class="about-journey-top">
                     <span class="about-journey-year">Dec '21 &ndash; Mar '23</span>
-                  </div>
-                  <div class="about-journey-role">Child Welfare</div>
-                  <div class="about-journey-org">RTU &middot; Tamil Nadu</div>
-                  <div class="about-journey-meta">
+                  </span>
+                  <span class="about-journey-role">Child Welfare</span>
+                  <span class="about-journey-org">RTU &middot; Tamil Nadu</span>
+                  <span class="about-journey-meta">
                     <span class="about-journey-duration">1 yr 4 mos</span>
-                  </div>
+                  </span>
                 </button>
 
                 <button type="button" class="about-journey-node js-info-modal-trigger" data-stage="personnel" data-start="2023-06" data-end="2026-07"
@@ -1184,14 +1251,14 @@
                         data-subtitle="June 2023 — July 2026 · 3 yrs 2 mos"
                         data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
                   <span class="about-journey-connector" aria-hidden="true"></span>
-                  <div class="about-journey-top">
+                  <span class="about-journey-top">
                     <span class="about-journey-year">Jun '23 &ndash; Jul '26</span>
-                  </div>
-                  <div class="about-journey-role">Personnel &amp; Welfare</div>
-                  <div class="about-journey-org">Poabs &middot; Kerala</div>
-                  <div class="about-journey-meta">
+                  </span>
+                  <span class="about-journey-role">Personnel &amp; Welfare</span>
+                  <span class="about-journey-org">Poabs &middot; Kerala</span>
+                  <span class="about-journey-meta">
                     <span class="about-journey-duration">3 yrs 2 mos</span>
-                  </div>
+                  </span>
                 </button>
 
                 <button type="button" class="about-journey-node about-journey-node--active js-info-modal-trigger" data-stage="labour" data-start="2026-08" data-end="present"
@@ -1199,27 +1266,27 @@
                         data-subtitle="August 2026 — Present · 5 mos"
                         data-desc="<strong>Madura Coats, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
                   <span class="about-journey-connector" aria-hidden="true"></span>
-                  <div class="about-journey-top">
+                  <span class="about-journey-top">
                     <span class="about-journey-year">Aug '26 &ndash; Present</span>
-                  </div>
-                  <div class="about-journey-role">Labour Relations</div>
-                  <div class="about-journey-org">Madura Coats &middot; TN</div>
-                  <div class="about-journey-meta">
+                  </span>
+                  <span class="about-journey-role">Labour Relations</span>
+                  <span class="about-journey-org">Madura Coats &middot; TN</span>
+                  <span class="about-journey-meta">
                     <span class="about-journey-duration about-journey-duration--live"><span id="about-labour-duration">5 mos</span> &middot; Current</span>
-                  </div>
+                  </span>
                 </button>
               </div>
 
               <div class="about-pillars-row">
-                <button type="button" class="about-pillar-chip" data-stages="social,child,labour"><span class="material-symbols-outlined" style="color: var(--google-red);">favorite</span> People-First Culture</button>
-                <button type="button" class="about-pillar-chip" data-stages="personnel,labour"><span class="material-symbols-outlined" style="color: var(--google-green);">verified</span> Statutory Precision</button>
-                <button type="button" class="about-pillar-chip" data-stages="personnel,labour"><span class="material-symbols-outlined" style="color: var(--google-blue);">terminal</span> Modern HRMS &amp; Code</button>
+                <button type="button" class="about-pillar-chip about-pillar-chip--red" data-stages="social,child,labour"><span class="material-symbols-outlined">favorite</span> People-First Culture</button>
+                <button type="button" class="about-pillar-chip about-pillar-chip--green" data-stages="personnel,labour"><span class="material-symbols-outlined">verified</span> Statutory Precision</button>
+                <button type="button" class="about-pillar-chip" data-stages="personnel,labour"><span class="material-symbols-outlined">terminal</span> Modern HRMS &amp; Code</button>
               </div>
             </div>
 
             <div class="about-hero-actions">
               <a href="resume.html" class="google-btn">
-                <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                <span class="material-symbols-outlined">download</span>
                 Download Full Resume
               </a>
               <a href="https://liberapay.com/solomon.rajan" target="_blank" rel="noopener noreferrer" class="google-btn google-btn--yellow">
@@ -1237,7 +1304,7 @@
                 <div class="about-spotlight__sub">Social Work &rarr; Labour Relations</div>
               </div>
               <span class="about-circle-arrow" aria-hidden="true">
-                <span class="material-symbols-outlined" style="font-size: 18px;">arrow_outward</span>
+                <span class="material-symbols-outlined">arrow_outward</span>
               </span>
             </div>
 
@@ -1280,7 +1347,7 @@
               <p class="about-card-desc">Certified Labour Welfare Officer bridging Madura Coats, Poabs Enterprises, and people-first HR systems.</p>
               <div class="about-snapshot-cta">
                 <span>View ATS Resume</span>
-                <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
               </div>
             </div>
           </a>
@@ -1298,57 +1365,57 @@
             </div>
 
             <div class="google-card-body">
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Officer, Labour Relations"
                  data-subtitle="August 2026 — Present"
                  data-desc="<strong>Madura Cotas, Tamil Nadu</strong><br><br><ul><li>Overseeing labour relations and statutory compliance.</li><li>Managing employee welfare administration.</li><li>Handling grievance resolution and HR policy implementation.</li></ul>">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">August 2026 — Present</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Officer, Labour Relations</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madura Cotas, Tamil Nadu</div>
+                    <div class="about-item-role">Officer, Labour Relations</div>
+                    <div class="about-item-org">Madura Cotas, Tamil Nadu</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Personnel Executive & Welfare Officer"
                  data-subtitle="June 2023 — July 2026"
                  data-desc="<strong>Poabs Enterprises Private Limited, Kerala</strong><br><br><ul><li>Managed recruitment, onboarding, and attendance tracking.</li><li>Assisted with payroll and record-keeping operations.</li><li>Coordinated interpersonal training and employee counselling.</li></ul>">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">June 2023 — July 2026</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Personnel Executive &amp; Welfare Officer</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Poabs Enterprises Private Limited, Kerala</div>
+                    <div class="about-item-role">Personnel Executive &amp; Welfare Officer</div>
+                    <div class="about-item-org">Poabs Enterprises Private Limited, Kerala</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Child Welfare Officer"
                  data-subtitle="December 2021 — March 2023"
                  data-desc="<strong>Reaching the Unreached, Tamil Nadu</strong><br><br><ul><li>Provided social work and welfare support for children.</li><li>Coordinated with medical and educational staff for child development.</li><li>Maintained case records and compliance documentation.</li></ul>">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">December 2021 — March 2023</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Child Welfare Officer</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Reaching the Unreached, Tamil Nadu</div>
+                    <div class="about-item-role">Child Welfare Officer</div>
+                    <div class="about-item-org">Reaching the Unreached, Tamil Nadu</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Medical Social Worker"
                  data-subtitle="September 2020 — December 2021"
                  data-desc="<strong>Covai Care Centre, Tamil Nadu</strong><br><br><ul><li>Delivered medical social work and counselling to patients and families.</li><li>Facilitated support groups and community outreach programs.</li></ul>">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">September 2020 — December 2021</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Medical Social Worker</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Covai Care Centre, Tamil Nadu</div>
+                    <div class="about-item-role">Medical Social Worker</div>
+                    <div class="about-item-org">Covai Care Centre, Tamil Nadu</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
@@ -1369,57 +1436,57 @@
             </div>
 
             <div class="google-card-body">
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="PG Diploma in Human Resource Management"
                  data-subtitle="June 2025"
                  data-desc="<strong>IGNOU (Indira Gandhi National Open University)</strong><br><br>Advanced diploma focusing on modern HR practices, labour laws, talent acquisition, and organizational behavior.">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">June 2025</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">PG Diploma in HRM</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">IGNOU</div>
+                    <div class="about-item-role">PG Diploma in HRM</div>
+                    <div class="about-item-org">IGNOU</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Master Of Social Work"
                  data-subtitle="September 2020"
                  data-desc="<strong>Madurai Kamaraj University</strong><br><br>Postgraduate degree specialized in medical and psychiatric social work, community organization, and welfare administration.">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">September 2020</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Master Of Social Work</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madurai Kamaraj University</div>
+                    <div class="about-item-role">Master Of Social Work</div>
+                    <div class="about-item-org">Madurai Kamaraj University</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="PG Diploma in Counselling"
                  data-subtitle="September 2019"
                  data-desc="<strong>Madurai Kamaraj University</strong><br><br>Certification covering professional counselling techniques, psychological assessment, and interpersonal therapy.">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">September 2019</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">PG Diploma in Counselling</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Madurai Kamaraj University</div>
+                    <div class="about-item-role">PG Diploma in Counselling</div>
+                    <div class="about-item-org">Madurai Kamaraj University</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
               </a>
 
-              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger" style="align-items: flex-start;"
+              <a href="javascript:void(0)" class="google-list-item google-list-item--clickable js-info-modal-trigger"
                  data-title="Bachelor Of Social Work"
                  data-subtitle="March 2016"
                  data-desc="<strong>Mahatma Gandhi University</strong><br><br>Undergraduate degree establishing foundations in social research, welfare programs, and human behavior.">
                 <div class="google-list-item-content">
                   <div class="google-list-item-title">March 2016</div>
                   <div class="google-list-item-value">
-                    <div style="font-weight: 500;">Bachelor Of Social Work</div>
-                    <div style="font-size: 13.5px; color: var(--google-text-secondary); margin-top: 2px;">Mahatma Gandhi University</div>
+                    <div class="about-item-role">Bachelor Of Social Work</div>
+                    <div class="about-item-org">Mahatma Gandhi University</div>
                   </div>
                 </div>
                 <span class="material-symbols-outlined google-list-item-chevron">keyboard_arrow_right</span>
@@ -1436,70 +1503,80 @@
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Employee Relations</span><span class="md-mono">95%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Employee Relations proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="blue"></div>
+                <progress class="about-sr-only" max="100" value="95" aria-label="Employee Relations proficiency">95%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="95" data-tone="blue"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Welfare Admin</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Welfare Admin proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="blue"></div>
+                <progress class="about-sr-only" max="100" value="90" aria-label="Welfare Admin proficiency">90%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="90" data-tone="blue"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Statutory Compliance</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Statutory Compliance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="blue"></div>
+                <progress class="about-sr-only" max="100" value="85" aria-label="Statutory Compliance proficiency">85%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="85" data-tone="blue"></div>
               </div>
             </div>
           </section>
 
           <section class="google-card about-skill-card" aria-labelledby="skill-hr">
             <div class="about-skill-card__head">
-              <span class="about-icon-chip" style="color: var(--google-red);"><span class="material-symbols-outlined">groups</span></span>
+              <span class="about-icon-chip about-icon-chip--red"><span class="material-symbols-outlined">groups</span></span>
               <h2 class="about-card-title" id="skill-hr" data-kinetic="precision">HR Operations</h2>
             </div>
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Recruitment &amp; Onboarding</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Recruitment and Onboarding proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="red"></div>
+                <progress class="about-sr-only" max="100" value="85" aria-label="Recruitment and Onboarding proficiency">85%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="85" data-tone="red"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Attendance &amp; Leave</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Attendance and Leave proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="red"></div>
+                <progress class="about-sr-only" max="100" value="90" aria-label="Attendance and Leave proficiency">90%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="90" data-tone="red"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Payroll Assistance</span><span class="md-mono">80%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Payroll Assistance proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="red"></div>
+                <progress class="about-sr-only" max="100" value="80" aria-label="Payroll Assistance proficiency">80%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="80" data-tone="red"></div>
               </div>
             </div>
           </section>
 
           <section class="google-card about-skill-card" aria-labelledby="skill-interpersonal">
             <div class="about-skill-card__head">
-              <span class="about-icon-chip" style="color: #b06000;"><span class="material-symbols-outlined">psychology</span></span>
+              <span class="about-icon-chip about-icon-chip--amber"><span class="material-symbols-outlined">psychology</span></span>
               <h2 class="about-card-title" id="skill-interpersonal" data-kinetic="bloom">Interpersonal</h2>
             </div>
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>Counselling</span><span class="md-mono">95%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Counselling proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95" data-value="95" data-tone="yellow"></div>
+                <progress class="about-sr-only" max="100" value="95" aria-label="Counselling proficiency">95%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="95" data-tone="yellow"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>Training Coordination</span><span class="md-mono">85%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="Training Coordination proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85" data-tone="yellow"></div>
+                <progress class="about-sr-only" max="100" value="85" aria-label="Training Coordination proficiency">85%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="85" data-tone="yellow"></div>
               </div>
             </div>
           </section>
 
           <section class="google-card about-skill-card" aria-labelledby="skill-tech">
             <div class="about-skill-card__head">
-              <span class="about-icon-chip" style="color: var(--google-green);"><span class="material-symbols-outlined">devices</span></span>
+              <span class="about-icon-chip about-icon-chip--green"><span class="material-symbols-outlined">devices</span></span>
               <h2 class="about-card-title" id="skill-tech" data-kinetic="stretch">Technology</h2>
             </div>
             <div>
               <div class="skill-item">
                 <div class="skill-label"><span>HRIS &amp; ATS Software</span><span class="md-mono">80%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="HRIS and ATS Software proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80" data-tone="green"></div>
+                <progress class="about-sr-only" max="100" value="80" aria-label="HRIS and ATS Software proficiency">80%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="80" data-tone="green"></div>
               </div>
               <div class="skill-item">
                 <div class="skill-label"><span>MS Office (Excel, Word)</span><span class="md-mono">90%</span></div>
-                <div class="md3-wavy-progress" role="progressbar" aria-label="MS Office proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90" data-tone="green"></div>
+                <progress class="about-sr-only" max="100" value="90" aria-label="MS Office proficiency">90%</progress>
+                <div class="md3-wavy-progress" aria-hidden="true" data-value="90" data-tone="green"></div>
               </div>
             </div>
           </section>
@@ -1519,7 +1596,7 @@
         </button>
       </div>
       <div class="google-modal-body" id="info-modal-body">
-        <div id="info-modal-subtitle" style="font-weight: 500; color: var(--google-text-primary); margin-bottom: 8px;"></div>
+        <div id="info-modal-subtitle" class="about-modal-subtitle"></div>
         <div id="info-modal-desc"></div>
       </div>
     </div>

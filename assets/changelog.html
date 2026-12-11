@@ -4,10 +4,33 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.28 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.28</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">HTML Validation &amp; Accessibility Fixes</span>
+          </div>
+          <time class="changelog-date">11 Dec 2026, 06:47 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Resolved 72 <code>html-validate</code> Errors (<code>about.html</code>):</strong> Replaced all inline <code>style</code> attributes with component utility classes, added explicit <code>type="button"</code> attributes, removed redundant <code>type="text/javascript"</code>, and stripped trailing whitespace.</li>
+          <li><strong>Semantic Markup &amp; Accessibility Parity:</strong> Wrapped the mobile navigation divider <code>&lt;hr&gt;</code> inside an <code>&lt;li&gt;</code>, converted <code>&lt;div&gt;</code> children inside Career Evolution Arc <code>&lt;button&gt;</code> nodes to <code>&lt;span&gt;</code> elements, replaced <code>aria-label</code> on <code>&lt;h1&gt;</code> and <code>&lt;strong&gt;</code> with visually hidden <code>.about-sr-only</code> text, and paired each decorative wavy skill bar with a native <code>&lt;progress&gt;</code> element.</li>
+          <li><strong>Changelog Tone Classes &amp; Entity Escaping (<code>changelog.html</code> &amp; <code>assets/changelog.html</code>):</strong> Migrated all 208 inline <code>style</code> attributes on timeline nodes and tags to <code>.changelog-tone--*</code> CSS classes in <code>changelog.html</code> and escaped raw <code>&lt;</code> and <code>&amp;</code> characters across changelog entries.</li>
+        </ul>
+      </article>
+    </div>
+
     <!-- Version 4.9.27 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">timeline</span>
         </div>
       </div>
@@ -15,7 +38,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.27</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Authentic Career Timeline</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Authentic Career Timeline</span>
           </div>
           <time class="changelog-date">09 Dec 2026, 06:44 PM IST</time>
         </div>
@@ -29,7 +52,7 @@
     <!-- Version 4.9.26 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">tune</span>
         </div>
       </div>
@@ -37,13 +60,13 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.26</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Footer Alignment &amp; Theme Toggle Fix</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Footer Alignment &amp; Theme Toggle Fix</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 09:36 PM IST</time>
         </div>
         <ul class="changelog-list">
           <li><strong>Fixed Footer Dark/Light Toggle Double-Trigger (<code>index.html</code>):</strong> Removed the duplicate inline <code>#m3-theme-toggle</code> click handler in <code>index.html</code> that collided with <code>initThemeToggle()</code> in <code>assets/js/main.js</code> and reverted every toggle click immediately back to the previous theme.</li>
-          <li><strong>Desktop &amp; Mobile Footer Alignment (<code>m3-expressive.css</code> &amp; <code>style.css</code>):</strong> Aligned <code>.md-footer</code> border width to the Bento grid inset (`calc(100% - 48px)`, max `1132px` on desktop; `calc(100% - 28px)` centered stack on mobile/tablet `<= 960px` / `<= 700px`) and aligned the Kottayam weather widget baseline with footer metadata and social/action rows.</li>
+          <li><strong>Desktop &amp; Mobile Footer Alignment (<code>m3-expressive.css</code> &amp; <code>style.css</code>):</strong> Aligned <code>.md-footer</code> border width to the Bento grid inset (`calc(100% - 48px)`, max `1132px` on desktop; `calc(100% - 28px)` centered stack on mobile/tablet `&lt;= 960px` / `&lt;= 700px`) and aligned the Kottayam weather widget baseline with footer metadata and social/action rows.</li>
         </ul>
       </article>
     </div>
@@ -51,7 +74,7 @@
     <!-- Version 4.9.25 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">dock_to_bottom</span>
         </div>
       </div>
@@ -59,7 +82,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.25</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Navbar Parity</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Navbar Parity</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:39 PM IST</time>
         </div>
@@ -72,7 +95,7 @@
     <!-- Version 4.9.24 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">print</span>
         </div>
       </div>
@@ -80,7 +103,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.24</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Resume Toolbar Focus</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Resume Toolbar Focus</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:34 PM IST</time>
         </div>
@@ -93,7 +116,7 @@
     <!-- Version 4.9.23 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">short_text</span>
         </div>
       </div>
@@ -101,7 +124,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.23</span>
-            <span class="changelog-tag changelog-tag--content" style="background: var(--google-blue); color: white;">Hero Subtitle Update</span>
+            <span class="changelog-tag changelog-tag--content changelog-tone--blue">Hero Subtitle Update</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:31 PM IST</time>
         </div>
@@ -114,7 +137,7 @@
     <!-- Version 4.9.22 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">description</span>
         </div>
       </div>
@@ -122,7 +145,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.22</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Hero View Resume CTA</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Hero View Resume CTA</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:28 PM IST</time>
         </div>
@@ -135,7 +158,7 @@
     <!-- Version 4.9.21 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">water_drop</span>
         </div>
       </div>
@@ -143,7 +166,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.21</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Water-Drop Download CV Hover</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Water-Drop Download CV Hover</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:25 PM IST</time>
         </div>
@@ -156,7 +179,7 @@
     <!-- Version 4.9.20 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">water_drop</span>
         </div>
       </div>
@@ -164,7 +187,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.20</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Water-Drop App Drawer Hover</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Water-Drop App Drawer Hover</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:22 PM IST</time>
         </div>
@@ -177,7 +200,7 @@
     <!-- Version 4.9.19 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">menu_open</span>
         </div>
       </div>
@@ -185,7 +208,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.19</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Card-Matched Mobile Drawer</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Card-Matched Mobile Drawer</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:20 PM IST</time>
         </div>
@@ -198,7 +221,7 @@
     <!-- Version 4.9.18 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">blur_on</span>
         </div>
       </div>
@@ -206,7 +229,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.18</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Card-Matched App Drawer</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Card-Matched App Drawer</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:17 PM IST</time>
         </div>
@@ -219,7 +242,7 @@
     <!-- Version 4.9.17 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">apps</span>
         </div>
       </div>
@@ -227,7 +250,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.17</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">App Drawer Clarity</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">App Drawer Clarity</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:13 PM IST</time>
         </div>
@@ -240,7 +263,7 @@
     <!-- Version 4.9.16 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">fiber_manual_record</span>
         </div>
       </div>
@@ -248,7 +271,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.16</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Index Status Pill &amp; Blinking Dot</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--green">Index Status Pill &amp; Blinking Dot</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:11 PM IST</time>
         </div>
@@ -261,7 +284,7 @@
     <!-- Version 4.9.15 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">water_drop</span>
         </div>
       </div>
@@ -269,7 +292,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.15</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Water-Drop Theme Fluid</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Water-Drop Theme Fluid</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:05 PM IST</time>
         </div>
@@ -282,7 +305,7 @@
     <!-- Version 4.9.14 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">bottom_panel_open</span>
         </div>
       </div>
@@ -290,7 +313,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.14</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Unified Sitewide Footer</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Unified Sitewide Footer</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 08:02 PM IST</time>
         </div>
@@ -303,7 +326,7 @@
     <!-- Version 4.9.13 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">description</span>
         </div>
       </div>
@@ -311,7 +334,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.13</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Resume Route Link</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Resume Route Link</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:59 PM IST</time>
         </div>
@@ -324,7 +347,7 @@
     <!-- Version 4.9.12 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">bottom_navigation</span>
         </div>
       </div>
@@ -332,7 +355,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.12</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Resume Footer Upgrade</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Resume Footer Upgrade</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:56 PM IST</time>
         </div>
@@ -345,7 +368,7 @@
     <!-- Version 4.9.11 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">print</span>
         </div>
       </div>
@@ -353,7 +376,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.11</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Resume Toolbar Cleanup</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Resume Toolbar Cleanup</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:54 PM IST</time>
         </div>
@@ -366,7 +389,7 @@
     <!-- Version 4.9.10 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">picture_as_pdf</span>
         </div>
       </div>
@@ -374,7 +397,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.10</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-blue); color: white;">ATS Resume PDF Export</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--blue">ATS Resume PDF Export</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:50 PM IST</time>
         </div>
@@ -387,7 +410,7 @@
     <!-- Version 4.9.9 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">format_align_center</span>
         </div>
       </div>
@@ -395,7 +418,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.9</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Resume Title Alignment</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Resume Title Alignment</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:45 PM IST</time>
         </div>
@@ -408,7 +431,7 @@
     <!-- Version 4.9.8 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">waves</span>
         </div>
       </div>
@@ -416,7 +439,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.8</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">M3 Flat-Wavy Skill Progress</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">M3 Flat-Wavy Skill Progress</span>
           </div>
           <time class="changelog-date">08 Dec 2026, 07:38 PM IST</time>
         </div>
@@ -429,7 +452,7 @@
     <!-- Version 4.9.7 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">commit</span>
         </div>
       </div>
@@ -437,7 +460,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.7</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Node Connection</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Timeline Node Connection</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:26 PM IST</time>
         </div>
@@ -450,7 +473,7 @@
     <!-- Version 4.9.6 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">timeline</span>
         </div>
       </div>
@@ -458,7 +481,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.6</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Timeline Line Fix</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Timeline Line Fix</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:25 PM IST</time>
         </div>
@@ -471,7 +494,7 @@
     <!-- Version 4.9.5 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">drive_file_rename_outline</span>
         </div>
       </div>
@@ -479,7 +502,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.5</span>
-            <span class="changelog-tag changelog-tag--maintenance" style="background: var(--google-blue); color: white;">Changelog Route Rename</span>
+            <span class="changelog-tag changelog-tag--maintenance changelog-tone--blue">Changelog Route Rename</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:17 PM IST</time>
         </div>
@@ -492,7 +515,7 @@
     <!-- Version 4.9.4 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">fiber_manual_record</span>
         </div>
       </div>
@@ -500,7 +523,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.4</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Static Badge &amp; Blinking Dot</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--green">Static Badge &amp; Blinking Dot</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:13 PM IST</time>
         </div>
@@ -513,7 +536,7 @@
     <!-- Version 4.9.3 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">swap_vert</span>
         </div>
       </div>
@@ -521,7 +544,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.3</span>
-            <span class="changelog-tag changelog-tag--fix" style="background: var(--google-green); color: white;">Mobile Scroll Fix</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Mobile Scroll Fix</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:11 PM IST</time>
         </div>
@@ -534,7 +557,7 @@
     <!-- Version 4.9.2 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">smartphone</span>
         </div>
       </div>
@@ -542,7 +565,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.2</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Mobile Dock &amp; Motion Parity</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Mobile Dock &amp; Motion Parity</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:10 PM IST</time>
         </div>
@@ -556,7 +579,7 @@
     <!-- Version 4.9.1 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">branding_watermark</span>
         </div>
       </div>
@@ -564,7 +587,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.1</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Static Brand Watermark</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Static Brand Watermark</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:08 PM IST</time>
         </div>
@@ -577,7 +600,7 @@
     <!-- Version 4.9.0 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">waves</span>
         </div>
       </div>
@@ -585,7 +608,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.9.0</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Locked Dock Brand Wave</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Locked Dock Brand Wave</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:06 PM IST</time>
         </div>
@@ -598,7 +621,7 @@
     <!-- Version 4.8.9 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">linear_scale</span>
         </div>
       </div>
@@ -606,7 +629,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.9</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Liquid Sliding Nav Pill</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Liquid Sliding Nav Pill</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 08:03 PM IST</time>
         </div>
@@ -620,7 +643,7 @@
     <!-- Version 4.8.8 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">gradient</span>
         </div>
       </div>
@@ -628,7 +651,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.8</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Fluent Dock Scroll Blend</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Fluent Dock Scroll Blend</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:58 PM IST</time>
         </div>
@@ -641,7 +664,7 @@
     <!-- Version 4.8.7 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">view_carousel</span>
         </div>
       </div>
@@ -649,7 +672,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.7</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Unified Floating Dock</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Unified Floating Dock</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:53 PM IST</time>
         </div>
@@ -663,7 +686,7 @@
     <!-- Version 4.8.6 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">dock_to_bottom</span>
         </div>
       </div>
@@ -671,7 +694,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.6</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Floating Dock Navbar</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Floating Dock Navbar</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:49 PM IST</time>
         </div>
@@ -684,7 +707,7 @@
     <!-- Version 4.8.5 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">menu</span>
         </div>
       </div>
@@ -692,7 +715,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.5</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Navigation Update</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Navigation Update</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:47 PM IST</time>
         </div>
@@ -705,7 +728,7 @@
     <!-- Version 4.8.4 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">animation</span>
         </div>
       </div>
@@ -713,7 +736,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.4</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Pure Axis Motion</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Pure Axis Motion</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:48 PM IST</time>
         </div>
@@ -726,7 +749,7 @@
     <!-- Version 4.8.3 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">gesture</span>
         </div>
       </div>
@@ -734,7 +757,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.3</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Inline Bio Kinetic Name</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Inline Bio Kinetic Name</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:45 PM IST</time>
         </div>
@@ -747,7 +770,7 @@
     <!-- Version 4.8.2 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">tune</span>
         </div>
       </div>
@@ -755,7 +778,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.2</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Unified Color &amp; Grade Boost</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Unified Color &amp; Grade Boost</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:42 PM IST</time>
         </div>
@@ -769,7 +792,7 @@
     <!-- Version 4.8.1 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">animation</span>
         </div>
       </div>
@@ -777,7 +800,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.1</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-green); color: white;">Interactive Variable Motion</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--green">Interactive Variable Motion</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:38 PM IST</time>
         </div>
@@ -791,7 +814,7 @@
     <!-- Version 4.8.0 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">font_download</span>
         </div>
       </div>
@@ -799,7 +822,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.8.0</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Variable Typography Overhaul</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Variable Typography Overhaul</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 07:20 PM IST</time>
         </div>
@@ -813,7 +836,7 @@
     <!-- Version 4.7.4 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">timeline</span>
         </div>
       </div>
@@ -821,7 +844,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.7.4</span>
-            <span class="changelog-tag changelog-tag--ui" style="background: var(--google-blue); color: white;">Career Evolution Arc</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">Career Evolution Arc</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 06:38 PM IST</time>
         </div>
@@ -834,7 +857,7 @@
     <!-- Version 4.7.3 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">badge</span>
         </div>
       </div>
@@ -842,7 +865,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.7.3</span>
-            <span class="changelog-tag changelog-tag--content" style="background: var(--google-blue); color: white;">Career Snapshot Detail</span>
+            <span class="changelog-tag changelog-tag--content changelog-tone--blue">Career Snapshot Detail</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 06:36 PM IST</time>
         </div>
@@ -855,7 +878,7 @@
     <!-- Version 4.7.2 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">dashboard</span>
         </div>
       </div>
@@ -863,7 +886,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.7.2</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">About Bento Redesign</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">About Bento Redesign</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 06:32 PM IST</time>
         </div>
@@ -877,7 +900,7 @@
     <!-- Version 4.7.1 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">speed</span>
         </div>
       </div>
@@ -885,7 +908,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.7.1</span>
-            <span class="changelog-tag changelog-tag--perf" style="background: var(--google-blue); color: white;">60fps Render Performance</span>
+            <span class="changelog-tag changelog-tag--perf changelog-tone--blue">60fps Render Performance</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 06:26 PM IST</time>
         </div>
@@ -900,7 +923,7 @@
     <!-- Version 4.7.0 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">design_services</span>
         </div>
       </div>
@@ -908,7 +931,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.7.0</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Sitewide Design System</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Sitewide Design System</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 05:38 PM IST</time>
         </div>
@@ -923,7 +946,7 @@
     <!-- Version 4.6.17 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">auto_fix_high</span>
         </div>
       </div>
@@ -931,7 +954,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.17</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Liquid Glass Polish</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Liquid Glass Polish</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:54 PM IST</time>
         </div>
@@ -947,7 +970,7 @@
     <!-- Version 4.6.16 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">smart_button</span>
         </div>
       </div>
@@ -955,7 +978,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.16</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Frosted Glass Buttons</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Frosted Glass Buttons</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:48 PM IST</time>
         </div>
@@ -969,7 +992,7 @@
     <!-- Version 4.6.15 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">view_quilt</span>
         </div>
       </div>
@@ -977,7 +1000,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.15</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">LB Frosted Glass Cards</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">LB Frosted Glass Cards</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:46 PM IST</time>
         </div>
@@ -990,7 +1013,7 @@
     <!-- Version 4.6.14 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">gradient</span>
         </div>
       </div>
@@ -998,7 +1021,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.14</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Fluid Ambient Gradient</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Fluid Ambient Gradient</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:42 PM IST</time>
         </div>
@@ -1011,7 +1034,7 @@
     <!-- Version 4.6.13 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">format_color_text</span>
         </div>
       </div>
@@ -1019,7 +1042,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.13</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Wordmark Polish</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Wordmark Polish</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:40 PM IST</time>
         </div>
@@ -1032,7 +1055,7 @@
     <!-- Version 4.6.12 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">text_fields</span>
         </div>
       </div>
@@ -1040,7 +1063,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.12</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Kinetic Card Headings</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Kinetic Card Headings</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:38 PM IST</time>
         </div>
@@ -1053,7 +1076,7 @@
     <!-- Version 4.6.11 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">swap_horiz</span>
         </div>
       </div>
@@ -1061,7 +1084,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.11</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Bento Card Swap</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Bento Card Swap</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:36 PM IST</time>
         </div>
@@ -1074,7 +1097,7 @@
     <!-- Version 4.6.10 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">palette</span>
         </div>
       </div>
@@ -1082,7 +1105,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.10</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 Design + Liquid Hover</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">M3 Design + Liquid Hover</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:34 PM IST</time>
         </div>
@@ -1096,7 +1119,7 @@
     <!-- Version 4.6.9 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">water_drop</span>
         </div>
       </div>
@@ -1104,7 +1127,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.9</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Liquid Glass Buttons</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Liquid Glass Buttons</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:32 PM IST</time>
         </div>
@@ -1118,7 +1141,7 @@
     <!-- Version 4.6.8 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">animation</span>
         </div>
       </div>
@@ -1126,7 +1149,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.8</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Fluid Button Typography</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Fluid Button Typography</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:30 PM IST</time>
         </div>
@@ -1140,7 +1163,7 @@
     <!-- Version 4.6.7 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">blur_on</span>
         </div>
       </div>
@@ -1148,7 +1171,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.7</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Translucent Layered Glass</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Translucent Layered Glass</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 01:24 PM IST</time>
         </div>
@@ -1162,7 +1185,7 @@
     <!-- Version 4.6.6 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">layers</span>
         </div>
       </div>
@@ -1170,7 +1193,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.6</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Borderless Tonal Blend</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Borderless Tonal Blend</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:56 PM IST</time>
         </div>
@@ -1183,7 +1206,7 @@
     <!-- Version 4.6.5 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">horizontal_rule</span>
         </div>
       </div>
@@ -1191,7 +1214,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.5</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Top Edge Line Removed</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Top Edge Line Removed</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:53 PM IST</time>
         </div>
@@ -1204,7 +1227,7 @@
     <!-- Version 4.6.4 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">auto_awesome</span>
         </div>
       </div>
@@ -1212,7 +1235,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.4</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Authentic AI-Era Conic Energy Glow</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Authentic AI-Era Conic Energy Glow</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:48 PM IST</time>
         </div>
@@ -1226,7 +1249,7 @@
     <!-- Version 4.6.3 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">flare</span>
         </div>
       </div>
@@ -1234,7 +1257,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.3</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Google AI-Era Visual Identity</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Google AI-Era Visual Identity</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:46 PM IST</time>
         </div>
@@ -1248,7 +1271,7 @@
     <!-- Version 4.6.2 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">gradient</span>
         </div>
       </div>
@@ -1256,7 +1279,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.2</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Atmospheric Horizon Gradient</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Atmospheric Horizon Gradient</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:42 PM IST</time>
         </div>
@@ -1270,7 +1293,7 @@
     <!-- Version 4.6.1 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">font_download</span>
         </div>
       </div>
@@ -1278,7 +1301,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.1</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Bespoke Variable-Font Effects</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Bespoke Variable-Font Effects</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:40 PM IST</time>
         </div>
@@ -1292,7 +1315,7 @@
     <!-- Version 4.6.0 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">tune</span>
         </div>
       </div>
@@ -1300,7 +1323,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.6.0</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Full Variable Fonts &amp; Role Lens UX</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Full Variable Fonts &amp; Role Lens UX</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:36 PM IST</time>
         </div>
@@ -1314,7 +1337,7 @@
     <!-- Version 4.5.18 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">waving_hand</span>
         </div>
       </div>
@@ -1322,7 +1345,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.18</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Personal Hero Copy</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Personal Hero Copy</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:34 PM IST</time>
         </div>
@@ -1335,7 +1358,7 @@
     <!-- Version 4.5.17 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">format_size</span>
         </div>
       </div>
@@ -1343,7 +1366,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.17</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Wordmark Scale</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Wordmark Scale</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:33 PM IST</time>
         </div>
@@ -1356,7 +1379,7 @@
     <!-- Version 4.5.16 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">animation</span>
         </div>
       </div>
@@ -1364,7 +1387,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.16</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Interactive Variable Font Wordmark</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Interactive Variable Font Wordmark</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:32 PM IST</time>
         </div>
@@ -1377,7 +1400,7 @@
     <!-- Version 4.5.15 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">title</span>
         </div>
       </div>
@@ -1385,7 +1408,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.15</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Navbar Wordmark Emphasis</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Navbar Wordmark Emphasis</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:30 PM IST</time>
         </div>
@@ -1398,7 +1421,7 @@
     <!-- Version 4.5.14 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">text_fields</span>
         </div>
       </div>
@@ -1406,7 +1429,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.14</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Multi-Weight &amp; Grade Typography</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Multi-Weight &amp; Grade Typography</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:27 PM IST</time>
         </div>
@@ -1420,7 +1443,7 @@
     <!-- Version 4.5.13 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">south</span>
         </div>
       </div>
@@ -1428,7 +1451,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.13</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Footer Actions Layout</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Footer Actions Layout</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:24 PM IST</time>
         </div>
@@ -1441,7 +1464,7 @@
     <!-- Version 4.5.12 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">portrait</span>
         </div>
       </div>
@@ -1449,7 +1472,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.12</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Portrait Hover Fix</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Portrait Hover Fix</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:23 PM IST</time>
         </div>
@@ -1462,7 +1485,7 @@
     <!-- Version 4.5.11 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">opacity</span>
         </div>
       </div>
@@ -1470,7 +1493,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.11</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 State-Layer Hover</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">M3 State-Layer Hover</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:22 PM IST</time>
         </div>
@@ -1483,7 +1506,7 @@
     <!-- Version 4.5.10 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">smartphone</span>
         </div>
       </div>
@@ -1491,7 +1514,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.10</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Mobile Portrait Scale</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Mobile Portrait Scale</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:19 PM IST</time>
         </div>
@@ -1504,7 +1527,7 @@
     <!-- Version 4.5.9 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">account_circle</span>
         </div>
       </div>
@@ -1512,7 +1535,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.9</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Official Google Portrait Ring</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Official Google Portrait Ring</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:18 PM IST</time>
         </div>
@@ -1525,7 +1548,7 @@
     <!-- Version 4.5.8 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">touch_app</span>
         </div>
       </div>
@@ -1533,7 +1556,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.8</span>
-            <span class="changelog-tag changelog-tag--feat" style="background: var(--google-blue); color: white;">Mobile Bento &amp; Touch Interactivity</span>
+            <span class="changelog-tag changelog-tag--feat changelog-tone--blue">Mobile Bento &amp; Touch Interactivity</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:16 PM IST</time>
         </div>
@@ -1547,7 +1570,7 @@
     <!-- Version 4.5.7 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">dashboard</span>
         </div>
       </div>
@@ -1555,7 +1578,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.7</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Asymmetrical M3 Bento</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Asymmetrical M3 Bento</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:14 PM IST</time>
         </div>
@@ -1568,7 +1591,7 @@
     <!-- Version 4.5.6 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">contrast</span>
         </div>
       </div>
@@ -1576,7 +1599,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.6</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">M3 Theme Icon Button</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">M3 Theme Icon Button</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:10 PM IST</time>
         </div>
@@ -1589,7 +1612,7 @@
     <!-- Version 4.5.5 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">grid_view</span>
         </div>
       </div>
@@ -1597,7 +1620,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.5</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Card-Based Navigation Landing</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Card-Based Navigation Landing</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:09 PM IST</time>
         </div>
@@ -1611,7 +1634,7 @@
     <!-- Version 4.5.4 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">auto_awesome</span>
         </div>
       </div>
@@ -1619,7 +1642,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.4</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Hero-Only Landing</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Hero-Only Landing</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:07 PM IST</time>
         </div>
@@ -1633,7 +1656,7 @@
     <!-- Version 4.5.3 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">remove_circle_outline</span>
         </div>
       </div>
@@ -1641,7 +1664,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.3</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Header Cleanup</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Header Cleanup</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:05 PM IST</time>
         </div>
@@ -1654,7 +1677,7 @@
     <!-- Version 4.5.2 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">fit_screen</span>
         </div>
       </div>
@@ -1662,7 +1685,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.2</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Zero-Scroll Viewport Fit</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Zero-Scroll Viewport Fit</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:04 PM IST</time>
         </div>
@@ -1675,7 +1698,7 @@
     <!-- Version 4.5.1 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">palette</span>
         </div>
       </div>
@@ -1683,7 +1706,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.1</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Neutral Google Surface Palette</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Neutral Google Surface Palette</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 12:02 PM IST</time>
         </div>
@@ -1697,7 +1720,7 @@
     <!-- Version 4.5.0 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">palette</span>
         </div>
       </div>
@@ -1705,7 +1728,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.5.0</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Material 3 Landing Page</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Material 3 Landing Page</span>
           </div>
           <time class="changelog-date">06 Dec 2026, 11:58 AM IST</time>
         </div>
@@ -1720,7 +1743,7 @@
     <!-- Version 4.4.26 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">description</span>
         </div>
       </div>
@@ -1728,7 +1751,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.26</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">ATS Word Document Redesign</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">ATS Word Document Redesign</span>
           </div>
           <time class="changelog-date">05 Nov 2026, 08:25 PM IST</time>
         </div>
@@ -1743,7 +1766,7 @@
     <!-- Version 4.4.25 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">auto_awesome</span>
         </div>
       </div>
@@ -1751,7 +1774,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.25</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Aesthetic &amp; Layout Refinement</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Aesthetic &amp; Layout Refinement</span>
           </div>
           <time class="changelog-date">05 Nov 2026, 08:08 PM IST</time>
         </div>
@@ -1766,7 +1789,7 @@
     <!-- Version 4.4.24 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">straighten</span>
         </div>
       </div>
@@ -1774,7 +1797,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.24</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Universal Print Margins</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Universal Print Margins</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:52 PM IST</time>
         </div>
@@ -1789,7 +1812,7 @@
     <!-- Version 4.4.23 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">crop_free</span>
         </div>
       </div>
@@ -1797,7 +1820,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.23</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">A4 Print Alignment</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">A4 Print Alignment</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:46 PM IST</time>
         </div>
@@ -1812,7 +1835,7 @@
     <!-- Version 4.4.22 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">picture_as_pdf</span>
         </div>
       </div>
@@ -1820,7 +1843,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.22</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">A4 Print Layout</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">A4 Print Layout</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:40 PM IST</time>
         </div>
@@ -1835,7 +1858,7 @@
     <!-- Version 4.4.21 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">print</span>
         </div>
       </div>
@@ -1843,7 +1866,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.21</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Print Styles</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Print Styles</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:33 PM IST</time>
         </div>
@@ -1858,7 +1881,7 @@
     <!-- Version 4.4.20 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">mouse</span>
         </div>
       </div>
@@ -1866,7 +1889,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.20</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">UI Refinement</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:25 PM IST</time>
         </div>
@@ -1880,7 +1903,7 @@
     <!-- Version 4.4.19 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">summarize</span>
         </div>
       </div>
@@ -1888,7 +1911,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.19</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">UI Refinement</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:18 PM IST</time>
         </div>
@@ -1902,7 +1925,7 @@
     <!-- Version 4.4.18 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">timeline</span>
         </div>
       </div>
@@ -1910,7 +1933,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.18</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">UI Refinement</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">UI Refinement</span>
           </div>
           <time class="changelog-date">04 Nov 2026, 08:10 PM IST</time>
         </div>
@@ -1925,7 +1948,7 @@
     <!-- Version 4.4.17 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">format_align_justify</span>
         </div>
       </div>
@@ -1933,7 +1956,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.17</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Typography</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Typography</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 10:11 PM IST</time>
         </div>
@@ -1947,7 +1970,7 @@
     <!-- Version 4.4.16 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">format_align_justify</span>
         </div>
       </div>
@@ -1955,7 +1978,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.16</span>
-            <span class="changelog-tag changelog-tag--style" style="background: var(--google-blue); color: white;">Typography</span>
+            <span class="changelog-tag changelog-tag--style changelog-tone--blue">Typography</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 10:05 PM IST</time>
         </div>
@@ -1970,7 +1993,7 @@
     <!-- Version 4.4.15 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-green); color: white;">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
           <span class="material-symbols-outlined">verified</span>
         </div>
       </div>
@@ -1978,7 +2001,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.15</span>
-            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-green); color: white;">Badge Accent</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--green">Badge Accent</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 09:30 PM IST</time>
         </div>
@@ -1991,7 +2014,7 @@
     <!-- Version 4.4.14 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">portrait</span>
         </div>
       </div>
@@ -1999,7 +2022,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.14</span>
-            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-blue); color: white;">Avatar Backdrop</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--blue">Avatar Backdrop</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 09:25 PM IST</time>
         </div>
@@ -2014,7 +2037,7 @@
     <!-- Version 4.4.13 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: var(--google-blue); color: white;">
+        <div class="changelog-node changelog-tone--blue" aria-hidden="true">
           <span class="material-symbols-outlined">account_circle</span>
         </div>
       </div>
@@ -2022,7 +2045,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.13</span>
-            <span class="changelog-tag changelog-tag--feature" style="background: var(--google-blue); color: white;">Profile Styling</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--blue">Profile Styling</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 09:10 PM IST</time>
         </div>
@@ -2037,7 +2060,7 @@
     <!-- Version 4.4.12 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">
+        <div class="changelog-node changelog-tone--ai" aria-hidden="true">
           <span class="material-symbols-outlined">motion_photos_on</span>
         </div>
       </div>
@@ -2045,7 +2068,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.12</span>
-            <span class="changelog-tag changelog-tag--feature" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">Animation Refinement</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--ai">Animation Refinement</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 09:05 PM IST</time>
         </div>
@@ -2060,7 +2083,7 @@
     <!-- Version 4.4.11 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
-        <div class="changelog-node" aria-hidden="true" style="background: linear-gradient(135deg, #4285F4, #9B72CB, #D96570); color: white;">
+        <div class="changelog-node changelog-tone--gemini" aria-hidden="true">
           <span class="material-symbols-outlined">auto_awesome</span>
         </div>
       </div>
@@ -2068,7 +2091,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.11</span>
-            <span class="changelog-tag changelog-tag--feature" style="background: linear-gradient(135deg, #4285F4, #9B72CB); color: white;">Gemini Animation</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--ai">Gemini Animation</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 08:55 PM IST</time>
         </div>
@@ -2113,7 +2136,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.9</span>
-            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-blue); color: white;">Navigation</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--blue">Navigation</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 07:28 PM IST</time>
         </div>
@@ -2136,7 +2159,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.8</span>
-            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-blue); color: white;">Feature</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--blue">Feature</span>
           </div>
           <time class="changelog-date">22 Oct 2026, 07:05 PM IST</time>
         </div>
@@ -2158,7 +2181,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.7</span>
-            <span class="changelog-tag changelog-tag--content" style="background-color: var(--google-blue); color: white;">Currency Localization</span>
+            <span class="changelog-tag changelog-tag--content changelog-tone--blue">Currency Localization</span>
           </div>
           <time class="changelog-date">20 Oct 2026, 10:28 PM IST</time>
         </div>
@@ -2222,7 +2245,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.4</span>
-            <span class="changelog-tag changelog-tag--content" style="background-color: var(--google-blue); color: white;">Interactive Article</span>
+            <span class="changelog-tag changelog-tag--content changelog-tone--blue">Interactive Article</span>
           </div>
           <time class="changelog-date">20 Oct 2026, 10:10 PM IST</time>
         </div>
@@ -2245,7 +2268,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.3</span>
-            <span class="changelog-tag changelog-tag--ui" style="background-color: var(--google-blue); color: white;">UI Alignment</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">UI Alignment</span>
           </div>
           <time class="changelog-date">20 Oct 2026, 9:55 PM IST</time>
         </div>
@@ -2288,7 +2311,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.4.1</span>
-            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-blue); color: white;">Featured Project</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--blue">Featured Project</span>
           </div>
           <time class="changelog-date">20 Oct 2026, 9:05 PM IST</time>
         </div>
@@ -2338,7 +2361,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.41</span>
-            <span class="changelog-tag changelog-tag--ui" style="background-color: var(--google-blue); color: white;">UI Update</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">UI Update</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 9:07 PM IST</time>
         </div>
@@ -2358,7 +2381,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.40</span>
-            <span class="changelog-tag changelog-tag--ui" style="background-color: var(--google-blue); color: white;">UI Update</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">UI Update</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 9:06 PM IST</time>
         </div>
@@ -2378,7 +2401,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.39</span>
-            <span class="changelog-tag changelog-tag--ui" style="background-color: var(--google-blue); color: white;">UI Update</span>
+            <span class="changelog-tag changelog-tag--ui changelog-tone--blue">UI Update</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 9:05 PM IST</time>
         </div>
@@ -2398,7 +2421,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.38</span>
-            <span class="changelog-tag changelog-tag--bugfix" style="background-color: var(--google-red); color: white;">Bugfix</span>
+            <span class="changelog-tag changelog-tag--bugfix changelog-tone--red">Bugfix</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 8:43 PM IST</time>
         </div>
@@ -2420,7 +2443,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.37</span>
-            <span class="changelog-tag changelog-tag--bugfix" style="background-color: var(--google-red); color: white;">Bugfix</span>
+            <span class="changelog-tag changelog-tag--bugfix changelog-tone--red">Bugfix</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 8:33 PM IST</time>
         </div>
@@ -2440,7 +2463,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.36</span>
-            <span class="changelog-tag changelog-tag--feature" style="background-color: var(--google-green); color: white;">Feature</span>
+            <span class="changelog-tag changelog-tag--feature changelog-tone--green">Feature</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 8:30 PM IST</time>
         </div>
@@ -2460,7 +2483,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.35</span>
-            <span class="changelog-tag changelog-tag--content" style="background-color: var(--google-yellow); color: #3c4043;">Content</span>
+            <span class="changelog-tag changelog-tag--content changelog-tone--yellow">Content</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 8:26 PM IST</time>
         </div>
@@ -2500,7 +2523,7 @@
         <div class="changelog-header">
           <div class="changelog-badge-group">
             <span class="changelog-version">v4.3.33</span>
-            <span class="changelog-tag changelog-tag--bugfix" style="background-color: var(--google-red); color: white;">Bugfix</span>
+            <span class="changelog-tag changelog-tag--bugfix changelog-tone--red">Bugfix</span>
           </div>
           <time class="changelog-date">14 Sep 2026, 8:22 PM IST</time>
         </div>
@@ -2565,7 +2588,7 @@
           <time class="changelog-date">14 Sep 2026, 8:15 PM IST</time>
         </div>
         <ul class="changelog-list">
-          <li><strong>Doodle Scaling & Layout:</strong> Significantly increased the dimensions of the realistic background doodles for improved visibility and visual impact. Re-engineered their absolute positioning into a distributed zig-zag layout (alternating left and right margins down the page) to guarantee they do not overlap with each other during scrolling.</li>
+          <li><strong>Doodle Scaling &amp; Layout:</strong> Significantly increased the dimensions of the realistic background doodles for improved visibility and visual impact. Re-engineered their absolute positioning into a distributed zig-zag layout (alternating left and right margins down the page) to guarantee they do not overlap with each other during scrolling.</li>
         </ul>
       </article>
     </div>
@@ -2789,7 +2812,7 @@
           <time class="changelog-date">13 Sep 2026, 12:12 PM IST</time>
         </div>
         <ul class="changelog-list">
-          <li><strong>Form & API Data Sanitization:</strong> Added strict client-side regex and length validation protocols on the Contact Form and local Search APIs. Outbound form payloads are now strictly output-encoded (converting all HTML characters to entities) before transmission to prevent payload injection attacks.</li>
+          <li><strong>Form &amp; API Data Sanitization:</strong> Added strict client-side regex and length validation protocols on the Contact Form and local Search APIs. Outbound form payloads are now strictly output-encoded (converting all HTML characters to entities) before transmission to prevent payload injection attacks.</li>
           <li><strong>Content Security Policy (CSP):</strong> Implemented a strict <code>Content-Security-Policy</code> meta tag across all HTML pages, enforcing origin restrictions for scripts, styles, images, and API connections to heavily mitigate injection vectors.</li>
           <li><strong>Inline HTML Removal:</strong> Eliminated all instances of <code>insertAdjacentHTML</code> and inline HTML string injection, moving entirely to safe DOM node creation APIs (<code>document.createElement</code>) and secure <code>DOMParser</code> implementations to thoroughly validate user-controlled content and harden security.</li>
         </ul>
