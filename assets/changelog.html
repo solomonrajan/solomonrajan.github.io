@@ -4,6 +4,28 @@
   </div>
 
   <div class="changelog-timeline">
+    <!-- Version 4.9.31 -->
+    <div class="changelog-item">
+      <div class="changelog-node-wrapper">
+        <div class="changelog-node changelog-tone--green" aria-hidden="true">
+          <span class="material-symbols-outlined">mail</span>
+        </div>
+      </div>
+      <article class="changelog-entry">
+        <div class="changelog-header">
+          <div class="changelog-badge-group">
+            <span class="changelog-version">v4.9.31</span>
+            <span class="changelog-tag changelog-tag--fix changelog-tone--green">Contact Form Hardening &amp; UX</span>
+          </div>
+          <time class="changelog-date">16 Dec 2026, 07:38 PM IST</time>
+        </div>
+        <ul class="changelog-list">
+          <li><strong>Reliable FormSubmit Validation &amp; Sanitization (<code>contact.html</code>):</strong> Verified FormSubmit JSON <code>data.success</code> responses alongside HTTP status so silent backend rejections are caught cleanly, replaced HTML-entity encoding that mangled quotes/apostrophes with control-character/CRLF header-injection stripping, added an instant-bot timing guard alongside the CSS-hidden honeypot, and reset textarea height after submission.</li>
+          <li><strong>Accessible Inline Errors, Liquid Glass CTA &amp; HTML Validation:</strong> Replaced blocking <code>alert()</code> popups with dark-mode-aware <code>#form-status</code> banners (<code>aria-live="polite"</code>, <code>aria-invalid</code> field focus), upgraded <code>#submit-btn</code> to the tonal Liquid Glass water-drop style with disabled feedback, removed unused <code>https://gc.zgo.at</code> from CSP, and cleared all <code>html-validate</code> issues on <code>contact.html</code>.</li>
+        </ul>
+      </article>
+    </div>
+
     <!-- Version 4.9.30 -->
     <div class="changelog-item">
       <div class="changelog-node-wrapper">
