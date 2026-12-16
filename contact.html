@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ui-avatars.com; connect-src 'self' https://api.open-meteo.com https://solomonrajan.goatcounter.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://ui-avatars.com; connect-src 'self' https://api.open-meteo.com https://solomonrajan.goatcounter.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests;">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -64,17 +64,72 @@
       font-size: 17px;
       opacity: 0.85;
     }
-    .nav-divider {
+    .google-nav-divider {
+      display: none;
+    }
+    .google-nav-hr {
       border: 0;
       border-top: 1px solid var(--google-border-color);
       margin: 8px 0;
     }
+    @media (max-width: 900px) {
+      .google-nav-divider {
+        display: block;
+      }
+    }
+    .contact-honey {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .google-input[aria-invalid="true"] {
+      border-color: var(--google-red);
+      box-shadow: 0 0 0 3px rgba(234, 67, 53, 0.16);
+    }
+    .contact-submit-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+    .contact-submit-btn.google-btn--tonal:hover .material-symbols-outlined {
+      transform: translateX(2.5px) scale(1.1);
+    }
+    .contact-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
     .form-status {
       margin-top: 16px;
       display: none;
-      padding: 12px;
-      border-radius: 4px;
+      padding: 12px 16px;
+      border-radius: 14px;
       font-size: 14px;
+      line-height: 1.45;
+    }
+    .form-status.is-visible {
+      display: block;
+    }
+    .form-status--success {
+      background: rgba(230, 244, 234, 0.85);
+      color: #137333;
+      border: 1px solid rgba(52, 168, 83, 0.35);
+    }
+    [data-theme="dark"] .form-status--success {
+      background: rgba(52, 168, 83, 0.16);
+      color: #81c995;
+      border-color: rgba(129, 201, 149, 0.35);
+    }
+    .form-status--error {
+      background: rgba(252, 232, 230, 0.85);
+      color: #c5221f;
+      border: 1px solid rgba(234, 67, 53, 0.35);
+    }
+    [data-theme="dark"] .form-status--error {
+      background: rgba(234, 67, 53, 0.16);
+      color: #f28b82;
+      border-color: rgba(242, 139, 130, 0.35);
     }
     .contact-container {
       max-width: 680px;
@@ -90,7 +145,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <!-- Anti-Clickjacking -->
   <style id="antiClickjack">body{display:none !important;}</style>
-  <script type="text/javascript">
+  <script>
     if (self === top) {
       var antiClickjack = document.getElementById("antiClickjack");
       antiClickjack.parentNode.removeChild(antiClickjack);
@@ -150,16 +205,16 @@
             Changelog
           </a>
         </li>
-        <hr style="border: 0; border-top: 1px solid var(--google-border-color); margin: 8px 0;">
+        <li class="google-nav-divider"><hr class="google-nav-hr"></li>
         <li class="google-nav-item google-theme-control-container">
           <div class="google-theme-segmented-control" id="theme-toggle-group">
-            <button class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
+            <button type="button" class="theme-btn" data-theme-value="system" aria-label="System theme" title="System Theme">
               <span class="material-symbols-outlined">monitor</span>
             </button>
-            <button class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
+            <button type="button" class="theme-btn" data-theme-value="light" aria-label="Light theme" title="Light Theme">
               <span class="material-symbols-outlined">light_mode</span>
             </button>
-            <button class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
+            <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Dark theme" title="Dark Theme">
               <span class="material-symbols-outlined">dark_mode</span>
             </button>
           </div>
@@ -220,7 +275,7 @@
 
   <!-- Main Layout -->
   <div class="google-layout">
-    
+
     <!-- Content Area -->
     <main class="google-main-content">
       <div class="google-content-container">
@@ -245,22 +300,26 @@
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
                 <!-- Honeypot anti-spam field -->
-                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="text" name="_honey" class="contact-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                 <label class="google-label" for="name">Name</label>
-                <input type="text" id="name" name="name" class="google-input" required placeholder="Your name">
+                <input type="text" id="name" name="name" class="google-input" required minlength="2" maxlength="50" autocomplete="name" placeholder="Your name">
 
                 <label class="google-label" for="email">Email</label>
-                <input type="email" id="email" name="email" class="google-input" required placeholder="Your email address">
+                <input type="email" id="email" name="email" class="google-input" required maxlength="120" autocomplete="email" placeholder="Your email address">
 
                 <label class="google-label" for="subject">Subject</label>
-                <input type="text" id="subject" name="subject" class="google-input" required placeholder="What is this regarding?">
+                <input type="text" id="subject" name="subject" class="google-input" required minlength="3" maxlength="100" placeholder="What is this regarding?">
 
                 <label class="google-label" for="message">Message</label>
-                <textarea id="message" name="message" class="google-input" required rows="4" placeholder="How can I help you?"></textarea>
+                <textarea id="message" name="message" class="google-input" required minlength="10" maxlength="3000" rows="4" placeholder="How can I help you?"></textarea>
 
-                <button type="submit" class="google-btn google-btn--primary" id="submit-btn">Send Message</button>
-                <div id="form-status" class="form-status"></div>
+                <button type="submit" class="google-btn google-btn--tonal google-btn--water-drop contact-submit-btn" id="submit-btn">
+                  <span class="google-water-bead" aria-hidden="true"></span>
+                  <span class="material-symbols-outlined">send</span>
+                  <span class="contact-submit-label">Send Message</span>
+                </button>
+                <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
               </form>
             </div>
           </div>
@@ -284,62 +343,103 @@
       const form = document.getElementById('contact-form');
       const statusDiv = document.getElementById('form-status');
       const submitBtn = document.getElementById('submit-btn');
+      const submitLabel = submitBtn ? submitBtn.querySelector('.contact-submit-label') : null;
+      const pageLoadedAt = Date.now();
+
+      const setStatus = (type, message) => {
+        if (!statusDiv) return;
+        statusDiv.textContent = message;
+        statusDiv.classList.remove('form-status--success', 'form-status--error', 'is-visible');
+        if (type === 'success') {
+          statusDiv.classList.add('form-status--success', 'is-visible');
+        } else if (type === 'error') {
+          statusDiv.classList.add('form-status--error', 'is-visible');
+        }
+      };
+
+      const clearInvalidStates = () => {
+        if (!form) return;
+        form.querySelectorAll('.google-input[aria-invalid="true"]').forEach((el) => {
+          el.removeAttribute('aria-invalid');
+        });
+      };
+
+      const failField = (fieldEl, message) => {
+        clearInvalidStates();
+        if (fieldEl) {
+          fieldEl.setAttribute('aria-invalid', 'true');
+          fieldEl.focus();
+        }
+        setStatus('error', message);
+      };
 
       if (form) {
+        form.noValidate = true;
+        form.querySelectorAll('.google-input').forEach((el) => {
+          el.addEventListener('input', () => {
+            if (el.getAttribute('aria-invalid') === 'true') {
+              el.removeAttribute('aria-invalid');
+            }
+          });
+        });
+
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
-          
-          // Honeypot check for bots
+          clearInvalidStates();
+
+          // Honeypot & instant-bot timing check
           const honeyInput = form.querySelector('input[name="_honey"]');
-          if (honeyInput && honeyInput.value) {
-            statusDiv.textContent = 'Your message has been sent successfully! I will get back to you soon.';
-            statusDiv.style.backgroundColor = '#e6f4ea';
-            statusDiv.style.color = '#137333';
-            statusDiv.style.border = '1px solid #ceead6';
-            statusDiv.style.display = 'block';
+          if ((honeyInput && honeyInput.value) || (Date.now() - pageLoadedAt < 1200)) {
+            setStatus('success', 'Your message has been sent successfully! I will get back to you soon.');
             form.reset();
+            if (tx) tx.style.height = '';
             return;
           }
 
-          const nameInput = document.getElementById('name').value.trim();
-          const emailInput = document.getElementById('email').value.trim();
-          const subjectInput = document.getElementById('subject').value.trim();
-          const messageInput = document.getElementById('message').value.trim();
+          const nameEl = document.getElementById('name');
+          const emailEl = document.getElementById('email');
+          const subjectEl = document.getElementById('subject');
+          const messageEl = document.getElementById('message');
 
-          // 1. Strict Input Validation
-          if (nameInput.length < 2 || nameInput.length > 50 || /<script|javascript:/i.test(nameInput)) {
-            alert('Please enter a valid name (2-50 characters, no code).');
+          const stripSingleLine = (str) => str.replace(/[\r\n\u0000-\u001F\u007F]/g, ' ').trim();
+          const stripUnsafe = (str) => str.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+
+          const nameInput = stripSingleLine(nameEl.value);
+          const emailInput = stripSingleLine(emailEl.value);
+          const subjectInput = stripSingleLine(subjectEl.value);
+          const messageInput = stripUnsafe(messageEl.value);
+
+          // 1. Inline Accessible Input Validation
+          if (nameInput.length < 2 || nameInput.length > 50 || /<[^>]*>|javascript:/i.test(nameInput)) {
+            failField(nameEl, 'Please enter a valid name (2–50 characters, no HTML or scripts).');
             return;
           }
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput)) {
-            alert('Please enter a valid email address.');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput) || emailInput.length > 120) {
+            failField(emailEl, 'Please enter a valid email address.');
             return;
           }
-          if (subjectInput.length < 3 || subjectInput.length > 100 || /<script|javascript:/i.test(subjectInput)) {
-            alert('Please enter a valid subject (3-100 characters).');
+          if (subjectInput.length < 3 || subjectInput.length > 100 || /<[^>]*>|javascript:/i.test(subjectInput)) {
+            failField(subjectEl, 'Please enter a valid subject (3–100 characters, no HTML or scripts).');
             return;
           }
           if (messageInput.length < 10 || messageInput.length > 3000 || /<script|javascript:/i.test(messageInput)) {
-            alert('Please enter a valid message (10-3000 characters).');
+            failField(messageEl, 'Please enter a valid message (10–3000 characters).');
             return;
           }
-          
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending...';
-          statusDiv.style.display = 'none';
 
-          // 2. Output Encoding (Sanitize payload before API transmission)
-          const sanitize = (str) => str.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
-          
+          submitBtn.disabled = true;
+          if (submitLabel) submitLabel.textContent = 'Sending...';
+          setStatus(null, '');
+
           const formData = new FormData();
           formData.append('_subject', 'New Portfolio Contact Submission');
           formData.append('_captcha', 'false');
           formData.append('_template', 'table');
           formData.append('_honey', '');
-          formData.append('name', sanitize(nameInput));
-          formData.append('email', sanitize(emailInput));
-          formData.append('subject', sanitize(subjectInput));
-          formData.append('message', sanitize(messageInput));
+          formData.append('name', nameInput);
+          formData.append('email', emailInput);
+          formData.append('subject', subjectInput);
+          formData.append('message', messageInput);
 
           try {
             const response = await fetch(form.action, {
@@ -350,25 +450,22 @@
               }
             });
 
-            if (response.ok) {
-              statusDiv.textContent = 'Your message has been sent successfully! I will get back to you soon.';
-              statusDiv.style.backgroundColor = '#e6f4ea';
-              statusDiv.style.color = '#137333';
-              statusDiv.style.border = '1px solid #ceead6';
-              statusDiv.style.display = 'block';
+            const data = await response.json().catch(() => null);
+            if (response.ok && data && (data.success === true || data.success === 'true')) {
+              setStatus('success', 'Your message has been sent successfully! I will get back to you soon.');
               form.reset();
+              if (tx) tx.style.height = '';
             } else {
-              throw new Error('Network response was not ok.');
+              const serverMsg = data && typeof data.message === 'string' && data.message.trim()
+                ? data.message.trim()
+                : 'Unable to send your message right now. Please try again later.';
+              throw new Error(serverMsg);
             }
           } catch (error) {
-            statusDiv.textContent = 'Oops! Something went wrong while sending your message. Please try again later.';
-            statusDiv.style.backgroundColor = '#fce8e6';
-            statusDiv.style.color = '#c5221f';
-            statusDiv.style.border = '1px solid #fad2cf';
-            statusDiv.style.display = 'block';
+            setStatus('error', error && error.message ? error.message : 'Oops! Something went wrong while sending your message. Please try again later.');
           } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
+            if (submitLabel) submitLabel.textContent = 'Send Message';
           }
         });
       }
